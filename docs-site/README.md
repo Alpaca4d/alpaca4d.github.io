@@ -36,7 +36,7 @@ picture, and a "Try it" tag on its card and picture: a 3D model the reader chang
 drawn by `assets/site/try-it.js` with the site's three.js. The JSON is the definition solved by
 Alpaca4d and OpenSees beforehand for every setting of those inputs, written by Alpaca4d's
 `Tools/TryIt/bake.sh` in a running Rhino. Nothing is solved in the browser or on a server.
-An example on a component's page (the femur's) gets the same: `sync.mjs` puts the viewer under its
+An example on a component's page can get the same (none has one now): `sync.mjs` puts the viewer under its
 `.gh` when a `<name>-try.json` sits beside it in `../doc`, and the theme loads it
 (`.vitepress/theme/index.js`, with three.js and `assets/site/try-it.css` from `config.mjs`).
 
