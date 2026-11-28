@@ -520,40 +520,46 @@ class TryIt {
     this.ghost = new THREE.LineSegments(ghost, this.ghostMaterial);
     this.group.add(this.ghost);
 
-    // The supports: a block where it is built in, else a pyramid, on a roller where it slides.
-    this.symbol = Math.max(Math.min(this.extent.y, this.extent.x, Math.max(this.extent.z, 0.5)) * 0.06, this.radius * 0.012);
-    const size = this.symbol;
-    // A whole edge held - a plate's, a shell's - is drawn as a row of dots, not a wall of pyramids.
-    if (design.supports.length > 40) {
-      const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(size * 0.18, 8, 6), this.inkMaterial, design.supports.length);
-      const matrix = new THREE.Matrix4();
-      design.supports.forEach(([node], k) => dots.setMatrixAt(k, matrix.makeTranslation(this.rest[3 * node], this.rest[3 * node + 1], this.rest[3 * node + 2])));
-      this.group.add(dots);
-      return;
-    }
-    const cone = new THREE.ConeGeometry(size * 0.6, size, 4);
-    const roller = new THREE.CylinderGeometry(size * 0.18, size * 0.18, size * 0.9, 12);
-    const block = new THREE.BoxGeometry(size * 0.5, size * 1.6, size * 1.6);
-    for (const [node, fix] of design.supports.slice(0, 400)) {
-      const p = new THREE.Vector3(this.rest[3 * node], this.rest[3 * node + 1], this.rest[3 * node + 2]);
-      if (fix.every(Boolean) && design.supports.length <= 4) {
-        // A wall the beam comes out of, on the side away from the structure.
-        const wall = new THREE.Mesh(block, this.inkMaterial);
-        const away = p.x <= 0 ? -1 : 1;
-        wall.position.set(p.x + away * size * 0.25, p.y, p.z);
-        this.group.add(wall);
-        continue;
+    // The supports, big enough to see beside the largest section: a block round a node built in, a pyramid
+    // under one pinned, on a roller where it slides; a whole edge held - a plate's, a shell's - as a row of dots.
+    let deepest = 0;
+    for (const section of this.data.sections) {
+      for (const outline of section.outlines) {
+        const xs = outline.map((p) => p[0]), ys = outline.map((p) => p[1]);
+        deepest = Math.max(deepest, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
       }
-      const pyramid = new THREE.Mesh(cone, this.inkMaterial);
-      pyramid.position.set(p.x, p.y - size * 0.62, p.z);
-      pyramid.rotation.y = Math.PI / 4;
-      this.group.add(pyramid);
-      if (!fix[0] || !fix[1]) {
-        const r = new THREE.Mesh(roller, this.inkMaterial);
-        r.rotation.x = Math.PI / 2;
-        if (!fix[1] && fix[0]) r.rotation.z = Math.PI / 2;
-        r.position.set(p.x, p.y - size * 1.3, p.z);
-        this.group.add(r);
+    }
+    this.symbol = Math.min(this.radius * 0.08, Math.max(this.radius * 0.025, deepest * 1.6));
+    const size = this.symbol;
+    const nodeAt = (node) => new THREE.Vector3(this.rest[3 * node], this.rest[3 * node + 1], this.rest[3 * node + 2]);
+    if (design.supports.length > 40) {
+      const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(size * 0.3, 10, 8), this.inkMaterial, design.supports.length);
+      const matrix = new THREE.Matrix4();
+      design.supports.forEach(([node], k) => dots.setMatrixAt(k, matrix.makeTranslation(...nodeAt(node).toArray())));
+      this.group.add(dots);
+    } else {
+      const block = new THREE.BoxGeometry(size, size, size);
+      const cone = new THREE.ConeGeometry(size * 0.6, size, 4);
+      const roller = new THREE.CylinderGeometry(size * 0.18, size * 0.18, size * 0.9, 12);
+      for (const [node, fix] of design.supports) {
+        const p = nodeAt(node);
+        if (fix.every(Boolean)) {
+          const cube = new THREE.Mesh(block, this.inkMaterial);
+          cube.position.copy(p);
+          this.group.add(cube);
+          continue;
+        }
+        const pyramid = new THREE.Mesh(cone, this.inkMaterial);
+        pyramid.position.set(p.x, p.y - size * 0.5, p.z);
+        pyramid.rotation.y = Math.PI / 4;
+        this.group.add(pyramid);
+        if (!fix[0] || !fix[1]) {
+          const r = new THREE.Mesh(roller, this.inkMaterial);
+          r.rotation.x = Math.PI / 2;
+          if (!fix[1] && fix[0]) r.rotation.z = Math.PI / 2;
+          r.position.set(p.x, p.y - size * 1.2, p.z);
+          this.group.add(r);
+        }
       }
     }
   }
@@ -1057,7 +1063,8 @@ async function start(root) {
   try {
     const response = await fetch(root.dataset.src);
     if (!response.ok) throw new Error(response.status);
-    new TryIt(root, await response.json());
+    // Kept on its element, for a page script - or a check - to reach.
+    root.viewer = new TryIt(root, await response.json());
   } catch (error) {
     root.classList.add("failed");
     root.textContent = "The model could not be loaded here. The .gh above runs it in Grasshopper.";
