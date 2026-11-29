@@ -15,7 +15,7 @@ Three dropdowns live on the component body, under the **Library** menu:
 
 | Dropdown | Values | Default |
 | --- | --- | --- |
-| **Type** | Steel, Concrete, Timber, Plastic — plus any type found in a custom database | `Steel` |
+| **Type** | Steel, Concrete, Timber, Plastic, Reinforcement — plus any type found in a custom database | `Steel` |
 | **Grade** | `All`, then the grades of the selected type | `S235` |
 | **Model** | `Uniaxial` or `nD` | `Uniaxial` |
 
@@ -29,9 +29,10 @@ Built-in grades:
 | Type | Grades |
 | --- | --- |
 | Steel | S235, S275, S355, S450 |
-| Concrete | C25_30, C28_35, C30_37, C32_40, C35_45, C40_50 |
+| Concrete | C12_15 to C90_105 (EN 1992-1-1 Table 3.1), and C28_35 and C32_40 |
 | Timber | GOB_Green_Oak; C14 to C50 and D30 to D70 (EN 338:2016); GL20h to GL32h and GL20c to GL32c (EN 14080) |
 | Plastic | PVC, HDPE, PE, PP, PS, PET, PC, PLA, PVA, PTFE, PEEK, PVDF |
+| Reinforcement | B400A, B400B, B400C, B450A, B450C, B500A, B500B, B500C, B550B (EN 1992-1-1 3.2 and Annex C) |
 
 ### Inputs
 
@@ -70,6 +71,14 @@ Only the **Uniaxial** model carries one, since that is what beams are made of.
 The timber classes follow EN 338:2016 (solid timber) and EN 14080 (glulam). The analysis takes
 `E_mean` as E; `E0_05`, the strengths and, for glulam, `G_05` are for the check alone.
 
+A concrete carries its class of EN 1992-1-1 Table 3.1, from its name — `C30_37` is C30/37 — and a
+reinforcement its f_yk, k and ε_uk: what a [Concrete Section](../sections/concrete-section.md) takes as
+its **Concrete** and **Steel**. Reinforcement is E_s = 200 GPa (3.2.7(4)) and 7 850 kg/m³. The built-in
+concretes take Table 3.1's Ecm as E — C30/37 33 GPa — with ν = 0.2 (3.1.3(4)), so G = E / 2.4, and
+2 500 kg/m³: the same stiffness a Concrete Section given the class as text, `C30/37`, has.
+C28_35 and C32_40, which national annexes add, are worked out from the expressions under the
+table, rounded as it rounds.
+
 ## 💡 Custom databases
 
 A custom database is a JSON object keyed by grade name. The built-in steel file looks like
@@ -99,6 +108,10 @@ this:
 An entry whose `material_type` is `Steel` and which gives `fy` is also a design grade, for
 [Utilisation](../results/utilisation.md): `fy` and `fu` in N/mm² for plates up to 40 mm thick, and
 `fy_40_80` and `fu_40_80`, if given, for 40 to 80 mm. Strain values are not read.
+
+An entry whose `material_type` is `Reinforcement` is a reinforcing steel: `fyk` in N/mm², `k`
+(f_t/f_y)_k, `epsilon_uk` in %, and `ductility_class` A, B or C; `k` and `epsilon_uk` left out take
+the class's least, Table C.1.
 
 An entry whose `material_type` is `Timber` is a timber class, with the keys of the built-in timber
 file, all in N/mm² but the densities in kg/m³: `fm_k`, `ft_0_k`, `ft_90_k`, `fc_0_k`, `fc_90_k`,
