@@ -1,7 +1,7 @@
 # Footfall Analysis
 
-How much a floor or a stair shakes when someone walks on it, as a **response factor** R: the
-weighted acceleration over the threshold of perception, where R = 1 is just felt. Read where the
+How much a floor or a stair shakes when someone walks on it, as a **response factor** $$R$$: the
+weighted acceleration over the threshold of perception, where $$R = 1$$ is just felt. Read where the
 walker stands (self excitation), or anywhere else for a walker anywhere (full excitation): walking in
 a corridor can shake an office next to it. It follows SCI P354, *Design of Floors for Vibration: A
 New Approach* (Smith, Hicks and Devine, revised 2009), with its Fourier coefficients for walking
@@ -35,8 +35,8 @@ The walker shakes the point it stands on, which P354 takes as the worst place in
 | --- | --- | --- | --- | --- |
 | AlpacaModel | `AlpacaModel` | Model | — | The model from [Natural Vibration](natural-vibration.md): its modes and their frequencies. Solve for modes up to 2 Hz past **Cut Off**, or twice the fundamental frequency if that is higher. |
 | Walk | `Walk` | Point (list) | *(empty)* | Where people walk, and where the response is read. Each point takes the model's nearest node: the vertices of the meshes the shells were made from are the nodes themselves. Leave empty for the nodes of every shell element - slabs, treads, landings - or every node of a model with no shells. See [Where the walker goes](#where-the-walker-goes). |
-| Footsteps | `Footsteps` | Integer | *(empty)* | How many steps the walker takes along the path: its length over the stride, about 0.75 m at 2 Hz. The steady-state response builds up step by step, so a short path gives less: the resonance build-up factor ρ = 1 − e^(−2π ζ N). Leave empty for a path long enough to reach the steady state, ρ = 1. |
-| Walker Mass | `Walker Mass` | Number | `76` | The walker's mass, in `kg`. P354 takes 76 kg, a weight Q of 746 N. |
+| Footsteps | `Footsteps` | Integer | *(empty)* | How many steps the walker takes along the path: its length over the stride, about 0.75 m at 2 Hz. The steady-state response builds up step by step, so a short path gives less: the resonance build-up factor $$\rho = 1 - e^{-2\pi \zeta N}$$. Leave empty for a path long enough to reach the steady state, $$\rho = 1$$. |
+| Walker Mass | `Walker Mass` | Number | `76` | The walker's mass, in `kg`. P354 takes 76 kg, a weight $$Q$$ of 746 N. |
 | Frequency Weighting | `Frequency Weighting` | Text | `Wb` | How much of each frequency a person feels, P354 Table 5.1. `Wb`: offices, homes, wards, general laboratories, workshops, circulation and stairs. `Wg`: critical areas such as operating theatres and precision laboratories. `None`: every frequency in full, which is conservative. |
 | Activity | `Activity` | Text | `Walking` | Which of P354's Fourier coefficients load the structure. `Walking`: on a floor, Table 3.1, four harmonics. `Stairs`: up or down a stair, Table 3.2 from ISO 10137, two harmonics; for a welded steel stair, use it with a **Cut Off** of 12 Hz and 0.5% damping. Connect a **Value List** to pick it. In the **Frequency data** menu. |
 | Minimum Frequency | `Minimum Frequency` | Number | `1.8` | The slowest pace tried, in footfalls per second, `Hz`. P354: 1.8 Hz walking, and 1.8 Hz alone in homes and operating theatres; stairs from 1.2 Hz. In the **Frequency data** menu. |
@@ -55,7 +55,7 @@ is kept. The other inputs are Self excitation's.
 | AlpacaModel | `AlpacaModel` | Model | — | The model from [Natural Vibration](natural-vibration.md), as in self excitation. |
 | Walk | `Walk` | Point (list) | *(empty)* | Where people walk: corridors, circulation, a gym floor. The walker is tried at each, for every **Feel** point. Each point takes the model's nearest node. Leave empty for the nodes of every shell element, or every node of a model with no shells. |
 | Feel | `Feel` | Point (list) | *(empty)* | Where the vibration is felt, and the response is read: offices, a laboratory, a ward. Each point takes the model's nearest node. Leave empty to read it at the **Walk** points. |
-| Footsteps | `Footsteps` | Integer | *(empty)* | The walker's steps along the path, for the build-up factor ρ, as in self excitation. |
+| Footsteps | `Footsteps` | Integer | *(empty)* | The walker's steps along the path, for the build-up factor $$\rho$$, as in self excitation. |
 | Walker Mass | `Walker Mass` | Number | `76` | The walker's mass, in `kg`. |
 | Frequency Weighting | `Frequency Weighting` | Text | `Wb` | How much of each frequency a person where it is felt feels, P354 Table 5.1: `Wb`, `Wg` or `None`, as in self excitation. Use `Wg` for a laboratory or an operating theatre. |
 | Activity | `Activity` | Text | `Walking` | `Walking` or `Stairs`, as in self excitation. In the **Frequency data** menu. |
@@ -69,21 +69,21 @@ is kept. The other inputs are Self excitation's.
 
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
-| Response Factor | `Response Factor` | Number (list) | The response factor R at each Walk point, at its worst pace. 1 is the threshold of perception. See [Is it acceptable?](#is-it-acceptable) |
+| Response Factor | `Response Factor` | Number (list) | The response factor $$R$$ at each Walk point, at its worst pace. 1 is the threshold of perception. See [Is it acceptable?](#is-it-acceptable) |
 | Point | `Point` | Point (list) | The node each Walk point took, where its response is read, in the same order as the results, in `m`. |
 | Critical Frequency | `Critical Frequency` | Number (list) | The pace that gives each Walk point its response factor, `Hz`. |
 | Report | `Report` | Text | Where the walker went, the fundamental frequency, the modes taken, the worst point, its pace, and which response governs there. |
 | Steady-State Factor | `Steady-State Factor` | Number (list) | The response factor of the steady-state response alone, at its worst pace: the harmonics of the walking force driving the modes. Counted below the cut-off and on stairs. In the **Steady state and transient** menu. |
 | Transient Factor | `Transient Factor` | Number (list) | The response factor of the transient response alone, at its worst pace: each footfall setting the modes ringing. Not worked out on stairs. In the **Steady state and transient** menu. |
-| Steady-State Acceleration | `Steady-State Acceleration` | Number (list) | The weighted rms acceleration of the steady-state response at each Walk point, in `m/s²`. 0.005 m/s² is R = 1. In the **Steady state and transient** menu. |
+| Steady-State Acceleration | `Steady-State Acceleration` | Number (list) | The weighted rms acceleration of the steady-state response at each Walk point, in `m/s²`. 0.005 m/s² is $$R = 1$$. In the **Steady state and transient** menu. |
 | Transient Acceleration | `Transient Acceleration` | Number (list) | The weighted rms acceleration of the transient response over one pace at each Walk point, in `m/s²`. In the **Steady state and transient** menu. |
-| AlpacaModel | `AlpacaModel` | Generic | The model it was given, with what was found at each node on it — R, the steady-state and transient factors and accelerations, the critical frequency: for the **AlpacaModel** input of the [Report](../report/report.md), whose [Report View](../report/report-view.md) Footfall topic draws the model coloured by any of them and whose [Report Result Table](../report/report-result-table.md) lists the worst. |
+| AlpacaModel | `AlpacaModel` | Generic | The model it was given, with what was found at each node on it — $$R$$, the steady-state and transient factors and accelerations, the critical frequency: for the **AlpacaModel** input of the [Report](../report/report.md), whose [Report View](../report/report-view.md) Footfall topic draws the model coloured by any of them and whose [Report Result Table](../report/report-result-table.md) lists the worst. |
 
 ### Outputs — Full excitation
 
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
-| Response Factor | `Response Factor` | Number (list) | The response factor R at each Feel point, with the walker where and at the pace that make it worst. |
+| Response Factor | `Response Factor` | Number (list) | The response factor $$R$$ at each Feel point, with the walker where and at the pace that make it worst. |
 | Point | `Point` | Point (list) | The node each Feel point took, where its response is read, in the same order as the results, in `m`. |
 | Critical Frequency | `Critical Frequency` | Number (list) | The pace that gives each Feel point its response factor, `Hz`. |
 | Walker Point | `Walker Point` | Point (list) | Where the walker is when each Feel point shakes the most: the Walk node that gives it its response factor, in `m`. |
@@ -92,7 +92,7 @@ is kept. The other inputs are Self excitation's.
 | Transient Factor | `Transient Factor` | Number (list) | The response factor of the transient response alone, at its worst pace and walker. In the **Steady state and transient** menu. |
 | Steady-State Acceleration | `Steady-State Acceleration` | Number (list) | The weighted rms acceleration of the steady-state response at each Feel point, in `m/s²`. In the **Steady state and transient** menu. |
 | Transient Acceleration | `Transient Acceleration` | Number (list) | The weighted rms acceleration of the transient response over one pace at each Feel point, in `m/s²`. In the **Steady state and transient** menu. |
-| AlpacaModel | `AlpacaModel` | Generic | The model it was given, with what was found at each node on it — R, the steady-state and transient factors and accelerations, the critical frequency: for the **AlpacaModel** input of the [Report](../report/report.md), whose [Report View](../report/report-view.md) Footfall topic draws the model coloured by any of them and whose [Report Result Table](../report/report-result-table.md) lists the worst. |
+| AlpacaModel | `AlpacaModel` | Generic | The model it was given, with what was found at each node on it — $$R$$, the steady-state and transient factors and accelerations, the critical frequency: for the **AlpacaModel** input of the [Report](../report/report.md), whose [Report View](../report/report-view.md) Footfall topic draws the model coloured by any of them and whose [Report Result Table](../report/report-result-table.md) lists the worst. |
 
 The outputs follow the points given, one value each, in their order - the **Walk** points, or the
 **Feel** points in full excitation - or with none given the nodes walked on. So **Response Factor**
@@ -101,55 +101,75 @@ the results of a mesh's vertices line up with them.
 
 ## 🧮 What it solves
 
-The walker is a force of weight Q, broken into the harmonics of the pace f<sub>p</sub>. Each
-harmonic h is a sinusoid of amplitude F<sub>h</sub> = α<sub>h</sub> Q at h·f<sub>p</sub>:
+The walker is a force of weight $$Q$$, broken into the harmonics of the pace $$f_p$$. Each
+harmonic $$h$$ is a sinusoid of amplitude $$F_h = \alpha_h Q$$ at $$h f_p$$:
 
-| Activity | h | h·f<sub>p</sub> | α<sub>h</sub> |
+| Activity | $$h$$ | $$h f_p$$ | $$\alpha_h$$ |
 | --- | --- | --- | --- |
-| Walking, Table 3.1 | 1 | 1.8 to 2.2 Hz | 0.436 (h·f<sub>p</sub> − 0.95) |
-| | 2 | 3.6 to 4.4 Hz | 0.006 (h·f<sub>p</sub> + 12.3) |
-| | 3 | 5.4 to 6.6 Hz | 0.007 (h·f<sub>p</sub> + 5.2) |
-| | 4 | 7.2 to 8.8 Hz | 0.007 (h·f<sub>p</sub> + 2.0) |
+| Walking, Table 3.1 | 1 | 1.8 to 2.2 Hz | $$0.436\,(h f_p - 0.95)$$ |
+| | 2 | 3.6 to 4.4 Hz | $$0.006\,(h f_p + 12.3)$$ |
+| | 3 | 5.4 to 6.6 Hz | $$0.007\,(h f_p + 5.2)$$ |
+| | 4 | 7.2 to 8.8 Hz | $$0.007\,(h f_p + 2.0)$$ |
 | Stairs, Table 3.2 | 1 | 1.2 to 4.5 Hz | 1.1 |
 | | 2 | 2.4 to 9 Hz | 0.22 |
 
 Every pace from **Minimum** to **Maximum Frequency** is tried, and each point keeps the worst.
-μ<sub>e</sub> μ<sub>r</sub> / M<sub>n</sub> of P354, a mode's amplitude where the walker is and
-where the response is read over its modal mass, is φ<sub>e</sub> φ<sub>r</sub> of the
-mass-normalised mode. With self excitation the two are the same node, φ². With full excitation they
-are not, and φ<sub>e</sub> φ<sub>r</sub> is negative for a mode that moves the two nodes opposite
-ways: that mode takes away from the others.
+$$\mu_e \mu_r / M_n$$ of P354, a mode's amplitude where the walker is and
+where the response is read over its modal mass, is $$\varphi_e \varphi_r$$ of the
+mass-normalised mode. With self excitation the two are the same node, $$\varphi^2$$. With full
+excitation they are not, and $$\varphi_e \varphi_r$$ is negative for a mode that moves the two
+nodes opposite ways: that mode takes away from the others.
 
-**Steady state** (P354 6.3.2). Each harmonic drives each mode with the dynamic magnification D and
-the phase φ
+**Steady state** (P354 6.3.2). Each harmonic drives each mode with the dynamic magnification $$D$$ and
+the phase $$\varphi$$
 
-D = h²β² / √((1 − h²β²)² + (2hζβ)²), β = f<sub>p</sub> / f<sub>n</sub>  (Equation 30)
+$$
+D = \frac{h^2\beta^2}{\sqrt{\left(1 - h^2\beta^2\right)^2 + \left(2h\zeta\beta\right)^2}},
+\qquad \beta = \frac{f_p}{f_n}
+$$
 
-tan φ = −2hζβ / (1 − h²β²), −π ≤ φ ≤ 0  (Equation 32)
+(Equation 30)
+
+$$
+\tan\varphi = \frac{-2h\zeta\beta}{1 - h^2\beta^2}, \qquad -\pi \le \varphi \le 0
+$$
+
+(Equation 32)
 
 A mode below the harmonic answers it out of phase, one above it in phase. Within a harmonic the
 modes are added with their phases, as P354's full time history does (6.4.1, Equation 31); the
 harmonics, at their own frequencies, as the root of the sum of their squares (Equation 36), which is
 that time history's rms over a pace:
 
-a<sub>w,rms</sub> = ρ · (1/√2) · √( Σ<sub>h</sub> | Σ<sub>n</sub> φ<sub>e,n</sub> φ<sub>r,n</sub> F<sub>h</sub> D<sub>n,h</sub> e<sup>iφ<sub>n,h</sub></sup> W(h·f<sub>p</sub>) |² )
+$$
+a_{w,rms} = \frac{\rho}{\sqrt{2}} \sqrt{\sum_h \left\lvert \sum_n \varphi_{e,n}\,\varphi_{r,n}\,F_h\,D_{n,h}\,e^{i\varphi_{n,h}}\,W(h f_p) \right\rvert^2}
+$$
 
 P354's Equation 36 adds the modes without their phases. Where the walker is the response point that
 gives the same or more. Where it is not, it can make two modes cancel that in fact add: two modes
-either side of a harmonic, φ<sub>e</sub> φ<sub>r</sub> positive for one and negative for the other.
+either side of a harmonic, $$\varphi_e \varphi_r$$ positive for one and negative for the other.
 CCIP-016 adds them with their phases too.
 
-The modes taken are those up to 2 Hz past **Cut Off**. ρ is the resonance build-up factor from
+The modes taken are those up to 2 Hz past **Cut Off**. $$\rho$$ is the resonance build-up factor from
 **Footsteps**, 1 when it is empty.
 
-**Transient** (P354 6.3.3). Each footfall is an impulse F<sub>I</sub> = 60 f<sub>p</sub><sup>1.43</sup> / f<sub>n</sub><sup>1.3</sup> · Q / 700 N s
+**Transient** (P354 6.3.3). Each footfall is an impulse
+
+$$
+F_I = 60\,\frac{f_p^{1.43}}{f_n^{1.3}}\,\frac{Q}{700}\ \text{N s}
+$$
+
 (Equation 18) that sets every mode ringing from a peak of
-2π f<sub>n</sub> √(1 − ζ²) φ<sub>e,n</sub> φ<sub>r,n</sub> F<sub>I</sub> W(f<sub>n</sub>), dying away with its damping
+$$2\pi f_n \sqrt{1 - \zeta^2}\,\varphi_{e,n}\,\varphi_{r,n}\,F_I\,W(f_n)$$, dying away with its damping
 (Equations 33 and 34). The modes are added in time, and the rms is taken over one pace,
-T = 1 / f<sub>p</sub> (Equation 12), exactly rather than sampled. The modes taken are those up to
+$$T = 1/f_p$$ (Equation 12), exactly rather than sampled. The modes taken are those up to
 twice the fundamental frequency.
 
-R = a<sub>w,rms</sub> / 0.005 m/s² (Equation 38).
+$$
+R = \frac{a_{w,rms}}{0.005\ \text{m/s}^2}
+$$
+
+(Equation 38)
 
 ### Where the walker goes
 
@@ -194,7 +214,7 @@ component says so when it skips mode 1.
 
 Compare **Response Factor** with the limits of P354 Table 5.3:
 
-| Place | R |
+| Place | $$R$$ |
 | --- | --- |
 | Office | 8 |
 | Shopping mall, busy office, dealing floor | 4 |
@@ -243,4 +263,5 @@ treads of a stair - and `-fullGenLapack` solves every mode of a model that size.
 ## 🔗 Relation to OpenSees
 
 None of its own. Natural Vibration runs `eigen`, and its MPCO recorder writes the modes
-mass-normalised, φᵀMφ = 1; the footfall response is worked out from them in Alpaca4d.
+mass-normalised, $$\varphi^\mathsf{T} M \varphi = 1$$; the footfall response is worked out from them
+in Alpaca4d.

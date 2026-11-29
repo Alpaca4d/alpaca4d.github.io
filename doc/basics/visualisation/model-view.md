@@ -46,7 +46,7 @@ under each result, its own controls, while it is ticked.
 | --- | --- | --- | --- |
 | Deformed shape | off | Draws the model, or the results, on the deformed shape. Needs an analysed model, with no result too. | Always |
 | Deformation scale | `1`, from 0 to 200; from −2 to 2 on a natural vibration or buckling model | How much the deformation is magnified. A natural vibration or buckling mode has no size of its own, so at 1 it is drawn with its largest movement 8 % of the model's diagonal, as far off the model as the force diagrams; any other displacement at true size. A mode goes either way, so a natural vibration or buckling model switches the slider to −2 to 2, and another model switches it back. A range of your own, set by double-clicking the slider, is kept whatever the model. | With **Deformed shape** on |
-| Animate | off | Sweeps the deformation scale from the slider's least value to its greatest and back, moving the slider with it. It reads *Stop animation* while it runs. While it runs, a result's colours on the elements grow with the deformation: at rest the model is all the colour of zero, and at the slider's end furthest from zero it shows the result's own colours. A mode swung the other way turns a signed result, such as Uz or σx, round with it; a size such as \|U\| or Von Mises stays the same either way. The Legend, the values written and the reaction arrows and force diagrams stay as they are, and stopping draws the full colours again. | With **Deformed shape** on |
+| Animate | off | Sweeps the deformation scale from the slider's least value to its greatest and back, moving the slider with it. It reads *Stop animation* while it runs. While it runs, a result's colours on the elements grow with the deformation: at rest the model is all the colour of zero, and at the slider's end furthest from zero it shows the result's own colours. A mode swung the other way turns a signed result, such as Uz or σx, round with it; a size such as $$\lvert U \rvert$$ or Von Mises stays the same either way. The Legend, the values written and the reaction arrows and force diagrams stay as they are, and stopping draws the full colours again. | With **Deformed shape** on |
 | Displacement, Beam forces, Beam stresses, Shell forces, Shell stresses, Brick stresses, Reactions | off | A checkbox each: draws that result. A result needs an analysed model; ticked on one from Assemble, the model is drawn as it is, with a warning. | Always |
 | Component | the first | Which component of the result to draw, below. Under *Beam forces*, a row of checkboxes instead — N, Vy, Vz, T, My, Mz — and every one ticked is drawn, a diagram each; N to start with. | Under each result ticked |
 | Unit | in bold, below | The unit of the component picked — for *Beam forces*, one for the forces and one for the moments, each shown while one of its kind is ticked. | Under each result ticked |
@@ -312,25 +312,25 @@ from one side to the other.
 
 | Component | Drawn as lines | With **Extruded** |
 | --- | --- | --- |
-| σN | N/A | the same: N/A is the same all over the section |
-| σMy, σMz | the largest bending stress each moment causes, in size | My·z/Iy and −Mz·y/Iz at each point, with their signs |
-| σx | σmax or σmin, whichever is larger in size, with its sign | the direct stress at each point, N, My and Mz together: positive in tension |
+| σN | $$N/A$$ | the same: $$N/A$$ is the same all over the section |
+| σMy, σMz | the largest bending stress each moment causes, in size | $$M_y z / I_y$$ and $$-M_z y / I_z$$ at each point, with their signs |
+| σx | $$\sigma_{max}$$ or $$\sigma_{min}$$, whichever is larger in size, with its sign | the direct stress at each point, $$N$$, $$M_y$$ and $$M_z$$ together: positive in tension |
 | σmax, σmin | the largest and the smallest direct stress on the section | the same, one colour round the section |
-| τV, τT | the peak shear from Vy and Vz, and from torsion | the size of the shear at each point, running along the surface |
-| VonMises | the worst σ with the worst τ | √(σ² + 3τ²) at each point, of the σ and τ that meet there |
+| τV, τT | the peak shear from $$V_y$$ and $$V_z$$, and from torsion | the size of the shear at each point, running along the surface |
+| VonMises | the worst $$\sigma$$ with the worst $$\tau$$ | $$\sqrt{\sigma^2 + 3\tau^2}$$ at each point, of the $$\sigma$$ and $$\tau$$ that meet there |
 
 σx is the one to look at for an axial force with bending: tension along one edge, compression
 along the other, and the neutral axis where the colour passes zero.
 
 How the shear is spread over the section depends on its shape — Jourawski's parabola on a
 rectangle, thin-walled shear flow on an I, a pair of angles or a box, round the circle on a round
-bar or tube — and torsion's too: Saint-Venant on a rectangle, T·r/Ip on a round section, T·t/J on
+bar or tube — and torsion's too: Saint-Venant on a rectangle, $$T r / I_p$$ on a round section, $$T t / J$$ on
 each wall of an I or a pair of angles, Bredt on a box. Within Von Mises, shear and torsion are
 signed along the surface, so on one face of a wall they add and on the other they take away, and
 Von Mises shows the face that is worse. Its largest value at a point is usually below the one the
-line view and [Beam Stresses](../results/beam-stresses.md) give, since the worst σ and the worst τ
-rarely meet at one point: bending peaks at a section's edges and shear on its neutral axis. It is
-not always below it: where Vy and Vz act together, their shear flows add along one wall of an I or
+line view and [Beam Stresses](../results/beam-stresses.md) give, since the worst $$\sigma$$ and the worst
+$$\tau$$ rarely meet at one point: bending peaks at a section's edges and shear on its neutral axis. It is
+not always below it: where $$V_y$$ and $$V_z$$ act together, their shear flows add along one wall of an I or
 a box, and the stress there can be higher — by about a fifth on a box sheared equally both ways.
 
 The range fits every point drawn, so turning **Extruded** on or off can change the range of the
@@ -349,7 +349,7 @@ two ends among them - whose fibres have been past their yield strain at that ste
 A ball stays once it has come: a fibre that yielded keeps the strain it took, even when it unloads.
 
 Its colour is the **ductility** the point has reached: the largest strain its most strained fibre
-has reached so far, over that fibre's yield strain - a Steel01 or ReinforcingSteel fibre's fy / E.
+has reached so far, over that fibre's yield strain - a Steel01 or ReinforcingSteel fibre's $$f_y / E$$.
 
 | Colour | Ductility reached |
 | --- | --- |
@@ -357,7 +357,7 @@ has reached so far, over that fibre's yield strain - a Steel01 or ReinforcingSte
 | Orange | 2 to 4 |
 | Red | 4 to 8 |
 | Dark red | 8 and more |
-| Purple | failed: Concrete01 past its crushing strain, a ReinforcingSteel bar past its strain at fu, or a MinMax limit |
+| Purple | failed: Concrete01 past its crushing strain, a ReinforcingSteel bar past its strain at $$f_u$$, or a MinMax limit |
 
 A ball is solid while its point is past its yield strain at the step drawn, and faded once it has
 unloaded, back under its yield strain with the plastic strain left in it. A ball at a beam's end is

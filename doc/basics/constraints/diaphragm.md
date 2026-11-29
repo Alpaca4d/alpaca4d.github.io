@@ -43,7 +43,8 @@ than the columns and walls around it.
 ## 💡 Notes
 
 - OpenSees ties a diaphragm only in a global plane, never a sloped one: Direction `3` ties
-  *ux*, *uy* and *θz*, `2` ties *ux*, *uz* and *θy*, and `1` ties *uy*, *uz* and *θx*.
+  $$u_x$$, $$u_y$$ and $$\theta_z$$, `2` ties $$u_x$$, $$u_z$$ and $$\theta_y$$, and `1` ties
+  $$u_y$$, $$u_z$$ and $$\theta_x$$.
 - Leave **Direction** empty and the component takes the plane the points lie in, MasterPoint
   included, within the document's absolute tolerance. A floor slab in plan gets `3`. Points that
   set no such plane are refused, with the reason: a pitched roof, points at several levels, a
@@ -53,7 +54,8 @@ than the columns and walls around it.
   plan, each at its own height, and a pitched roof is tied in plan. The component notes this as a
   remark.
 - A Direction that ties the points in a plane other than their own, such as `3` on a wall in
-  *xz*, is kept, with a warning: it ties the wall's *ux*, *uy* and *θz*, not its in-plane motion.
+  *xz*, is kept, with a warning: it ties the wall's $$u_x$$, $$u_y$$ and $$\theta_z$$, not its
+  in-plane motion.
 - In a definition made with an older Alpaca4d, Direction still holds `3`, its old default.
   Clear it to use the points' plane.
 - Diaphragms dominate the global lateral behaviour. Check the direction before reading any

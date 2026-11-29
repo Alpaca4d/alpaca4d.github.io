@@ -31,26 +31,26 @@ included: the point OpenSees takes the section's moments about, and the **Centro
 
 | Arrow | Axis | World direction | Moment about it |
 | --- | --- | --- | --- |
-| **Green**, labelled `y, My` | local *y* | world **X** | My |
-| **Blue**, labelled `z, Mz` | local *z* | world **Y** | Mz |
-| **Red** ⊙, labelled `x` | the beam's axis, x = y × z | world **Z**, out of the drawing | — |
+| **Green**, labelled `y, My` | local *y* | world **X** | $$M_y$$ |
+| **Blue**, labelled `z, Mz` | local *z* | world **Y** | $$M_z$$ |
+| **Red** ⊙, labelled `x` | the beam's axis, $$x = y \times z$$ | world **Z**, out of the drawing | — |
 
 That is the order OpenSees writes a fibre in. Draw the section in the world XY plane and the
 mapping takes care of itself; the arrows are there to confirm it.
 
-**My is the moment about *y*, Mz the moment about *z***, by the right-hand rule with *x* coming
+**$$M_y$$ is the moment about *y*, $$M_z$$ the moment about *z***, by the right-hand rule with *x* coming
 out of the drawing, towards you in the Top view. The double arrowheads are a moment vector's.
 So:
 
 | Positive | Stretches | Squeezes |
 | --- | --- | --- |
-| My | the fibres on the **+z** side | the −z side |
-| Mz | the fibres on the **−y** side | the +y side |
+| $$M_y$$ | the fibres on the **+z** side | the −z side |
+| $$M_z$$ | the fibres on the **−y** side | the +y side |
 
 This is the convention of [Moment Curvature](moment-curvature.md), whose Direction 0 bends the
 section about *y* and 90 about *z*, of [Interaction Domain](interaction-domain.md) and
-[Domain Check](domain-check.md), and of the [views](domain-views.md), which draw My along X and
-Mz along Y, as the arrows here lie.
+[Domain Check](domain-check.md), and of the [views](domain-views.md), which draw $$M_y$$ along X
+and $$M_z$$ along Y, as the arrows here lie.
 
 The preview also shows every fibre the section contains, so a patch whose mesh is too coarse
 or a layer pointing the wrong way is visible before anything is run.
@@ -77,8 +77,8 @@ along its length: it cracks, yields and softens where they do. That is the beam 
   [Gravity Load](../loads/gravity.md).
 - **What else reads a beam's section** — the stiffness an elastic support is scaled to, the
   colour by material — reads the fibres at their initial stiffness, counted in the material with
-  the most area: the bars of a concrete section count Es / Ec times their area.
-  [Beam Stresses](../results/beam-stresses.md) knows no shape for it and gives N / A only.
+  the most area: the bars of a concrete section count $$E_s/E_c$$ times their area.
+  [Beam Stresses](../results/beam-stresses.md) knows no shape for it and gives $$N/A$$ only.
 - **Not on WithHinges or Truss.** Both refuse a fibre section: WithHinges makes elastic hinge
   sections from the one it is given, and a truss takes one material over its area.
 - **Give steel some hardening.** A force-based beam inverts its sections' stiffness, and a
@@ -102,7 +102,7 @@ along its length: it cracks, yields and softens where they do. That is the beam 
 **GJ is a fixed elastic number.** A fibre section integrates axial and bending response from
 its fibres but has no torsional stiffness of its own, so it has to be given one. The default
 `1e8 kN·m²` is deliberately large: under pure bending torsion never engages. On a beam of a
-frame that twists, give the section's own G J.
+frame that twists, give the section's own $$G J$$.
 {% endhint %}
 
 ## 🔗 Relation to OpenSees

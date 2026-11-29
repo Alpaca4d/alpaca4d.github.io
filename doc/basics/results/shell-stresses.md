@@ -73,12 +73,13 @@ mesh's vertices, not the world: a mesh whose faces point down has its Top layer 
 
 Local *x*, *y* and *z* are axes 1, 2 and 3 of **Local Axes** in Model View, as for
 [Shell Forces](shell-forces.md). A positive direct stress is tension. A positive `mxx` on Shell
-Forces puts the Top layer in tension: σ₁₁ there is positive.
+Forces puts the Top layer in tension: $$\sigma_{11}$$ there is positive.
 
 {% hint style="warning" %}
 **These are local-axis results, and the local axes are per face** unless you set them. Set
 **Local X Axis** on the [ASD Shell](../elements/shell.md) component for any model whose
-σ₁₁ and σ₂₂ you intend to compare from one face to the next. Von Mises is the same in any axes.
+$$\sigma_{11}$$ and $$\sigma_{22}$$ you intend to compare from one face to the next. Von Mises is
+the same in any axes.
 {% endhint %}
 
 ## 🔗 Relation to OpenSees

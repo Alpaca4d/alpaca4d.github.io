@@ -1,7 +1,7 @@
 # Moment Curvature Diagram
 
 Draws the curves of one or more [Moment Curvature](moment-curvature.md) analyses in the Rhino
-viewport, with labelled axes: κ across, M up, each curve's **first yield** in orange and its
+viewport, with labelled axes: $$\kappa$$ across, $$M$$ up, each curve's **first yield** in orange and its
 **ultimate state** in red. Wire several results to compare them, at different axial forces or in
 different directions.
 
@@ -24,7 +24,7 @@ different directions.
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
 | Curves | `Curves` | Curve (list) | Each result's curve, from the origin. |
-| Axes | `Axes` | Line (list) | The κ and M axes. |
+| Axes | `Axes` | Line (list) | The $$\kappa$$ and $$M$$ axes. |
 | CurvatureScale | `CurvatureScale` | Number | Model units per `rad/m`. |
 | MomentScale | `MomentScale` | Number | Model units per `kN·m`. |
 

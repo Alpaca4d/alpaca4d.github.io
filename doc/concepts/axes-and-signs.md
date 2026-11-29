@@ -45,19 +45,19 @@ The forces are signed as OpenSees reports them, in the beam's local axes:
 | N | the member is in tension |
 | Mz | the +*y* side is in compression: sagging, on a beam with *y* up |
 | My | the +*z* side is in tension |
-| Vy | Vy = dMz/dx: a cantilever fixed at I and loaded at J towards −*y* |
-| Vz | Vz = dMy/dx: a cantilever fixed at I and loaded at J towards +*z* |
+| Vy | $$V_y = dM_z/dx$$: a cantilever fixed at I and loaded at J towards −*y* |
+| Vz | $$V_z = dM_y/dx$$: a cantilever fixed at I and loaded at J towards +*z* |
 | Mx | a torque about +*x* is applied at the J end (right-hand rule) |
 
 The two shears do not follow the same rule. OpenSees defines each shear as the slope of the
-moment it goes with, and Mz and My take opposite signs for the same curvature. The stresses
+moment it goes with, and $$M_z$$ and $$M_y$$ take opposite signs for the same curvature. The stresses
 follow from the same signs:
 
 $$\sigma = \frac{N}{A} - \frac{M_z\,y}{I_z} + \frac{M_y\,z}{I_y}$$
 
 [Beam Stresses](../basics/results/beam-stresses.md) and [Utilisation](../basics/results/utilisation.md)
 use these signs as they are. The fibre sections of [Moment Curvature](../basics/moment-curvature/README.md)
-are signed the same way: positive My stretches the +*z* side, positive Mz the −*y* side. Their
+are signed the same way: positive $$M_y$$ stretches the +*z* side, positive $$M_z$$ the −*y* side. Their
 fibres are drawn in the world XY plane, world X being local *y* and world Y local *z*.
 
 ## Local axes of a shell

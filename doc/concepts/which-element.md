@@ -31,7 +31,7 @@ Its transformation is Linear unless its **GeomTransf** says **PDelta** or **Coro
 second holds for large displacements and rotations.
 
 **Beam With Hinges** is the same element with a hinge zone at each end. A released degree of
-freedom becomes a hinge section with that stiffness scaled by 10⁻⁶. It is how a member end is
+freedom becomes a hinge section with that stiffness scaled by $$10^{-6}$$. It is how a member end is
 pinned, or released about one axis. Because the release is a very soft section rather than a
 true free end, it is approximate, and its accuracy depends on the hinge length, which is why that
 length is clamped.

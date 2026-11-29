@@ -159,11 +159,11 @@ The cow weighs 47.4 kN: 1.93 m³ of concrete at 2 500 kg/m³. The reactions add 
 | At the pinned nodes under the hooves | down to -1.4 MPa |
 
 The legs check by hand. At 20 cm up their cross-section is 0.52 m² and carries the 45.7 kN of cow
-above it: 45.7 / 0.52 = -0.089 MPa, against -0.094 MPa in the model.
+above it: $$-45.7\ \text{kN} / 0.52\ \text{m}^2 = -0.089\ \text{MPa}$$, against -0.094 MPa in the model.
 
 The stress under the hooves is not real. Holding a solid at its nodes makes a point support, and
 the stress at a point support grows every time the mesh is refined. That is why **Range** is set to
-±0.15 MPa: fitted to everything drawn, the scale would stretch from -1.4 to +0.3 MPa and leave the
+$$\pm 0.15$$ MPa: fitted to everything drawn, the scale would stretch from -1.4 to +0.3 MPa and leave the
 rest of the cow one colour. Clear Range to see all of it.
 
 Tick another result in Model View's **Results** menu: Von Mises, or Displacement, at most 0.02 mm.
@@ -189,7 +189,7 @@ install yourself: see [Setup](../../setup.md#meshing-with-gmsh).
 | Group | What it does |
 | --- | --- |
 | 1 - The femur's surface, filled with tetrahedra | The bone's closed surface, 2 234 triangles, kept as **Surface nodes** and **Surface triangles**; **Construct Mesh** makes it a mesh. [Mesh Solid](../utility/mesh-solid.md) remeshes it and fills it with tetrahedra about 8 mm across, and 3 mm along the neck, where a [Mesh Refinement](../utility/mesh-refinement.md) on a **Line** from the middle of the head to the shaft asks. |
-| 2 - Bone, and Ten Node Tetrahedra | An [nD](../materials/ND.md) Elastic Isotropic material: cortical bone, E = 17 GPa, ν = 0.3. |
+| 2 - Bone, and Ten Node Tetrahedra | An [nD](../materials/ND.md) Elastic Isotropic material: cortical bone, $$E = 17\ \text{GPa}$$, $$\nu = 0.3$$. |
 | 3 - Held at the knee | Every element's ten nodes from its **Points** output; those in the bottom 2 cm, once each, held in X, Y and Z, as a bone potted in cement for a test. |
 | 4 - The hip's force | The highest node is the top of the head. The force is shared equally among the nodes within 15 mm of it: **List Length** counts them and **Division** gives each its share of the 2 kN, as [Point Loads](../loads/point-load.md). |
 | 5 - Assemble Model | [Assemble](../assemble.md), with a **Tolerance** of 0.0001 m (0.1 mm). The default, 1 cm, is larger than the tetrahedra and would weld their nodes together. [Model View](../visualisation/model-view.md) shows the supports and the loads. |
@@ -247,7 +247,7 @@ weight and a [Natural Vibration](../analysis/natural-vibration.md) analysis on t
 | Group | What it does |
 | --- | --- |
 | 1 - The Rebellious Slave in tetrahedra | The tetrahedra as a mesher writes them: **Nodes**, the 8 406 corner points, and **Tetrahedra**, four node numbers per tetrahedron, one branch each. **List Item** and **Construct Mesh** make each into a four vertex mesh. See [Tetrahedra from a mesher](#tetrahedra-from-a-mesher). |
-| 2 - Marble, and Ten Node Tetrahedra | An [nD](../materials/ND.md) Elastic Isotropic material: Carrara marble, E 50 GPa, ν 0.25, 2 700 kg/m³. |
+| 2 - Marble, and Ten Node Tetrahedra | An [nD](../materials/ND.md) Elastic Isotropic material: Carrara marble, $$E$$ 50 GPa, $$\nu$$ 0.25, 2 700 kg/m³. |
 | 3 - Held at every node under the plinth | Every element's ten nodes from its **Points** output; those below 1 mm, once each, held in X, Y and Z by a [Support](support.md). |
 | 4 - Its own weight | [Gravity Load](../loads/gravity.md) in a [Load Pattern](../loads/load-pattern.md). |
 | 5 - Assemble, solve, and the vertical stress | [Assemble](../assemble.md), with **Tolerance** 0.1 mm, and [Run Analysis](../analysis/run-analysis.md); [Model View](../visualisation/model-view.md) draws σ33, the vertical stress, in iso-surfaces over -0.4 to 0 MPa, with the edges of the tetrahedra on the statue's surface. |

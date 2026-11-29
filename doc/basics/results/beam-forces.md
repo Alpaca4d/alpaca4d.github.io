@@ -27,8 +27,8 @@ branch, the values are at the element's integration points, ordered from the I e
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
 | N | `N` | Number (tree) | Axial force, in `kN`. Positive is tension. |
-| Vy | `Vy` | Number (tree) | Shear along the local *y* axis, in `kN`. Vy = dMz/dx. |
-| Vz | `Vz` | Number (tree) | Shear along the local *z* axis, in `kN`. Vz = dMy/dx. |
+| Vy | `Vy` | Number (tree) | Shear along the local *y* axis, in `kN`. $$V_y = dM_z/dx$$. |
+| Vz | `Vz` | Number (tree) | Shear along the local *z* axis, in `kN`. $$V_z = dM_y/dx$$. |
 | Mx | `Mx` | Number (tree) | Torsion about the local *x* axis, in `kN·m`. Right-hand rule about *x*. |
 | My | `My` | Number (tree) | Bending about the local *y* axis, in `kN·m`. Positive puts the +*z* side in tension. |
 | Mz | `Mz` | Number (tree) | Bending about the local *z* axis, in `kN·m`. Positive puts the +*y* side in compression. |
@@ -73,21 +73,21 @@ Model View. Left without a **ZAxis**, a beam has *y* pointing up and *z* horizon
 
 | Force | Positive when | Stress it causes |
 | --- | --- | --- |
-| N | the member is in tension | σ = N / A |
-| Mz | the +*y* side is in compression — sagging, on a beam with *y* up | σ = −Mz · y / Iz |
-| My | the +*z* side is in tension | σ = +My · z / Iy |
-| Vy | Vy = dMz/dx: a cantilever fixed at I and loaded at J towards −*y* | |
-| Vz | Vz = dMy/dx: a cantilever fixed at I and loaded at J towards +*z* | |
+| N | the member is in tension | $$\sigma = N/A$$ |
+| Mz | the +*y* side is in compression — sagging, on a beam with *y* up | $$\sigma = -M_z y / I_z$$ |
+| My | the +*z* side is in tension | $$\sigma = +M_y z / I_y$$ |
+| Vy | $$V_y = dM_z/dx$$: a cantilever fixed at I and loaded at J towards −*y* | |
+| Vz | $$V_z = dM_y/dx$$: a cantilever fixed at I and loaded at J towards +*z* | |
 | Mx | a torque about +*x* is applied at the J end (right-hand rule) | |
 
 The two shears do not follow the same rule. That is OpenSees's convention, not a slip: it
-defines each shear as the slope of the moment it goes with, and Mz and My take opposite signs
+defines each shear as the slope of the moment it goes with, and $$M_z$$ and $$M_y$$ take opposite signs
 for the same curvature. [Beam Stresses](beam-stresses.md) and [Utilisation](utilisation.md)
 use these signs as they are.
 
 ## 💡 Sections without shear
 
 A [Generic Section](../sections/parametric-cross-section.md) with **AlphaY** or **AlphaZ** of 0 is
-rigid in shear, and OpenSees records only N, Mz, My and Mx along a beam made of it. Vy and Vz are then
-worked out as the slopes of Mz and My along the beam. That is exact for the loads Alpaca4d puts
-on beams: under a uniform load the moments are quadratic along the beam.
+rigid in shear, and OpenSees records only $$N$$, $$M_z$$, $$M_y$$ and $$M_x$$ along a beam made
+of it. $$V_y$$ and $$V_z$$ are then worked out as the slopes of $$M_z$$ and $$M_y$$ along the
+beam. That is exact for the loads Alpaca4d puts on beams: under a uniform load the moments are quadratic along the beam.

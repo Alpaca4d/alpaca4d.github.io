@@ -37,12 +37,12 @@ Alpaca4d and FEM-Design both work in metres and kilonewtons. Masses go from kilo
 | Alpaca4d | FEM-Design |
 | --- | --- |
 | A grade from [Material Database](../materials/MaterialDatabase.md) that FEM-Design's library has, such as `S355`, `C30_37` or `C24` | That library material: `S 355`, `C30/37`, `C24`. FEM-Design can design with it. |
-| Any other material, such as a plastic or one typed in by hand | A custom material with Alpaca's E, G, Poisson's ratio and density. FEM-Design analyses it, but does not design with it. |
+| Any other material, such as a plastic or one typed in by hand | A custom material with Alpaca's $$E$$, $$G$$, Poisson's ratio and density. FEM-Design analyses it, but does not design with it. |
 
 A library material is analysed with FEM-Design's own values. Where its modulus differs from
 Alpaca's by more than 1% the report warns, and where its density differs by more than 2% it
 says so, since FEM-Design's self-weight follows. Alpaca's `C30_37`, for one, has
-E = 30 000 N/mm², and FEM-Design's C30/37 has 33 000 N/mm².
+$$E = 30\,000\ \text{N/mm}^2$$, and FEM-Design's C30/37 has 33 000 N/mm².
 
 ### Sections
 
@@ -52,7 +52,7 @@ E = 30 000 N/mm², and FEM-Design's C30/37 has 33 000 N/mm².
 | A [circular](../sections/circular.md) tube or a [hollow rectangle](../sections/rectangular-hollow.md) of a catalogue size, in a library steel | FEM-Design's profile of that size: KCKR or CHS, KKR or VKR, cold-formed first |
 | A [rectangle](../sections/rectangular.md) in a library concrete or timber, or a solid circle in concrete | FEM-Design's concrete or timber profile of that size |
 | Any other [Rectangular](../sections/rectangular.md), [Circular](../sections/circular.md), [Rectangular Hollow](../sections/rectangular-hollow.md), [I](../sections/h-section.md) or [Double L-Angle](../sections/double-angle.md) section | A section drawn from its outline, named like `Alpaca, I, 300x200x6.5x10`, from which FEM-Design works out the properties |
-| A [Generic Section](../sections/parametric-cross-section.md), known only by A, I and J | No section: the beam becomes a fictitious bar with the same EA, EI, GJ and mass per length, which FEM-Design does not design |
+| A [Generic Section](../sections/parametric-cross-section.md), known only by $$A$$, $$I$$ and $$J$$ | No section: the beam becomes a fictitious bar with the same $$EA$$, $$EI$$, $$GJ$$ and mass per length, which FEM-Design does not design |
 
 FEM-Design's library profiles have their root and corner radii, so their properties differ a
 little from those Alpaca computes for the same profile.

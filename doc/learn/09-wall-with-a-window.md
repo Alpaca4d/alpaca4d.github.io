@@ -33,8 +33,9 @@ picking the right Grasshopper snippet, and see what each wrong one would build.
 
 A concrete wall 5.5 m long, 4 m tall and 200 mm thick stands on its foundation. A window 1.5 m
 square is cut into its middle, its sill 1 m up. A floor bears on its top: 50 kN on each of 12 points
-0.5 m apart, 600 kN in all. Concrete is E = 33 000 MPa with a Poisson's ratio of 0.2. Alpaca4d works
-in metres and kilonewtons ([Units](../concepts/units.md)), so E is 33 000 000 kN/m², the thickness 0.2.
+0.5 m apart, 600 kN in all. Concrete is $$E = 33\,000\ \text{MPa}$$ with a Poisson's ratio of 0.2.
+Alpaca4d works in metres and kilonewtons ([Units](../concepts/units.md)), so $$E$$ is 33 000 000
+kN/m², the thickness 0.2.
 
 ## Steps
 
@@ -51,7 +52,8 @@ in metres and kilonewtons ([Units](../concepts/units.md)), so E is 33 000 000 kN
 3. **The shell.** An [nD](../basics/materials/ND.md) material, **Concrete**, into a
    [Plate Fiber Section](../basics/sections/plate-fiber.md) of **Thickness** 0.2, and the mesh and
    the section into an [ASD Shell](../basics/elements/shell.md): one shell per quad. **Unit X** goes
-   into its Local X, so that σ11 is the stress along the wall and σ22 the stress up it.
+   into its Local X, so that $$\sigma_{11}$$ is the stress along the wall and $$\sigma_{22}$$ the stress
+   up it.
 4. **The supports.** A [Support](../basics/elements/support.md), **Foundation**, with the base
    points in its Position and nothing else wired: every input left empty holds that way, so the wall
    stands on its foundation as if cast onto it.
@@ -74,8 +76,8 @@ Far from the window, the floor's 600 kN is spread along the whole wall:
 
 $$\sigma = \frac{F}{L\,t} = \frac{600}{5.5 \times 0.2} = 545\ \text{kN/m}^2 = 0.55\ \text{MPa}$$
 
-Beside the window there is less wall to carry the same force: the two piers are 5.5 − 1.5 = 4 m
-long between them.
+Beside the window there is less wall to carry the same force: the two piers are
+$$5.5 - 1.5 = 4\ \text{m}$$ long between them.
 
 $$\sigma = \frac{F}{(L - w)\,t} = \frac{600}{4 \times 0.2} = 750\ \text{kN/m}^2 = 0.75\ \text{MPa}$$
 
@@ -92,7 +94,7 @@ lintel or a rounded corner helps.
   The wall works as a shear wall: the lines cross it on the diagonals, and the window's corners
   reach 4.5 MPa.
 - **Widen the window**: type corners 1.5 and 4 m along into Window. The piers are then 3 m long,
-  and carry 600 / (3 × 0.2) = 1.0 MPa on average.
+  and carry $$600/(3 \times 0.2) = 1.0\ \text{MPa}$$ on average.
 - **Take the window away**: wire only the outline into Boundary Surfaces. The lines run straight
   down, and the wall carries about 0.55 MPa all across it.
 

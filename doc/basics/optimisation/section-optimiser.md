@@ -42,14 +42,14 @@ is static, in one step. Press **Escape** to stop after the iteration under way.
 | LengthZ | `LengthZ` | Number (list) | worked out from the model | Buckling length about local *z*, the major axis of an I, in `m`. Empty: worked out from the model. One value, or one per beam. In the **Design** menu. |
 | LengthLT | `LengthLT` | Number (list) | worked out from the model | Distance between lateral restraints, for lateral-torsional buckling, in `m`, as in Utilisation. Empty: worked out from the model. In the **Design** menu. |
 | Load | `Load` | Text (list) | `ShearCentre` | Where the load along each beam acts on its section, for lateral-torsional buckling: `ShearCentre`, `Destabilising` (or `Top`) or `Stabilising` (or `Bottom`). One value, or one per beam. In the **Design** menu. |
-| Sway | `Sway` | Boolean (list) | `false` | The beam belongs to a frame that buckles by swaying: Cm = 0.9 about both axes (Table B.3). One value, or one per beam. In the **Design** menu. |
+| Sway | `Sway` | Boolean (list) | `false` | The beam belongs to a frame that buckles by swaying: $$C_m = 0.9$$ about both axes (Table B.3). One value, or one per beam. In the **Design** menu. |
 | System | `System` | Text | `Auto` | How the system of equations is solved, as in [Analysis Settings](../analysis/analysis-settings.md): Mumps on every core when the OpenSees has it, BandSPD when not. Reach for `UmfPack` if a model refuses to solve: it assumes nothing about the matrix. Connect a Value List for the options: `BandGen`, `BandSPD`, `ProfileSPD`, `SuperLU`, `UmfPack`, `SparseSYM`, `SparseSPD`, `SparseGeneral`, `FullGeneral`, `Mumps`, `Auto`. In the **Analysis** menu. |
 | Algorithm | `Algorithm` | Text | `Newton` | How each analysis is iterated to equilibrium. `Linear` does one solve with no iteration: a little faster on an elastic model, and only right on one. Connect a Value List for the options: `Linear`, `Newton`, `NewtonLineSearch`, `ModifiedNewton`, `KrylovNewton`, `SecantNewton`, `BFGS`, `Broyden`. In the **Analysis** menu. |
-| ServiceClass | `ServiceClass` | Integer (list) | `1` | Timber: the service class, 1, 2 or 3 (EN 1995-1-1 2.3.1.3), which sets k_mod with the duration of the loads — the shortest **Duration** among the model's [Load Patterns](../loads/load-pattern.md). One value, or one per beam. In the **Design** menu. |
+| ServiceClass | `ServiceClass` | Integer (list) | `1` | Timber: the service class, 1, 2 or 3 (EN 1995-1-1 2.3.1.3), which sets $$k_{mod}$$ with the duration of the loads — the shortest **Duration** among the model's [Load Patterns](../loads/load-pattern.md). One value, or one per beam. In the **Design** menu. |
 | γM | `γM` | Number | *(empty)* | Timber: the partial factor for the material. Empty takes Table 2.3's — 1.3 for solid timber, 1.25 for glulam. In the **Design** menu. |
 | γc | `γc` | Number | `1.5` | Concrete: the partial factor for concrete in persistent and transient combinations (EN 1992-1-1 Table 2.1N); an accidental one takes 1.2. In the **Design** menu. |
 | γs | `γs` | Number | `1.15` | Concrete: the partial factor for the reinforcement; an accidental combination takes 1.0. In the **Design** menu. |
-| αcc | `αcc` | Number | `1.0` | Concrete: α_cc of f_cd = α_cc f_ck / γc (3.1.6), 1.0 as recommended; some National Annexes take 0.85. In the **Design** menu. |
+| αcc | `αcc` | Number | `1.0` | Concrete: $$\alpha_{cc}$$ of $$f_{cd} = \alpha_{cc} f_{ck}/\gamma_c$$ (3.1.6), 1.0 as recommended; some National Annexes take 0.85. In the **Design** menu. |
 | φef | `φef` | Number | `0` | Concrete: the effective creep ratio of columns (5.8.4), for their slenderness limit and curvature. In the **Design** menu. |
 
 ### Outputs
@@ -100,13 +100,13 @@ A concrete group is a ladder: [Concrete Sections](../sections/concrete-section.m
 class, the bars growing down the list — `2Ø16`, `3Ø16`, `3Ø20`, `4Ø20` at the bottom of a beam, say —
 in the order you would pay for them. Give the group **Uniform** off and each piece of a member takes
 the first rung that passes it, as the bars of a real beam follow its moment: more in the span, less
-near the supports. The checks are Utilisation's **Concrete** type: the section under N, My and Mz, the
-member as a column, shear with the stirrups given, the members and buckling lengths worked out from
-the model as there, or given in **LengthY** and **LengthZ**.
+near the supports. The checks are Utilisation's **Concrete** type: the section under $$N$$, $$M_y$$ and
+$$M_z$$, the member as a column, shear with the stirrups given, the members and buckling lengths
+worked out from the model as there, or given in **LengthY** and **LengthZ**.
 
 The analysis sees each Concrete Section as gross concrete, so the rungs of a ladder are equally stiff:
 the forces stay as they are, and the second iteration only confirms the first. Each section's
-domain is drawn only where its checks need it — for a beam, the levels around N = 0, a few hundredths
+domain is drawn only where its checks need it — for a beam, the levels around $$N = 0$$, a few hundredths
 of a second — and kept; every check after that takes microseconds. A pool of 25 sections costs the
 first iteration about two seconds.
 
@@ -115,8 +115,8 @@ first iteration about two seconds.
 Give it the model [Load Combination](../loads/load-combination.md) hands on, and it sizes over the
 model's ultimate combinations — ULS, accidental and seismic: in every iteration each one is solved
 on its own, as Run Analysis solves them, and every beam is checked under each, the worst governing.
-Each combination's own patterns set its check: for timber, the k_mod of the shortest duration among
-them, and γM 1.0 in an accidental one. The serviceability combinations play no part, and a model
+Each combination's own patterns set its check: for timber, the $$k_{mod}$$ of the shortest duration among
+them, and $$\gamma_M$$ 1.0 in an accidental one. The serviceability combinations play no part, and a model
 with only those is an error. Without combinations, every load pattern acts at once, at its own
 factor.
 

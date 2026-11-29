@@ -34,7 +34,7 @@ The **WithHinges** type of the beam component takes a release for each end.
 
 - **Ry** and **Rz** are about the beam's local *y* and *z* axes. To release one only, turn on
   **Local Axes** in Model View to see which is which.
-- A release is a very soft hinge section, its stiffness scaled by 10⁻⁶, not a true free end, so
+- A release is a very soft hinge section, its stiffness scaled by $$10^{-6}$$, not a true free end, so
   the moment there is small rather than zero. **LpI** and **LpJ** are clamped to 0.02 – 0.10.
 - To free a beam in torsion as well, release **Rx** at one end only. Released at both ends, the
   beam is free to spin about its own axis, held only by the two soft hinges.

@@ -34,11 +34,11 @@ For **transient** analysis. The standard implicit time-stepping scheme.
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| Gamma | `Gamma` | Number | `0.5` | Newmark γ. |
-| Beta | `Beta` | Number | `0.25` | Newmark β. |
+| Gamma | `Gamma` | Number | `0.5` | Newmark $$\gamma$$. |
+| Beta | `Beta` | Number | `0.25` | Newmark $$\beta$$. |
 
-`γ = 0.5, β = 0.25` is the average acceleration method: unconditionally stable and free of
-numerical damping. `γ > 0.5` introduces numerical damping, which can help a noisy non-linear
+$$\gamma = 0.5$$, $$\beta = 0.25$$ is the average acceleration method: unconditionally stable and free of
+numerical damping. $$\gamma > 0.5$$ introduces numerical damping, which can help a noisy non-linear
 run at the cost of some accuracy.
 
 ### Inputs — CentralDifference

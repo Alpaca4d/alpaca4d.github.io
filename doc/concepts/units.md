@@ -57,10 +57,10 @@ when all of them are in units that fit together. Alpaca4d writes the deck in `kN
 and the mass unit that goes with them is the tonne (`kN·s²/m`), not the kilogram. So every mass
 and density you give in `kg` is divided by 1000 as the deck is written: element densities and
 [Mass Point](../basics/loads/mass-point.md) masses alike, so the two are on the same footing.
-Self-weight is worked out by Alpaca4d with g = 9.81 `m/s²`.
+Self-weight is worked out by Alpaca4d with $$g = 9.81\ \text{m/s}^2$$.
 
 {% hint style="info" %}
-A ground-motion record in *g* is not converted for you. Multiply it by 9.81, in the file or on the
+A ground-motion record in $$g$$ is not converted for you. Multiply it by 9.81, in the file or on the
 **Factor** of its [Load Pattern](../basics/loads/load-pattern.md), so that it is in `m/s²`.
 {% endhint %}
 

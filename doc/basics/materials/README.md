@@ -9,8 +9,8 @@ interchangeable — a component that wants one will refuse the other.
 | **nD** | The full 2D/3D stress–strain law at a Gauss point. Shells, bricks, tetrahedra. | [nD](ND.md) |
 
 Both can also be pulled from the [Material Database](MaterialDatabase.md), which fills in
-standard grades of steel, concrete, timber and plastic so you do not have to type *E*, *G*,
-*ν* and *ρ* by hand.
+standard grades of steel, concrete, timber and plastic so you do not have to type $$E$$, $$G$$,
+$$\nu$$ and $$\rho$$ by hand.
 
 For the non-linear materials used by fibre sections — `Concrete01`, `Steel01`,
 `ReinforcingSteel` — see [Moment Curvature](../moment-curvature/README.md). For steel that yields

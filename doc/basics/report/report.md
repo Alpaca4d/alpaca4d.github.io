@@ -189,8 +189,8 @@ This writes the table of natural frequencies, and under it the first six mode sh
 | `{ "figure": { ... } }` | A picture of a model, drawn by Model View with the settings below. |
 | `{ "figures": [ { ... }, { ... } ], "columns": 2 }` | Pictures side by side. |
 | `{ "image": "sketch.png", "caption": "..." }` | A picture file, its path from the Grasshopper file's folder or a full one. `"width"` as a figure's. |
-| `{ "repeat": "step", "of": "pushover", "steps": { "spread": 4 }, "columns": 2, "content": [ ... ] }` | Its content once for each of the steps `steps` picks of a static or pushover model: `last`, a list of steps from 0, or `{ "spread": n }` for n steps spread over the analysis, the last at its end. `{step}` is the step it is on. |
-| `{ "repeat": "mode", "of": "vibration", "modes": "all", "columns": 2, "content": [ ... ] }` | Its content once for each mode of the model `of` names, `{mode}` the mode it is on. `modes` is `all`, a range `1-4`, a list `1,3,5` or `[1, 3, 5]`, or a number n for the first n. With `columns`, the pictures it makes go that many to a row. |
+| `{ "repeat": "step", "of": "pushover", "steps": { "spread": 4 }, "columns": 2, "content": [ ... ] }` | Its content once for each of the steps `steps` picks of a static or pushover model: `last`, a list of steps from 0, or `{ "spread": n }` for $$n$$ steps spread over the analysis, the last at its end. `{step}` is the step it is on. |
+| `{ "repeat": "mode", "of": "vibration", "modes": "all", "columns": 2, "content": [ ... ] }` | Its content once for each mode of the model `of` names, `{mode}` the mode it is on. `modes` is `all`, a range `1-4`, a list `1,3,5` or `[1, 3, 5]`, or a number $$n$$ for the first $$n$$. With `columns`, the pictures it makes go that many to a row. |
 | `{ "group": [ ... ] }` | The entries in it, in their order: what [Report View](report-view.md) hands on for a picture with its tables. |
 | `{ "pagebreak": true }` | What follows starts on a new page. |
 | `{ "contents": "Contents", "depth": 2 }` | The table of contents: the headings down to `depth` (1 the chapters, 2 their sections too, 3 every heading), each with its number and page, under its title. `"contents": true` titles it Contents. |
@@ -241,15 +241,15 @@ does not go unnoticed.
 | Table | Holds |
 | --- | --- |
 | `model.summary` | Nodes, elements by type, supports, load patterns, mass, extent and the analyses given. |
-| `model.sections` | Each beam section: material, how many elements, their length, A, Iy, Iz and J. |
-| `model.materials` | Each beam material: E, G, Poisson's ratio and density. |
+| `model.sections` | Each beam section: material, how many elements, their length, $$A$$, $$I_y$$, $$I_z$$ and $$J$$. |
+| `model.materials` | Each beam material: $$E$$, $$G$$, Poisson's ratio and density. |
 | `model.supports` | Each support: where it is, and which of Tx, Ty, Tz, Rx, Ry, Rz it holds. |
 | `static.displacements` | The largest and smallest displacement along X, Y and Z, and the largest overall, with their nodes. |
 | `static.reactions` | The reactions at each support, and their sum, in the global axes. |
 | `vibration.modes` | Each mode's eigenvalue, angular frequency, frequency and period. |
 | `vibration.massRatios` | Each mode's participating mass along X, Y and Z, as a percentage, and the running total. |
 | `buckling.factors` | Each buckling mode's load factor. |
-| `footfall.response` | The nodes that respond most to footfall, worst first: their response factor R, its steady-state and transient parts, their accelerations and the pace that gives R. |
+| `footfall.response` | The nodes that respond most to footfall, worst first: their response factor $$R$$, its steady-state and transient parts, their accelerations and the pace that gives $$R$$. |
 | `loads.patterns` | Each load pattern: its factor, its loads, and the force they add up to along X, Y and Z, with the total. |
 | `loads.combinations` | Each [load combination](../loads/load-combination.md) of the models given: its type, and its patterns with their factors. |
 | `static.combinations` | Each combination analysed, or each static model given: its largest displacement and node, and the sum of its reactions. |
@@ -274,7 +274,7 @@ thousands separated.
 | --- | --- |
 | `{title}`, `{subtitle}`, `{project}`, `{author}`, `{date}` | The template's own. |
 | `{mode}` | Inside a repeat, the mode it is on. |
-| `{frequency}`, `{period}`, `{omega}`, `{eigenvalue}`, `{factor}` | Inside a repeat, that mode's f [Hz], T [s], ω, ω², or its buckling load factor. |
+| `{frequency}`, `{period}`, `{omega}`, `{eigenvalue}`, `{factor}` | Inside a repeat, that mode's $$f$$ [Hz], $$T$$ [s], $$\omega$$, $$\omega^2$$, or its buckling load factor. |
 | `{step}`, `{steps}` | Inside a repeat over steps, the step it is on, from 0, and how many the analysis recorded. |
 | `{page}`, `{pages}` | In a title block, the page's number and how many there are. |
 | `{model.nodes}`, `{model.elements}`, `{model.beams}`, `{model.shells}`, `{model.solids}` | How many the model has. |
@@ -282,8 +282,8 @@ thousands separated.
 | `{model.mass}` | The model's mass, in kg. |
 | `{static.maxDisplacement}`, `{static.maxNode}` | The largest displacement of the static model, in mm, and its node. |
 | `{vibration.modes}` | How many modes Natural Vibration found. |
-| `{vibration.frequency[i]}`, `{vibration.period[i]}`, `{vibration.omega[i]}`, `{vibration.eigenvalue[i]}` | Mode i's f [Hz], T [s], ω [rad/s] and ω² [rad²/s²]. |
-| `{buckling.modes}`, `{buckling.factor[i]}` | How many buckling modes, and mode i's load factor. |
+| `{vibration.frequency[i]}`, `{vibration.period[i]}`, `{vibration.omega[i]}`, `{vibration.eigenvalue[i]}` | Mode $$i$$'s $$f$$ [Hz], $$T$$ [s], $$\omega$$ [rad/s] and $$\omega^2$$ [rad²/s²]. |
+| `{buckling.modes}`, `{buckling.factor[i]}` | How many buckling modes, and mode $$i$$'s load factor. |
 | `{footfall.maxFactor}`, `{footfall.maxNode}` | The largest footfall response factor, and its node. |
 | `{footfall.maxSteadyFactor}`, `{footfall.maxTransientFactor}`, `{footfall.maxSteadyAcceleration}`, `{footfall.maxTransientAcceleration}` | The largest of each part of the footfall response, the accelerations in mm/s²; with `Node` after it, its node: `{footfall.maxSteadyFactorNode}`. |
 

@@ -69,7 +69,8 @@ load for it is
 
 $$P_{cr} = \frac{\pi^2 E I}{L^2}$$
 
-with E = 210 000 MPa, L = 3 m and I = π(D⁴ − d⁴)/64 = π(0.0603⁴ − 0.0539⁴)/64 = 2.347 × 10⁻⁷ m⁴:
+with $$E = 210\,000\ \text{MPa}$$, $$L = 3\ \text{m}$$ and
+$$I = \pi (D^4 - d^4)/64 = \pi (0.0603^4 - 0.0539^4)/64 = 2.347 \times 10^{-7}\ \text{m}^4$$:
 
 $$P_{cr} = \frac{\pi^2 \times 210\,000\,000 \times 2.347 \times 10^{-7}}{3^2} = 54.0\ \text{kN} = 6.76 \times 8\ \text{kN}$$
 

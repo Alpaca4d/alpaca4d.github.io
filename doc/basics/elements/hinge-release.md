@@ -48,7 +48,7 @@ The sense is inverted relative to what the word "release" suggests: `true` means
 ## 🔗 Relation to OpenSees
 
 There is no OpenSees release command. A released DOF becomes a hinge section with that
-property scaled by **10⁻⁶**, placed by `HingeRadau` — see
+property scaled by **$$10^{-6}$$**, placed by `HingeRadau` — see
 [Beam With Hinges](beam-with-hinges.md#relation-to-opensees) for the mapping from each
 boolean to the section property it softens.
 

@@ -73,7 +73,7 @@ For the analysis, and only for it (the model connected is not changed):
   of Greenhill's.
 - A joint band - a thin band of solids standing in for springs spread over a horizontal joint,
   its material an Elastic Orthotropic marked as a surface connection, as the printed cylinder
-  example's joints are - gets the geometric stiffness of a joint, not of a band. A band *t* thick
+  example's joints are - gets the geometric stiffness of a joint, not of a band. A band $$t$$ thick
   under a pressure $$\sigma$$ would also soften against slip by $$\sigma / t$$, which springs of
   no thickness never do, and buckle in shear at $$\sigma = k_s t$$; so the slip across it is left
   out, and a stack of layers on slipping joints buckles at Haringx's load, as a laminated rubber
@@ -90,8 +90,8 @@ A PDelta beam only feels the sway of its chord, the line between its ends. That 
 of a frame needs, so a frame can be left as it is. A member that buckles on its own, bowing
 between its ends, needs to be split into several elements.
 
-With n elements to a half wave of the buckled shape, the load factor comes out about
-85 % / n² too high:
+With $$n$$ elements to a half wave of the buckled shape, the load factor comes out about
+$$85\% / n^2$$ too high:
 
 | Divisions | Load factor of a member buckling on its own |
 | --- | --- |
@@ -205,8 +205,8 @@ arch of bricks of 20 000 equations took 3 minutes numbered along its length, 10 
 random, and half a second with AMD.
 
 A model with no beams or trusses, of solids and shells alone, needs one print. OpenSees gives
-neither a geometric stiffness, so `K - K_G` under the loads would be `K` again: the deck prints
-`K` before the loads, without a step, as `printA` forms it itself, and solves only the step to
+neither a geometric stiffness, so $$\mathbf{K} - \mathbf{K}_G$$ under the loads would be $$\mathbf{K}$$ again: the deck
+prints $$\mathbf{K}$$ before the loads, without a step, as `printA` forms it itself, and solves only the step to
 the loads, for the stresses.
 
 ```tcl

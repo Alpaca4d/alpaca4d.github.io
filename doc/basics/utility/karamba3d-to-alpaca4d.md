@@ -58,7 +58,7 @@ in kilograms.
 | Rectangle, box, I or circle cross-section | Alpaca's own [Rectangular](../sections/rectangular.md), [Rectangular Hollow](../sections/rectangular-hollow.md), [I](../sections/h-section.md) or [Circular](../sections/circular.md) section, when its area and second moments are within 1% of Karamba's and its torsion constant within 5% |
 | Any other cross-section, or one outside those limits | A [Generic Section](../sections/parametric-cross-section.md) with Karamba's properties |
 | Shell | [ASD Shell](../elements/shell.md) triangles: a quadrilateral face is split into two |
-| Shell material | Isotropic, from E and Poisson's ratio: its G is E / 2(1 + ν), not Karamba's |
+| Shell material | Isotropic, from $$E$$ and Poisson's ratio: its $$G$$ is $$E / 2(1 + \nu)$$, not Karamba's |
 | Support | [Support](../elements/support.md). A support with turned axes is held by a very stiff spring on an extra node. |
 | Point load, uniform line load over a whole beam | The same loads, in the load pattern of their load case |
 | Mesh load | The point loads on nodes and line loads on beams Karamba spreads it into |

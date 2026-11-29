@@ -20,7 +20,7 @@ enough, and which check governs.
 
 1. On Material Library Elastic, set **Type** to `Steel` and **Grade** to your grade, or type it into
    **Material Name**: `S355`. The grade goes with the material, and that is how Utilisation knows
-   the beam is steel, and its fy.
+   the beam is steel, and its $$f_y$$.
 2. Wire the material into the **Material** input of the Steel Section Library, and pick the profile
    with **Family** and **Section**, or type it into **Section Name**: `HEA200`. Left empty,
    **Material** is an elastic steel with no grade, which Utilisation does not check.
@@ -66,5 +66,5 @@ enough, and which check governs.
 - [Utilisation](../../basics/results/utilisation.md) — every check, its clause and the messages
 - [Material Library Elastic](../../basics/materials/MaterialDatabase.md) — the grades, and a database of your own
 - [Steel Section Library](../../basics/sections/library.md) — the 628 profiles
-- [Steel Cantilever](https://alpaca4d.github.io/examples/steel-cantilever/) — a cantilever checked, and why its lengths are 2 L
+- [Steel Cantilever](https://alpaca4d.github.io/examples/steel-cantilever/) — a cantilever checked, and why its lengths are $$2L$$
 - [Footbridge Study](https://alpaca4d.github.io/examples/footbridge-study/) — 108 truss designs, each checked with Utilisation

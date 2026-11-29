@@ -5,7 +5,7 @@ zones at the ends. The interior stays linear elastic, and `HingeRadau` integrati
 end integration points inside the hinge lengths.
 
 Alpaca4d builds the hinge by taking the element's own section and scaling the stiffness of
-each **released** degree of freedom by 10⁻⁶ — so a release is a very soft hinge section, not
+each **released** degree of freedom by $$10^{-6}$$ — so a release is a very soft hinge section, not
 a true free end.
 
 ## 🔧 Grasshopper component
@@ -26,21 +26,21 @@ There is no separate component. Right-click the **ForceBeamColumn** component an
 | GeometricTransformation | `GeomTransf` | Text | Linear | **Linear**, **PDelta** or **Corotational**, typed or from a Value List, which fills itself with the three. Built on the line and `ZAxis`. See [ForceBeamColumn](force-beam-column.md) for which to pick. A transformation made in code is taken as it is. |
 | ZAxis | `ZAxis` | Vector | horizontal | Local *z* axis of the element. If left empty it is horizontal, so local *y* — the depth of an I-section, the height of a rectangle — points as near straight up as the beam allows, and gravity bends a floor beam about its strong axis (`Vy`, `Mz`). A vertical member gets local *y* along global X. |
 | ReleaseI | `ReleaseI` | Release | fully fixed | Release condition at the **I** end, from [Hinge Release](hinge-release.md). |
-| LpI | `LpI` | Number | `0.05` | Hinge length at the **I** end, **as a fraction of the element length L**. |
+| LpI | `LpI` | Number | `0.05` | Hinge length at the **I** end, **as a fraction of the element length $$L$$**. |
 | ReleaseJ | `ReleaseJ` | Release | fully fixed | Release condition at the **J** end. |
-| LpJ | `LpJ` | Number | `0.05` | Hinge length at the **J** end, as a fraction of L. |
+| LpJ | `LpJ` | Number | `0.05` | Hinge length at the **J** end, as a fraction of $$L$$. |
 | Colour | `Colour` | Colour | Alpaca4d hinged-beam colour | Display colour in the Rhino viewport. |
 | ElementId | `ElementId` | Text | *(empty)* | A name to find the element's results by. Several elements can share one. Optional free text: one name over twenty curves labels all twenty, and asking for it returns all twenty. Give a list to name them apart. |
 
 {% hint style="warning" %}
-**LpI and LpJ are ratios, not lengths.** `0.05` means 5 % of the chord length L, whatever
+**LpI and LpJ are ratios, not lengths.** `0.05` means 5 % of the chord length $$L$$, whatever
 units the model is drawn in. Empty or non-positive values fall back to `0.05`; anything else
 is clamped to **\[0.02, 0.10]**.
 
 The clamp is not cosmetic. `HingeRadau` gives the two interior points a weight of
-`0.5 - 2(lpI + lpJ)/L`, so `lpI + lpJ` has to stay below `L/4`; capping each end at `0.10`
-keeps that weight at 0.30 or above. And below `0.02` the 10⁻⁶ softening no longer reads as a
-release, because the released flexibility scales with `lp/L`.
+$$0.5 - 2(l_{pI} + l_{pJ})/L$$, so $$l_{pI} + l_{pJ}$$ has to stay below $$L/4$$; capping each end at `0.10`
+keeps that weight at 0.30 or above. And below `0.02` the $$10^{-6}$$ softening no longer reads as a
+release, because the released flexibility scales with $$l_p/L$$.
 {% endhint %}
 
 ### Outputs
@@ -76,7 +76,7 @@ element forceBeamColumn $eleTag $iNode $jNode $transfTag \
 ```
 
 - `$secTagI` / `$secTagJ` — auto-generated elastic sections for the hinge zones. Released
-  DOFs have their stiffness scaled by 10⁻⁶.
+  DOFs have their stiffness scaled by $$10^{-6}$$.
 - `$lpI` / `$lpJ` — the **absolute** hinge lengths, computed as `ratio × L` from the LpI/LpJ
   inputs.
 - `$secTagC` — the interior elastic section, i.e. the **Section** input.

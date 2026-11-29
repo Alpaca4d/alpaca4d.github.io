@@ -29,7 +29,7 @@ time and watch what each wrong piece would carve.
 ## The block
 
 The chasm is 12 m across. The block that fills it is 4 m deep and 1.2 m wide, in C30/37 concrete
-(E = 33 000 MPa, 2.5 t/m³), cut into 30 × 10 bricks of 0.4 m: 300 bricks, 144 t. Topology
+($$E = 33\,000\ \text{MPa}$$, 2.5 t/m³), cut into 30 × 10 bricks of 0.4 m: 300 bricks, 144 t. Topology
 Optimisation runs without a license on models of up to 500 elements. A walkway of 5 kN/m² stands on
 its top row, the deck. Alpaca4d works in metres and kilonewtons ([Units](../concepts/units.md)).
 
@@ -40,7 +40,7 @@ its top row, the deck. Alpaca4d works in metres and kilonewtons ([Units](../conc
    [Mesh Series to Brick](../basics/utility/mesh-series-to-brick.md) makes a layer of bricks between
    each level and the next: 10 layers need 11 levels. It makes them from the bottom up, so the
    deck's 30 bricks are the last.
-2. **Concrete.** **Split List** cuts the bricks at **Deck starts**, 30 × 9 = 270: the first 270 into
+2. **Concrete.** **Split List** cuts the bricks at **Deck starts**, $$30 \times 9 = 270$$: the first 270 into
    the [SSP Brick](../basics/elements/brick.md) named Domain, the last 30 into the one named Deck.
    Both take the C30/37 [nD material](../basics/materials/ND.md). The name in ElementId is how
    Topology Optimisation will find the deck.
@@ -48,9 +48,9 @@ its top row, the deck. Alpaca4d works in metres and kilonewtons ([Units](../conc
    at X = 12, each at both edges across, at the bottom of the block. **Free** frees Rx, Ry and Rz,
    which a brick's node does not have anyway; Tx, Ty and Tz are held at both, so the rock pushes the
    bridge back in.
-4. **The walkway.** 5 kN/m² × 12 m × 1.2 m = 72 kN, shared by the 62 nodes of the deck's top that
-   **Deconstruct Mesh** gives: 1.16 kN each, down, as [Point Loads](../basics/loads/point-load.md)
-   in a [Load Pattern](../basics/loads/load-pattern.md).
+4. **The walkway.** $$5\ \text{kN/m}^2 \times 12\ \text{m} \times 1.2\ \text{m} = 72\ \text{kN}$$, shared by
+   the 62 nodes of the deck's top that **Deconstruct Mesh** gives: 1.16 kN each, down, as
+   [Point Loads](../basics/loads/point-load.md) in a [Load Pattern](../basics/loads/load-pattern.md).
 5. **Assemble.** Into [Assemble Model](../basics/assemble.md): the Domain and the Deck into
    Elements, both rocks into Supports, the Load Pattern into LoadPatterns. Hold Shift to wire a
    second source into the same input.
@@ -63,15 +63,16 @@ its top row, the deck. Alpaca4d works in metres and kilonewtons ([Units](../conc
 ## Check it by hand
 
 **What it keeps.** VolumeFraction counts only the bricks it designs; the ones in Keep come on top.
-A brick is 0.4 × 1.2 × 0.4 = 0.192 m³, 0.48 t:
+A brick is $$0.4 \times 1.2 \times 0.4 = 0.192\ \text{m}^3$$, 0.48 t:
 
 $$30 \times 0.48 + 0.25 \times 270 \times 0.48 = 14.4 + 32.4 = 46.8\ \text{t}$$
 
 of the block's 144 t. The design that comes out, the 90 bricks at a density of 0.5 or more, is
 43.2 t.
 
-**The push on the rock.** An arch carrying w = 5 × 1.2 = 6 kN/m over L = 12 m, rising
-f = 3.8 m from the foot of the rock to the middle of the deck, pushes each wall out with
+**The push on the rock.** An arch carrying $$w = 5 \times 1.2 = 6\ \text{kN/m}$$ over
+$$L = 12\ \text{m}$$, rising $$f = 3.8\ \text{m}$$ from the foot of the rock to the middle of the deck,
+pushes each wall out with
 
 $$H = \frac{w L^2}{8 f} = \frac{6 \times 12^2}{8 \times 3.8} = 28.4\ \text{kN}$$
 
@@ -96,7 +97,7 @@ took.
 
 | You see | Why | Fix |
 | --- | --- | --- |
-| *Point load at location '0,0,4' is not part of the model!*, and Deck orange | Up wired straight into Heights' Count: 10 levels make 9 layers, so the block is 3.6 m deep and has no deck. | n layers need n + 1 levels: Up + 1. |
+| *Point load at location '0,0,4' is not part of the model!*, and Deck orange | Up wired straight into Heights' Count: 10 levels make 9 layers, so the block is 3.6 m deep and has no deck. | $$n$$ layers need $$n + 1$$ levels: Up + 1. |
 | *Without a license Topology Optimisation takes models of up to 500 elements* | Too fine: 60 × 20 bricks is 1 200. | 0.4 m bricks, 30 × 10, show the shape. |
 | The walkway crumbles at both ends | Keep is empty, so the deck is designed too. | Keep `Deck`. |
 | *"Dek" matched none of the 300 elements that have an ElementId* | A misspelt name in Keep. Case does not matter. | Spell it as in ElementId. |

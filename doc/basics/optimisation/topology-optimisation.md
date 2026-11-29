@@ -52,7 +52,7 @@ warns that they are there.
 | VolumeFraction | `VolumeFraction` | Number | `0.3` | The share of the designed solids' volume to keep. The solids in Keep come on top. |
 | Iterations | `Iterations` | Integer | `100` | How many iterations at most, counted from the first. A run usually settles in 50 to 200. Raised after a run, the run goes on from where it stopped. |
 | Run | `Run` | Boolean | `false` | `true` runs the optimisation, `false` pauses it. |
-| Penalty | `Penalty` | Number | `3` | The SIMP penalty p: an element of density x has x^p of its stiffness. 3 pushes the result to solid or void. In the **Settings** menu. |
+| Penalty | `Penalty` | Number | `3` | The SIMP penalty $$p$$: an element of density $$x$$ has $$x^p$$ of its stiffness. 3 pushes the result to solid or void. In the **Settings** menu. |
 | FilterRadius | `FilterRadius` | Number | 1.5 elements | How far each element's density is averaged over, in model units: about the thinnest member the result can have. In the **Settings** menu. |
 | Tolerance | `Tolerance` | Number | `0.01` | The run stops when no density changes by more than this in an iteration. Made smaller after a run, the run goes on from where it stopped. In the **Settings** menu. |
 | MinStiffness | `MinStiffness` | Number | `1e-9` | The stiffness a void element keeps, as a share of the solid's. In the **Settings** menu. |
@@ -68,10 +68,10 @@ warns that they are there.
 | AlpacaModel | `AlpacaModel` | Model | — | The assembled model, from [Assemble Model](../assemble.md). |
 | Keep | `Keep` | Text (list) | *(empty)* | Solids to keep solid whatever the optimisation finds, by ElementId, tag or pattern. Use it for what must be there: a deck, a slab, the material round a support or under a load. |
 | VolumeFraction | `VolumeFraction` | Number | `0.3` | The share of the designed solids' volume to keep at the end. The solids in Keep come on top. |
-| Iterations | `Iterations` | Integer | `200` | How many iterations at most. Coming down to VolumeFraction takes about log(VolumeFraction) / log(1 − EvolutionRate) iterations - 60 for 0.3 at 2% - and settling ten to thirty more. |
+| Iterations | `Iterations` | Integer | `200` | How many iterations at most. Coming down to VolumeFraction takes about $$\log(\text{VolumeFraction})/\log(1 - \text{EvolutionRate})$$ iterations - 60 for 0.3 at 2% - and settling ten to thirty more. |
 | Run | `Run` | Boolean | `false` | `true` runs the optimisation, `false` pauses it. |
 | EvolutionRate | `EvolutionRate` | Number | `0.02` | How much of the volume each iteration takes away, as a share of the volume before it. Smaller is slower and steadier. In the **Settings** menu. |
-| Penalty | `Penalty` | Number | `3` | The penalty p of soft-kill BESO: a void element has MinStiffness of its stiffness, and its strain energy counts MinStiffness^((p−1)/p) as much, next to nothing. In the **Settings** menu. |
+| Penalty | `Penalty` | Number | `3` | The penalty $$p$$ of soft-kill BESO: a void element has MinStiffness of its stiffness, and its strain energy counts $$\text{MinStiffness}^{(p-1)/p}$$ as much, next to nothing. In the **Settings** menu. |
 | FilterRadius | `FilterRadius` | Number | 2 elements | How far the elements' strain energies are averaged over, in model units: about the thinnest member the result can have. Much wider, a thin member's energy is averaged away with the void around it, and the member can be cut through: see [When a member is cut through](#when-a-member-is-cut-through). In the **Settings** menu. |
 | Tolerance | `Tolerance` | Number | `0.001` | Once VolumeFraction is reached, the run stops when the compliances of the last five iterations add up to within this share of the five before. Made smaller after a run, the run goes on from where it stopped. In the **Settings** menu. |
 | MinStiffness | `MinStiffness` | Number | `1e-9` | The stiffness a void element keeps, as a share of the solid's. In the **Settings** menu. |
@@ -91,8 +91,8 @@ solids.
 | VolumeFractions | `VolumeFractions` | Number (list) | `0.3` shared equally | The share of the designed solids' volume each material may fill, one per material in the order of Materials; a shorter list repeats its last value. Together at most 1. |
 | Iterations | `Iterations` | Integer | `300` | How many iterations at most. The projection is at its sharpest from iteration 251, so a run needs about 300. Raised after a run, the run goes on from where it stopped. |
 | Run | `Run` | Boolean | `false` | `true` runs the optimisation, `false` pauses it. |
-| Penalty | `Penalty` | Number | `3` | The penalty n: an element's stiffness takes each material's share to the power n, which pushes it to all or nothing. In the **Settings** menu. |
-| PNorm | `PNorm` | Number | `6` | The p of the interpolation's p-norm: the larger, the more an element that mixes materials is penalised. 6 balances a clear result against a steady run; much larger makes the run unsteady. In the **Settings** menu. |
+| Penalty | `Penalty` | Number | `3` | The penalty $$n$$: an element's stiffness takes each material's share to the power $$n$$, which pushes it to all or nothing. In the **Settings** menu. |
+| PNorm | `PNorm` | Number | `6` | The $$p$$ of the interpolation's $$p$$-norm: the larger, the more an element that mixes materials is penalised. 6 balances a clear result against a steady run; much larger makes the run unsteady. In the **Settings** menu. |
 | FilterRadius | `FilterRadius` | Number | 2 elements | How far the densities are averaged over, in model units: about the thinnest member, and the thinnest layer of one material, the result can have. In the **Settings** menu. |
 | Tolerance | `Tolerance` | Number | `0.001` | Once the projection is at its sharpest, the run stops when the compliances of the last five iterations add up to within this share of the five before. Made smaller after a run, the run goes on from where it stopped. In the **Settings** menu. |
 | MinStiffness | `MinStiffness` | Number | `1e-9` | The stiffness a void element keeps, as a share of the stiffest material's. In the **Settings** menu. |
@@ -112,7 +112,7 @@ made least: the sum of their compliances, or the worst case. See [Worst case](#w
 | Solid | `Solid` | Element (list) | The solids that make the design, as new copies of the model's: those at or above Threshold, without pieces nothing holds, and with the elements that join a member's steps. See [Analysing the design](#analysing-the-design). |
 | Density | `Density` | Number (list) | Each solid's density, 0 to 1, in the order of Element. |
 | Element | `Element` | Element (list) | The solids. |
-| Compliance | `Compliance` | Number (list) | The work of the loads, F·u, of each iteration's design: the lower, the stiffer. With [load combinations](#load-combinations), the sum of theirs. |
+| Compliance | `Compliance` | Number (list) | The work of the loads, $$F \cdot u$$, of each iteration's design: the lower, the stiffer. With [load combinations](#load-combinations), the sum of theirs. |
 | Volume | `Volume` | Number (list) | Each iteration's share of the designed solids' volume. |
 | Converged | `Converged` | Boolean | `true` when the run ended because the densities stopped moving. |
 | History | `History` | History (list) | Each iteration's compliance, volume, change and timings. In the **Settings** menu. |
@@ -126,9 +126,9 @@ made least: the sum of their compliances, or the worst case. See [Worst case](#w
 | --- | --- | --- | --- |
 | Surface | `Surface` | Mesh | The outline of the material kept: one closed mesh, capped where it meets the edge of the domain. It outlines what **Solid** holds. |
 | Solid | `Solid` | Element (list) | The solids kept that make the design, as new copies of the model's: without pieces nothing holds, and with the elements that join a member's steps. See [Analysing the design](#analysing-the-design). |
-| Density | `Density` | Number (list) | Each solid's density, in the order of Element: 1 solid, MinStiffness^(1/Penalty) - 0.001 - void. |
+| Density | `Density` | Number (list) | Each solid's density, in the order of Element: 1 solid, $$\text{MinStiffness}^{1/\text{Penalty}}$$ - 0.001 - void. |
 | Element | `Element` | Element (list) | The solids. |
-| Compliance | `Compliance` | Number (list) | The work of the loads, F·u, of each iteration's design: the lower, the stiffer. It rises as the volume comes down, then settles. With [load combinations](#load-combinations), the sum of theirs. |
+| Compliance | `Compliance` | Number (list) | The work of the loads, $$F \cdot u$$, of each iteration's design: the lower, the stiffer. It rises as the volume comes down, then settles. With [load combinations](#load-combinations), the sum of theirs. |
 | Volume | `Volume` | Number (list) | Each iteration's share of the designed solids' volume: from 1 down to VolumeFraction. |
 | Converged | `Converged` | Boolean | `true` when the run ended at VolumeFraction with the compliance settled within Tolerance. |
 | History | `History` | History (list) | Each iteration's compliance, volume, convergence measure (NaN before VolumeFraction is reached) and timings. In the **Settings** menu. |
@@ -146,7 +146,7 @@ made least: the sum of their compliances, or the worst case. See [Worst case](#w
 | Material | `Material` | Integer (list) | Each solid's material as its index in Materials, in the order of Element; `-1` where it is void or left out. |
 | Density | `Density` | Number (tree) | Each solid's density of each material, 0 to 1: a branch per material, in the order of Element. |
 | Element | `Element` | Element (list) | The solids. |
-| Compliance | `Compliance` | Number (list) | The work of the loads, F·u, of each iteration's design: the lower, the stiffer. With [load combinations](#load-combinations), the sum of theirs, or the largest with [Worst case](#worst-case). |
+| Compliance | `Compliance` | Number (list) | The work of the loads, $$F \cdot u$$, of each iteration's design: the lower, the stiffer. With [load combinations](#load-combinations), the sum of theirs, or the largest with [Worst case](#worst-case). |
 | Volume | `Volume` | Number (tree) | Each iteration's share of the designed solids' volume filled by each material: a branch per material. |
 | Converged | `Converged` | Boolean | `true` when the run ended at the sharpest projection with the compliance settled within Tolerance. |
 | History | `History` | History (list) | Each iteration's compliance, volume, convergence measure, timings, each material's volume and the projection's sharpness. In the **Settings** menu. |
@@ -292,7 +292,7 @@ hour.
 
 ### SIMP
 
-Each solid gets a density between 0 and 1, and a stiffness of density³ times its material's: SIMP,
+Each solid gets a density between 0 and 1, and a stiffness of $$\text{density}^3$$ times its material's: SIMP,
 the method of top3d and of most topology optimisation codes. Each iteration analyses the model,
 works out from every element's strain energy how much stiffness its material buys, and moves
 material from where it does little to where it does most, keeping the volume. A density filter
@@ -311,10 +311,10 @@ It is esoL.m, the BESO code of Xia, Xia, Huang and Xie's review (2018), step for
 soft-kill form of Huang and Xie (2009).
 
 1. **The volume comes down.** The whole block is solid at the start. Each iteration aims at the
-   volume before it times 1 − EvolutionRate, until it reaches VolumeFraction, and stays there.
+   volume before it times $$1 - \text{EvolutionRate}$$, until it reaches VolumeFraction, and stays there.
 2. **Analysis.** OpenSees solves the design; a void element has MinStiffness of its stiffness.
 3. **Sensitivity numbers.** Each element's strain energy per volume - for a void element
-   x_min^(p−1) of it, next to nothing - says how hard it works.
+   $$x_{min}^{p-1}$$ of it, next to nothing - says how hard it works.
 4. **Filter.** Each number is averaged over the elements within FilterRadius, so that void
    elements next to hard-working ones get a number too and can come back, and the result is
    members rather than a checkerboard. The solids in Keep take part with their own energy, as
@@ -350,28 +350,28 @@ stiffest material's stiffness.
 It follows Zheng, Yi, Peng and Yoon (2024), who extend the 88 line code to several materials with
 the mapping-based interpolation of Yi et al.
 
-- **Densities.** Every element e has a density x of every material i, between 0.001 and 1, all
+- **Densities.** Every element $$e$$ has a density $$x$$ of every material $$i$$, between 0.001 and 1, all
   starting at 0.5.
 - **Filter.** Each material's densities are averaged over the elements within FilterRadius, as in
   SIMP, so that the result is members rather than a checkerboard.
-- **Projection.** The averaged densities x̃ are pushed towards 0 or 1 by a smoothed step,
-  r = (tanh(βη) + tanh(β(x̃ − η))) / (tanh(βη) + tanh(β(1 − η))), with η = 0.5. Its sharpness β
-  starts at 1 and doubles every 50 iterations up to 32, from iteration 251, so the design starts
-  soft and ends nearly solid or void.
+- **Projection.** The averaged densities $$\tilde{x}$$ are pushed towards 0 or 1 by a smoothed step,
+  $$r = \big(\tanh(\beta\eta) + \tanh(\beta(\tilde{x} - \eta))\big)/\big(\tanh(\beta\eta) + \tanh(\beta(1 - \eta))\big)$$,
+  with $$\eta = 0.5$$. Its sharpness $$\beta$$ starts at 1 and doubles every 50 iterations up to 32,
+  from iteration 251, so the design starts soft and ends nearly solid or void.
 - **Interpolation.** An element's modulus is
 
-  E = Σᵢ ψᵢⁿ (Eᵢ − E_void) + E_void,  with ψᵢ = rᵢ · ‖r‖ₚ / (‖r‖₁ + δ)
+  $$E = \sum_i \psi_i^n \,(E_i - E_\text{void}) + E_\text{void} \qquad \text{with} \qquad \psi_i = \frac{r_i\, \lVert r \rVert_p}{\lVert r \rVert_1 + \delta}$$
 
-  ψᵢ is rᵢ when the element has material i alone; when it mixes materials, the p-norm over the
-  1-norm makes each share count for less, so mixing does not pay. n is **Penalty** and p is
-  **PNorm**.
-- **Update.** Each material has a volume limit of its own: Σ v·r of material i at most its share
+  $$\psi_i$$ is $$r_i$$ when the element has material $$i$$ alone; when it mixes materials, the
+  $$p$$-norm over the $$1$$-norm makes each share count for less, so mixing does not pay. $$n$$ is
+  **Penalty** and $$p$$ is **PNorm**.
+- **Update.** Each material has a volume limit of its own: $$\sum v\,r$$ of material $$i$$ at most its share
   of the designed volume. Several limits are more than the optimality criteria of SIMP can take,
   so the densities are moved by MMA (Svanberg 1987), as the paper does. The compliance's
   derivatives come from each element's strain energy in OpenSees, through the interpolation, the
   projection and the filter.
 - **Stopping.** Some density moves by the full move limit in every iteration, even at the end, so
-  the run stops on the compliance instead: once β is 32, when the last five compliances add up to
+  the run stops on the compliance instead: once $$\beta$$ is 32, when the last five compliances add up to
   within Tolerance of the five before, the test BESO uses.
 
 {% hint style="info" %}
@@ -398,8 +398,8 @@ Multi-Material makes least:
 - **Sum of their compliances**, the default: the design stiffest on average over the
   combinations, as SIMP and BESO always do.
 - **Worst case**: the design whose softest combination is as stiff as it can be. MMA does this in
-  its min-max form (Svanberg 2007): it makes a bound z least, with each combination's compliance a
-  constraint of its own, at most z, beside the volume of each material. **Compliance** is then the
+  its min-max form (Svanberg 2007): it makes a bound $$z$$ least, with each combination's compliance a
+  constraint of its own, at most $$z$$, beside the volume of each material. **Compliance** is then the
   largest of the combinations'.
 
 The two differ when the combinations differ. A square clamped on one side, pulled up at the top
@@ -534,14 +534,14 @@ The checks and the reference are in `Alpaca4d.Test/TopologyMethods` in the Alpac
 ### Multi-Material against the papers
 
 - **MMA.** Svanberg's own test problem, from his note on MMA and GCMMA: every iterate is his
-  table's to its four decimals, ending at f₀ = 8.7702.
+  table's to its four decimals, ending at $$f_0 = 8.7702$$.
 - **The derivatives.** The compliance's derivatives by every kind of density, worked out through
   OpenSees, match central differences to about 1e-7, at a soft projection and a sharp one.
 - **The paper's 3D cantilever.** Zheng et al.'s cantilever on the grid of their Appendix B, 60 x 30
   x 15 bricks, held at one end and loaded along the bottom edge of the other, with half the volume
   shared equally among the materials, filter radius 5 and 300 iterations:
 
-  | Materials | E | Compliance | The paper's | Apart |
+  | Materials | $$E$$ | Compliance | The paper's | Apart |
   | --- | --- | --- | --- | --- |
   | 2 | 1 and 5 | 437.50 | 432.94 | +1.1% |
   | 3 | 1, 2 and 5 | 433.19 | 433.05 | +0.03% |
@@ -601,7 +601,7 @@ SIMP:
   in Engineering* 50:2143–2158.
 - E. Andreassen, A. Clausen, M. Schevenels, B. S. Lazarov, O. Sigmund (2011). Efficient topology
   optimization in MATLAB using 88 lines of code. *Structural and Multidisciplinary Optimization*
-  43:1–16. — the stiffness of a void element, Emin, and the update as coded.
+  43:1–16. — the stiffness of a void element, $$E_{min}$$, and the update as coded.
 - K. Liu, A. Tovar (2014). An efficient 3D topology optimization code written in Matlab.
   *Structural and Multidisciplinary Optimization* 50:1175–1196. — top3d, which SIMP follows step
   for step.

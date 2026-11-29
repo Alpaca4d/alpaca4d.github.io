@@ -1,7 +1,7 @@
 # Material Database
 
 The **material database** turns a standard grade name into a consistent elastic material,
-so you do not have to type *E*, *G*, *ν* and *ρ* by hand and get them to agree.
+so you do not have to type $$E$$, $$G$$, $$\nu$$ and $$\rho$$ by hand and get them to agree.
 
 ## 🔧 Grasshopper component
 
@@ -61,21 +61,23 @@ The grade name becomes the material name.
 
 ## 💡 Design grade
 
-For a steel grade the material also carries its **design grade** — fy and fu from EN 1993-1-1
+For a steel grade the material also carries its **design grade** — $$f_y$$ and $$f_u$$ from EN 1993-1-1
 Table 3.1, including the lower values for plates thicker than 40 mm — which
 [Utilisation](../results/utilisation.md) checks the beam against. A timber class carries its
-characteristic strengths and stiffnesses — f_m,k, f_t,0,k, f_c,0,k, f_v,k, E_0,05, G_mean, ρ_k —
-for the EN 1995-1-1 check, and whether it is solid timber or glulam. The solver never sees either.
-Only the **Uniaxial** model carries one, since that is what beams are made of.
+characteristic strengths and stiffnesses — $$f_{m,k}$$, $$f_{t,0,k}$$, $$f_{c,0,k}$$, $$f_{v,k}$$,
+$$E_{0{,}05}$$, $$G_\text{mean}$$, $$\rho_k$$ — for the EN 1995-1-1 check, and whether it is solid
+timber or glulam. The solver never sees either. Only the **Uniaxial** model carries one, since
+that is what beams are made of.
 
 The timber classes follow EN 338:2016 (solid timber) and EN 14080 (glulam). The analysis takes
-`E_mean` as E; `E0_05`, the strengths and, for glulam, `G_05` are for the check alone.
+`E_mean` as $$E$$; `E0_05`, the strengths and, for glulam, `G_05` are for the check alone.
 
 A concrete carries its class of EN 1992-1-1 Table 3.1, from its name — `C30_37` is C30/37 — and a
-reinforcement its f_yk, k and ε_uk: what a [Concrete Section](../sections/concrete-section.md) takes as
-its **Concrete** and **Steel**. Reinforcement is E_s = 200 GPa (3.2.7(4)) and 7 850 kg/m³. The built-in
-concretes take Table 3.1's Ecm as E — C30/37 33 GPa — with ν = 0.2 (3.1.3(4)), so G = E / 2.4, and
-2 500 kg/m³: the same stiffness a Concrete Section given the class as text, `C30/37`, has.
+reinforcement its $$f_{yk}$$, $$k$$ and $$\varepsilon_{uk}$$: what a
+[Concrete Section](../sections/concrete-section.md) takes as its **Concrete** and **Steel**.
+Reinforcement is $$E_s = 200\ \text{GPa}$$ (3.2.7(4)) and 7 850 kg/m³. The built-in concretes take
+Table 3.1's $$E_{cm}$$ as $$E$$ — C30/37 33 GPa — with $$\nu = 0.2$$ (3.1.3(4)), so $$G = E/2.4$$,
+and 2 500 kg/m³: the same stiffness a Concrete Section given the class as text, `C30/37`, has.
 C28_35 and C32_40, which national annexes add, are worked out from the expressions under the
 table, rounded as it rounds.
 
@@ -110,7 +112,7 @@ An entry whose `material_type` is `Steel` and which gives `fy` is also a design 
 `fy_40_80` and `fu_40_80`, if given, for 40 to 80 mm. Strain values are not read.
 
 An entry whose `material_type` is `Reinforcement` is a reinforcing steel: `fyk` in N/mm², `k`
-(f_t/f_y)_k, `epsilon_uk` in %, and `ductility_class` A, B or C; `k` and `epsilon_uk` left out take
+$$(f_t/f_y)_k$$, `epsilon_uk` in %, and `ductility_class` A, B or C; `k` and `epsilon_uk` left out take
 the class's least, Table C.1.
 
 An entry whose `material_type` is `Timber` is a timber class, with the keys of the built-in timber

@@ -30,8 +30,8 @@ meeting at the node, in the same order in every output.
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
 | N | `N` | Number (tree) | Axial force in each member at the node, in `kN`. Positive is tension. |
-| Vy | `Vy` | Number (tree) | Shear along the member's local *y* axis at the node, in `kN`. Vy = dMz/dx. |
-| Vz | `Vz` | Number (tree) | Shear along the member's local *z* axis at the node, in `kN`. Vz = dMy/dx. |
+| Vy | `Vy` | Number (tree) | Shear along the member's local *y* axis at the node, in `kN`. $$V_y = dM_z/dx$$. |
+| Vz | `Vz` | Number (tree) | Shear along the member's local *z* axis at the node, in `kN`. $$V_z = dM_y/dx$$. |
 | Mx | `Mx` | Number (tree) | Torsion in the member at the node, in `kN·m`. |
 | My | `My` | Number (tree) | Bending about the member's local *y* axis at the node, in `kN·m`. Positive puts the +*z* side in tension. |
 | Mz | `Mz` | Number (tree) | Bending about the member's local *z* axis at the node, in `kN·m`. Positive puts the +*y* side in compression. |

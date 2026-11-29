@@ -19,7 +19,7 @@ reinforced concrete of any shape, steel, or both.
 | FiberSection | `FiberSection` | FiberSection | — | The section, from [Fiber Section](fiber-section.md). |
 | εud | `εud` | Number | `0.01` | Ultimate strain, either way, of every fibre that is not [Concrete01](concrete01.md): reinforcement and structural steel alike. A `MinMax` bound on the material holds instead where it is tighter. `0.01` suits reinforcement; for a steel section, `0.05` gives the plastic resistance (Class 1 and 2) and `fy / E` the elastic one (Class 3): see [Steel sections](#steel-sections). |
 | εcu | `εcu` | Number | — | Ultimate compressive strain of the concrete, positive. Empty takes each Concrete01's own `EpsilonCu`. |
-| Levels | `Levels` | Integer | `20` | Levels of N the surface is drawn at between pure tension and pure compression, closer together towards both. |
+| Levels | `Levels` | Integer | `20` | Levels of $$N$$ the surface is drawn at between pure tension and pure compression, closer together towards both. |
 | Points | `Points` | Integer | `72` | Points on each level, before more are added where the domain turns sharply. |
 
 ### Outputs
@@ -48,10 +48,10 @@ The domain is swept over **strain planes**, not over loads.
 
    | Material | Held to |
    | --- | --- |
-   | [Concrete01](concrete01.md) | `εcu` at its most compressed point; and, when the concrete is all in compression, `εc2` (its `EpsilonCo`) at point C, (1 − εc2/εcu) of the depth from the most compressed edge — the pivots of Eurocode 2, 6.1 and Figure 6.1. No limit in tension. |
+   | [Concrete01](concrete01.md) | `εcu` at its most compressed point; and, when the concrete is all in compression, `εc2` (its `EpsilonCo`) at point C, $$(1 - \varepsilon_{c2}/\varepsilon_{cu})$$ of the depth from the most compressed edge — the pivots of Eurocode 2, 6.1 and Figure 6.1. No limit in tension. |
    | everything else | `±εud`, or its `MinMax` bounds where those are tighter. |
 
-3. **The fibres are integrated** on that plane, which gives one point (N, My, Mz) of the
+3. **The fibres are integrated** on that plane, which gives one point $$(N, M_y, M_z)$$ of the
    boundary. Planes in every direction give the whole surface: pure tension at the bottom, pure
    compression at the top.
 
@@ -67,14 +67,14 @@ instead, half a fibre inside the edge, an HEA 300's elastic moment came out 1 % 
 ## 💡 Eurocode 2 domains
 
 [Concrete01](concrete01.md) with its crushing strength equal to its peak — `fcu = fco` — is
-exactly Eurocode 2's **parabola–rectangle** (n = 2), and [Steel01](steel01.md) with no
+exactly Eurocode 2's **parabola–rectangle** ($$n = 2$$), and [Steel01](steel01.md) with no
 hardening — `b = 0` — is **elastic–perfectly plastic**. With design strengths that is the
 domain of EN 1992-1-1, 6.1:
 
 | Material | Inputs, C30/37 and B500, in `kN/m²` |
 | --- | --- |
-| Concrete01 | `fco = -17000` (0.85 × 30 / 1.5 MPa), `fcu = -17000`, `EpsilonCo = -0.002`, `EpsilonCu = -0.0035` |
-| Steel01 | `fy = 434783` (500 / 1.15 MPa), `E0 = 200000000`, `b = 0` |
+| Concrete01 | `fco = -17000` ($$0.85 \times 30/1.5\ \text{MPa}$$), `fcu = -17000`, `EpsilonCo = -0.002`, `EpsilonCu = -0.0035` |
+| Steel01 | `fy = 434783` ($$500/1.15\ \text{MPa}$$), `E0 = 200000000`, `b = 0` |
 
 and `εud = 0.01`, or `0.9 εuk` for an inclined branch. A material from the library with its
 characteristic strengths gives a characteristic domain, not a design one.
@@ -86,12 +86,12 @@ domain is**:
 
 | εud | Domain | Checked against EN 1993-1-1 on an HEA 300 |
 | --- | --- | --- |
-| large, e.g. `0.05` | plastic — Class 1 and 2 | N = A fy, My = Wpl,y fy exactly; Mz within 0.4 % under Wpl,z fy, as the web sits in the elastic core |
-| `fy / E` | elastic — Class 3, first yield | Wel,y fy and Wel,z fy exactly, and N/Npl + My/Mel,y + Mz/Mel,z = 1 round every level |
+| large, e.g. `0.05` | plastic — Class 1 and 2 | $$N = A f_y$$, $$M_y = W_{pl,y} f_y$$ exactly; $$M_z$$ within 0.4 % under $$W_{pl,z} f_y$$, as the web sits in the elastic core |
+| `fy / E` | elastic — Class 3, first yield | $$W_{el,y} f_y$$ and $$W_{el,z} f_y$$ exactly, and $$N/N_{pl} + M_y/M_{el,y} + M_z/M_{el,z} = 1$$ round every level |
 
 The plastic domain is the exact one, so it differs from the formulas of 6.2.9.1 where those
-approximate: with a little axial force they keep Mpl,y, while the web gives up its share of it
-at once, M = Mpl,y − N²/(4 tw fy). Draw the section's outline **with its root fillets**: an HEA
+approximate: with a little axial force they keep $$M_{pl,y}$$, while the web gives up its share of
+it at once, $$M = M_{pl,y} - N^2/(4 t_w f_y)$$. Draw the section's outline **with its root fillets**: an HEA
 300 without them has 5.6 % less area.
 
 Local buckling (Class 4), shear and member buckling are not part of a section's domain.

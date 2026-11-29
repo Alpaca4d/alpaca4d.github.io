@@ -13,7 +13,7 @@ analysis by the question.
 | Displacements, forces and stresses under the loads | Linear static | [Run Analysis](../basics/analysis/run-analysis.md) and [Analysis Settings](../basics/analysis/analysis-settings.md), one step |
 | The same, where supports lift, bars go slack or displacements are large | Non-linear static | Run Analysis, the Newton algorithm, several steps |
 | Periods, frequencies, mode shapes, participating masses | Natural vibration | [Natural Vibration](../basics/analysis/natural-vibration.md), no settings |
-| Whether and when the structure buckles, α_cr | Linear buckling | [Linear Buckling](../basics/analysis/linear-buckling.md), no settings |
+| Whether and when the structure buckles, $$\alpha_{cr}$$ | Linear buckling | [Linear Buckling](../basics/analysis/linear-buckling.md), no settings |
 | How much a floor or a stair shakes when people walk on it | Footfall | [Footfall Analysis](../basics/analysis/footfall.md) on the modes of Natural Vibration |
 | Strength and ductility under lateral load, a capacity curve | Pushover | [Pushover Analysis](../basics/analysis/pushover.md), fibre sections on the beams, no settings |
 | The response to a ground motion, an impact, a machine | Time history | Run Analysis, **AnalysisType** `Transient` |
@@ -94,7 +94,7 @@ the elastic critical load factor, a pushover gives the load the structure carrie
 When inertia matters, time is real: a ground motion, an impact, a machine. Run Analysis then runs
 with **AnalysisType** `Transient`, and the pieces change with it:
 
-- **Integrator.** `Newmark`, implicit; with γ = 0.5 and β = 0.25, the defaults, it is
+- **Integrator.** `Newmark`, implicit; with $$\gamma = 0.5$$ and $$\beta = 0.25$$, the defaults, it is
   unconditionally stable and adds no numerical damping. `CentralDifference` is explicit and stable
   only for a time step below the critical step of the smallest, stiffest element, which suits
   short, sharp events.
@@ -119,7 +119,7 @@ gives each small area of the cross-section a non-linear material law, and
 held axial force to the ultimate state. Out come first yield, the ultimate moment, the ductility
 and an effective cracked stiffness, all from the material laws.
 [Interaction Domain](../basics/moment-curvature/interaction-domain.md) gives instead what the
-section carries at the ultimate limit state, for every combination of N, My and Mz.
+section carries at the ultimate limit state, for every combination of $$N$$, $$M_y$$ and $$M_z$$.
 
 The same fibre section is also the section of a beam of the model, on a ForceBeamColumn: that is
 how a [pushover](#pushover) sees the members yield. The tab is marked βeta.

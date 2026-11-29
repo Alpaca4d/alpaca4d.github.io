@@ -62,11 +62,12 @@ A C24 timber plank, 300 mm wide and 50 mm thick, lies flat across a 4 m river. T
 
 ## Check it by hand
 
-A simply supported beam with a point load P in the middle bends there by
+A simply supported beam with a point load $$P$$ in the middle bends there by
 
 $$\delta = \frac{P L^3}{48 E I}$$
 
-with L = 4 m, E = 10 500 MPa for C24 and I = bh³/12 = 0.3 × 0.05³ / 12 = 3.125 × 10⁻⁶ m⁴:
+with $$L = 4\ \text{m}$$, $$E = 10\,500\ \text{MPa}$$ for C24 and
+$$I = b h^3/12 = 0.3 \times 0.05^3/12 = 3.125 \times 10^{-6}\ \text{m}^4$$:
 
 $$\delta = \frac{0.6 \times 4^3}{48 \times 10\,500\,000 \times 3.125 \times 10^{-6}} = 0.0244\ \text{m} = 24.4\ \text{mm}$$
 
@@ -75,7 +76,7 @@ OpenSees gives 24.4 mm too. The beam's shear adds a hundredth of a millimetre.
 ## Try
 
 - **Stand the plank on its edge**: swap the wires into Width and Height. It bends 36 times less,
-  0.7 mm, because I grows with the cube of the depth. That is why floor joists stand on edge.
+  0.7 mm, because $$I$$ grows with the cube of the depth. That is why floor joists stand on edge.
 - **Build both ends in**: wire Free into nothing. The plank bends a quarter as much, 6.1 mm, which
   a plank resting on blocks does not: its ends can turn.
 - **Move the alpaca**: replace Curve Middle by a point at another node, with Count 4 in Divide

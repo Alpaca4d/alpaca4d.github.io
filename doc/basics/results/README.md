@@ -87,8 +87,9 @@ per element, holding the values at the element's integration points.
 
 ### [Shell Stresses](shell-stresses.md)
 
-Reads the stresses through the thickness of every shell element of an analysed model — σ₁₁, σ₂₂
-and σ₁₂ in the plane, the transverse shears σ₂₃ and σ₃₁, and Von Mises.
+Reads the stresses through the thickness of every shell element of an analysed model —
+$$\sigma_{11}$$, $$\sigma_{22}$$ and $$\sigma_{12}$$ in the plane, the transverse shears
+$$\sigma_{23}$$ and $$\sigma_{31}$$, and Von Mises.
 
 Three branches per element, the top, the middle and the bottom of the section, each holding the
 values at the element's integration points, in its local axes.

@@ -72,8 +72,9 @@ deck in the middle. Alpaca4d works in metres and kilonewtons ([Units](../concept
 
 ## Check it by hand
 
-Each bank holds up half the alpaca, R = 0.3 kN. Cut through the middle panel and turn about the
-deck joint under the alpaca: the top chord above it, h = 2 m up, holds the moment there.
+Each bank holds up half the alpaca, $$R = 0.3\ \text{kN}$$. Cut through the middle panel and turn
+about the deck joint under the alpaca: the top chord above it, $$h = 2\ \text{m}$$ up, holds the
+moment there.
 
 $$N_\text{top} = -\frac{R \times 6}{h} = -\frac{0.3 \times 6}{2} = -0.90\ \text{kN}$$
 
@@ -85,7 +86,7 @@ Pulled. Every diagonal carries the shear, 0.3 kN, at its slope, 2 m up over 1 m 
 
 $$N_\text{diagonal} = \pm \frac{R}{2 / \sqrt{5}} = \pm 0.335\ \text{kN}$$
 
-OpenSees gives −0.900, 0.750 and ±0.335 kN. In the half of the bridge towards Bank A the up
+OpenSees gives −0.900, 0.750 and $$\pm 0.335$$ kN. In the half of the bridge towards Bank A the up
 diagonals are pushed and the down diagonals pulled; past the middle it is the other way round.
 
 ## Try

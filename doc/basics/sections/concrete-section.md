@@ -26,7 +26,7 @@ A switcher with a type per shape, picked in the **Shape** drop-down under it.
 | Bottom | `Bottom` | Text | `3Ø16` | Bars along the bottom face (−*y*), corners included. As **Top**. |
 | Sides | `Sides` | Text | *(empty)* | In the **Bars** menu. Bars on each side face, between the top and bottom rows, evenly spaced: `1Ø12` is one on each side. |
 | Stirrups | `Stirrups` | Text | `Ø8/200` | In the **Bars** menu. Stirrup diameter and spacing in mm. Empty for none. |
-| Legs | `Legs` | Integer (list) | `2` | In the **Bars** menu. Stirrup legs crossing each direction of shear: one value for both, or two — legs along the Height (they carry Vy), then legs along the Width (they carry Vz). |
+| Legs | `Legs` | Integer (list) | `2` | In the **Bars** menu. Stirrup legs crossing each direction of shear: one value for both, or two — legs along the Height (they carry $$V_y$$), then legs along the Width (they carry $$V_z$$). |
 
 ### Inputs — Circle
 
@@ -57,9 +57,9 @@ The flange is on top (+*y*). For an inverted T, turn the beam over with its **ZA
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| Concrete | `Concrete` | Text or material | `C30/37` | Strength class of EN 1992-1-1 Table 3.1, C12/15 to C90/105, C28/35 or C32/40, or a concrete from [Material Library Elastic](../materials/MaterialDatabase.md). A class gives the analysis Ecm of Table 3.1; a material gives its own E, G and density, and its name the class. |
-| Steel | `Steel` | Text or material | `B500B` | Reinforcement grade: B, then fyk in N/mm², then ductility class A, B or C (Annex C), as `B500B` or `B450C`; or a **Reinforcement** material from Material Library Elastic. |
-| Cover | `Cover` | Number | `30` | Nominal cover c_nom to the stirrup, in mm. A corner bar's centre is cover + Ø stirrup + Ø/2 from each face. |
+| Concrete | `Concrete` | Text or material | `C30/37` | Strength class of EN 1992-1-1 Table 3.1, C12/15 to C90/105, C28/35 or C32/40, or a concrete from [Material Library Elastic](../materials/MaterialDatabase.md). A class gives the analysis $$E_{cm}$$ of Table 3.1; a material gives its own $$E$$, $$G$$ and density, and its name the class. |
+| Steel | `Steel` | Text or material | `B500B` | Reinforcement grade: B, then $$f_{yk}$$ in N/mm², then ductility class A, B or C (Annex C), as `B500B` or `B450C`; or a **Reinforcement** material from Material Library Elastic. |
+| Cover | `Cover` | Number | `30` | Nominal cover $$c_{nom}$$ to the stirrup, in mm. A corner bar's centre is $$c_{nom} + \varnothing_\text{stirrup} + \varnothing/2$$ from each face. |
 | SectionName | `SecName` | Text | *(empty)* | Label for the section. Shown by Model View when section names are on. |
 | Colour | `Colour` | Colour | *(empty)* | The colour the section is drawn in when Model View colours by section. Display only. |
 
@@ -69,15 +69,15 @@ The flange is on top (+*y*). For an inverted T, turn the beam over with its **ZA
 | --- | --- | --- | --- |
 | Section | `Section` | Section | Beam section, for a [ForceBeamColumn](../elements/force-beam-column.md): elastic in the analysis, reinforced in the check. A Panel shows it as a drawing calls it out: `300×500 C30/37 B500B · top 2Ø16 · bottom 3Ø16 · Ø8/200, 2 legs · cover 30`. |
 | As | `As` | Number | In the **Design** menu. Area of the longitudinal bars, in `cm²`. |
-| ρ | `ρ` | Number | In the **Design** menu. As / Ac, in `%`. |
-| Asw | `Asw` | Number (list) | In the **Design** menu. Stirrup area per metre, in `cm²/m`: for Vy, then for Vz. |
+| ρ | `ρ` | Number | In the **Design** menu. $$A_s/A_c$$, in `%`. |
+| Asw | `Asw` | Number (list) | In the **Design** menu. Stirrup area per metre, in `cm²/m`: for $$V_y$$, then for $$V_z$$. |
 | Drawing | `Drawing` | Curve (list) | In the **Design** menu. The outline, the stirrup and every bar in the section's own plane: X along local *z*, Y along local *y*. |
 
 {% hint style="warning" %}
-**It warns when the bars do not fit.** Bars closer than max(Ø, 20 mm) get a warning (8.2(2); the
-aggregate's dg + 5 mm is yours to check), and so does a cover under the stirrup's diameter, or a
-cover to the bars under theirs (4.4.1.2(3)). A callout that does not read, or a grade it does not
-know, is an error that says what to write.
+**It warns when the bars do not fit.** Bars closer than $$\max(\varnothing, 20\ \text{mm})$$ get a warning
+(8.2(2); the aggregate's $$d_g + 5\ \text{mm}$$ is yours to check), and so does a cover under the
+stirrup's diameter, or a cover to the bars under theirs (4.4.1.2(3)). A callout that does not read,
+or a grade it does not know, is an error that says what to write.
 {% endhint %}
 
 Callouts take what people type for Ø: `3x16`, `3φ16`, `3 Ø 16`, `3d16`, and `Ø8@200` or `8/200`
@@ -119,6 +119,6 @@ section Elastic $secTag $Ecm $A $Izz $Iyy $G $J $alphaY $alphaZ
 ```
 
 Gross concrete, the bars left out of the stiffness. `Ecm` is the class's, from Table 3.1 (C30/37:
-33 GPa), and `G = Ecm / 2.4` (ν = 0.2, 3.1.3(4)); the own weight is 2 500 kg/m³. A T's `A`, `Izz`
+33 GPa), and `G = Ecm / 2.4` ($$\nu = 0.2$$, 3.1.3(4)); the own weight is 2 500 kg/m³. A T's `A`, `Izz`
 and `Iyy` are about its centroid, and its outline and bars are drawn about it too. OpenSees never
 sees the bars or the stirrups.

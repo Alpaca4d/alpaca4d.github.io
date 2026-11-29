@@ -8,10 +8,10 @@ Grasshopper definitions you can download below — nothing typed in by hand.
 
 | | |
 | --- | --- |
-| Span | L = 5 m |
-| Line load | q = 6 kN/m, downwards |
-| Section | 300 × 300 mm rectangle: A = 0.09 m², I = 6.75·10⁸ mm⁴ (6.75·10⁻⁴ m⁴), shear area κA = 5/6 A |
-| Material | E = 2.07·10⁵ N/mm², ν = 0.3, G = E / 2(1 + ν) = 7.96·10⁴ N/mm² |
+| Span | $$L = 5\ \text{m}$$ |
+| Line load | $$q = 6\ \text{kN/m}$$, downwards |
+| Section | 300 × 300 mm rectangle: $$A = 0.09\ \text{m}^2$$, $$I = 6.75 \cdot 10^{8}\ \text{mm}^4$$ ($$6.75 \cdot 10^{-4}\ \text{m}^4$$), shear area $$\kappa A = 5/6\,A$$ |
+| Material | $$E = 2.07 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$, $$G = E/2(1 + \nu) = 7.96 \cdot 10^{4}\ \text{N/mm}^2$$ |
 | Elements | 10 [Force Beam Columns](../basics/elements/force-beam-column.md), five integration points each |
 | Analysis | linear static, one step |
 
@@ -125,9 +125,9 @@ Euler-Bernoulli.
 
 | | |
 | --- | --- |
-| Span | L = 5 m |
-| Section | 100 × 100 mm square bar: I = 8.33·10⁶ mm⁴, mass per length ρA = 78.5 kg/m |
-| Material | E = 2.1·10⁵ N/mm², ν = 0.3, ρ = 7850 kg/m³ |
+| Span | $$L = 5\ \text{m}$$ |
+| Section | 100 × 100 mm square bar: $$I = 8.33 \cdot 10^{6}\ \text{mm}^4$$, mass per length $$\rho A = 78.5\ \text{kg/m}$$ |
+| Material | $$E = 2.1 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$, $$\rho = 7850\ \text{kg/m}^3$$ |
 | Elements | 20 [Force Beam Columns](../basics/elements/force-beam-column.md) |
 | Analysis | [Natural Vibration](../basics/analysis/natural-vibration.md), 6 modes |
 
@@ -142,7 +142,7 @@ f_i = \frac{\lambda_i^2}{2\pi L^2}\sqrt{\frac{EI}{\rho A}}
 \lambda_1 = 1.8751,\;\; \lambda_2 = 4.6941,\;\; \lambda_3 = 7.8548
 $$
 
-With EI = 1.75·10⁶ Nm² and ρA = 78.5 kg/m:
+With $$EI = 1.75 \cdot 10^{6}\ \text{Nm}^2$$ and $$\rho A = 78.5\ \text{kg/m}$$:
 
 $$
 f_1 = \mathbf{3.342}\; Hz \qquad f_2 = \mathbf{20.944}\; Hz \qquad f_3 = \mathbf{58.645}\; Hz

@@ -58,23 +58,24 @@ tip for the view. Alpaca4d works in metres and kilonewtons ([Units](../concepts/
 
 ## Check it by hand
 
-A cantilever with a point load P at its tip goes down there by
+A cantilever with a point load $$P$$ at its tip goes down there by
 
 $$\delta = \frac{P L^3}{3 E I}$$
 
-with L = 4 m, E = 10 500 MPa for C24 and I = bh³/12 = 0.3 × 0.05³ / 12 = 3.125 × 10⁻⁶ m⁴:
+with $$L = 4\ \text{m}$$, $$E = 10\,500\ \text{MPa}$$ for C24 and
+$$I = b h^3/12 = 0.3 \times 0.05^3/12 = 3.125 \times 10^{-6}\ \text{m}^4$$:
 
 $$\delta = \frac{0.6 \times 4^3}{3 \times 10\,500\,000 \times 3.125 \times 10^{-6}} = 0.390\ \text{m} = 390\ \text{mm}$$
 
 OpenSees gives 390 mm too; the beam's shear adds 0.05 mm. On two supports with the load in the
-middle, the River, it is PL³ / 48EI = 24.4 mm: held at one end only, the same plank, span and load
-bend 48 / 3 = 16 times as much.
+middle, the River, it is $$P L^3/48 E I = 24.4\ \text{mm}$$: held at one end only, the same plank,
+span and load bend $$48/3 = 16$$ times as much.
 
 ## Try
 
 - **Make it a balcony you would stand on**: 390 mm is far too much. Stand the plank on its edge,
-  swapping Plank width and Plank thickness: I grows 36 times, and the tip goes down 10.8 mm.
-- **Halve the span**: Span 2. The tip goes down 2³ = 8 times less, 49 mm: a cantilever's bend grows
+  swapping Plank width and Plank thickness: $$I$$ grows 36 times, and the tip goes down 10.8 mm.
+- **Halve the span**: Span 2. The tip goes down $$2^3 = 8$$ times less, 49 mm: a cantilever's bend grows
   with the cube of its length.
 - **Free the Root about Y**: a Boolean Toggle set to False into the Support's Ry. Run Analysis
   fails: nothing stops the balcony turning.

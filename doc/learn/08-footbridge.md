@@ -38,7 +38,7 @@ a mass of 60 kg.
 1. **The deck.** Open footbridge-start. [Material Library Elastic](../basics/materials/MaterialDatabase.md)
    makes C24 from the panel, and [RectangleCS](../basics/sections/rectangular.md) the section:
    **Deck width** 1.2 into Width, **Deck depth** 0.12 into Height, the material into Material. The
-   material brings the stiffness, E = 10 500 MPa, and the density, 410 kg/m³: Alpaca4d gives every
+   material brings the stiffness, $$E = 10\,500\ \text{MPa}$$, and the density, 410 kg/m³: Alpaca4d gives every
    element the mass its section and density make, 59 kg in every metre of this deck.
 2. **The span.** **Bank B** is 10 m along X. **Divide Curve** with **Elements** 10 and **Shatter**
    cut the line into ten elements of a [ForceBeamColumn](../basics/elements/force-beam-column.md),
@@ -68,15 +68,17 @@ A simply supported beam with its mass spread evenly vibrates first at
 
 $$f = \frac{\pi}{2L^2}\sqrt{\frac{EI}{m}}$$
 
-with L = 10 m, EI = 10 500 MPa × 1.2 × 0.12³ / 12 = 1 814 kN·m² = 1 814 000 N·m², and m the mass
-in every metre, the deck's 410 × 1.2 × 0.12 = 59 kg and the herd's 60, 119 kg:
+with $$L = 10\ \text{m}$$,
+$$EI = 10\,500\ \text{MPa} \times 1.2 \times 0.12^3/12 = 1\,814\ \text{kN}\cdot\text{m}^2 = 1\,814\,000\ \text{N}\cdot\text{m}^2$$,
+and $$m$$ the mass in every metre, the deck's $$410 \times 1.2 \times 0.12 = 59\ \text{kg}$$ and the
+herd's 60, 119 kg:
 
 $$f = \frac{\pi}{2 \times 10^2}\sqrt{\frac{1\,814\,000}{119}} = 1.94\ \text{Hz}$$
 
 OpenSees gives 1.94 Hz too. People walk at about two steps a second, so every step pushes the deck
 just as it comes back up, and the bounce builds; Eurocode 0 asks for a comfort check of a footbridge
 whose first vertical frequency is below 5 Hz. With the pier each half is a 5 m bridge, and the
-frequency goes with 1/L²: four times as quick, 7.76 Hz by hand and 7.75 Hz in OpenSees.
+frequency goes with $$1/L^2$$: four times as quick, 7.76 Hz by hand and 7.75 Hz in OpenSees.
 
 ## Try
 
@@ -98,8 +100,8 @@ frequency goes with 1/L²: four times as quick, 7.76 Hz by hand and 7.75 Hz in O
 | A deck 19 times as heavy | Nothing wired into RectangleCS's Material, so it took its default, steel. | Wire the material in. |
 | *Analysis Failed*, and the log says ARPACK *Could not build an Arnoldi factorization* | One element: its two nodes sit on the abutments, so all the mass is where nothing can move. | Shatter the line into elements. |
 | *-symmBandLapack solves only the standard eigenvalue problem…* | That solver leaves the mass out. | Leave Solver empty: -genBandArpack. |
-| 0.516 in the panel | Period, the time one bounce takes, in seconds. | Wire Frequencies: 1 / 0.516 = 1.94 Hz. |
-| 148 in the panel | Eigenvalues, ω² in rad²/s². | Wire Frequencies: √148 / 2π = 1.94 Hz. |
+| 0.516 in the panel | Period, the time one bounce takes, in seconds. | Wire Frequencies: $$1/0.516 = 1.94\ \text{Hz}$$. |
+| 148 in the panel | Eigenvalues, $$\omega^2$$ in rad²/s². | Wire Frequencies: $$\sqrt{148}/2\pi = 1.94\ \text{Hz}$$. |
 | 4.39 Hz | Both ends built in: nothing wired from Free. A deck on abutments turns at its ends. | Free into the pin and the roller. |
 | The pier changes nothing | Free wired into the pier's Tz, so it does not hold the deck up. | Leave Tz empty. |
 

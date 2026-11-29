@@ -9,9 +9,9 @@ in by hand.
 
 | | |
 | --- | --- |
-| Bar | L = 2 m, 200 × 200 mm square |
-| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: E = 2.1·10⁵ N/mm², ν = 0.3 |
-| Load | P = 10 kN, downwards, on the free end |
+| Bar | $$L = 2\ \text{m}$$, 200 × 200 mm square |
+| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: $$E = 2.1 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$ |
+| Load | $$P = 10\ \text{kN}$$, downwards, on the free end |
 | Elements | 20 × 4 × 4 [SSP Bricks](../basics/elements/brick.md), 20 along the bar |
 | Supports | the fixed end: every node of the end face held in x, y and z |
 | Analysis | linear static, one step |
@@ -45,9 +45,9 @@ $$
 
 | SSP bricks | Timoshenko | Alpaca4d | Difference |
 | --- | --- | --- | --- |
-| **20 × 4 × 4, ν = 0.3 — the definition** | 0.9598 mm | 0.9464 mm | −1.39% |
-| 40 × 8 × 8, ν = 0.3 | 0.9598 mm | 0.9506 mm | −0.95% |
-| 20 × 4 × 4, ν = 0 | 0.9581 mm | 0.9572 mm | −0.09% |
+| **20 × 4 × 4, $$\nu = 0.3$$ — the definition** | 0.9598 mm | 0.9464 mm | −1.39% |
+| 40 × 8 × 8, $$\nu = 0.3$$ | 0.9598 mm | 0.9506 mm | −0.95% |
+| 20 × 4 × 4, $$\nu = 0$$ | 0.9581 mm | 0.9572 mm | −0.09% |
 
 Alpaca4d reads the deflection at the centre of the tip face.
 
@@ -55,7 +55,7 @@ Alpaca4d reads the deflection at the centre of the tip face.
 **Why the bricks are a little stiffer than the beam.** Holding every node of the end face does
 more than fix a beam's end: it also stops that face contracting and swelling sideways, as Poisson's
 ratio would have it under bending. Beam theory has no such effect; a solid does, and it stiffens the
-bar near the support. The last row is the proof: with ν = 0 there is nothing to restrain, and the
+bar near the support. The last row is the proof: with $$\nu = 0$$ there is nothing to restrain, and the
 bricks match Timoshenko to 0.09%. The restraint concentrates stress at the edges of the fixed face,
 which a finer mesh follows more closely, so refining the mesh softens the bar somewhat — to −0.95%
 at 40 × 8 × 8.
@@ -69,10 +69,10 @@ at 40 × 8 × 8.
 
 | | |
 | --- | --- |
-| Plate | 10 × 10 m, 1 m thick, from z = −0.5 to 0.5 |
-| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: E = 2.0·10⁵ N/mm², ν = 0.3, ρ = 8000 kg/m³ |
+| Plate | 10 × 10 m, 1 m thick, from $$z = -0.5$$ to 0.5 |
+| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: $$E = 2.0 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$, $$\rho = 8000\ \text{kg/m}^3$$ |
 | Elements | 8 × 8 × 3 [SSP Bricks](../basics/elements/brick.md) — NAFEMS's own mesh |
-| Supports | uz = 0 along the four edges of the bottom face, and nothing else |
+| Supports | $$u_z = 0$$ along the four edges of the bottom face, and nothing else |
 | Analysis | [Natural Vibration](../basics/analysis/natural-vibration.md), 10 modes |
 
 Nothing stops the plate sliding or spinning in its own plane, so its first three modes are those
@@ -83,7 +83,7 @@ modes, and the plate's own start at the fourth.
 
 | Mode | NAFEMS | Alpaca4d, 8 × 8 × 3 | Difference | 16 × 16 × 4 |
 | --- | --- | --- | --- | --- |
-| 1 to 3 | 0 — rigid body | 0 — rigid body, below 10⁻⁴ Hz | — | — |
+| 1 to 3 | 0 — rigid body | 0 — rigid body, below $$10^{-4}\ \text{Hz}$$ | — | — |
 | 4 | 44.092 Hz | 44.076 Hz | −0.04% | 43.75 Hz |
 | 5 | 106.66 Hz | 106.61 Hz | −0.05% | 105.43 Hz |
 | 6 | 106.66 Hz | 106.61 Hz | −0.05% | 105.43 Hz |
@@ -112,7 +112,7 @@ The same is true of any model held along a line or at a point: to support a soli
 
 Solved on 5 October 2026 with Alpaca4d 0.11.0 and OpenSees 3.8.0, in Rhino 8.26. The definitions
 were built, solved and read by a script running inside Rhino, so the values in the tables are
-Alpaca4d's own output, to the digits shown; the other meshes and the ν = 0 row are the same
+Alpaca4d's own output, to the digits shown; the other meshes and the $$\nu = 0$$ row are the same
 definitions with those inputs changed. Open the cantilever and a panel shows the range of the
 vertical displacement; open FV52 and a panel lists the frequencies.
 

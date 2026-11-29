@@ -35,7 +35,7 @@ to converge.
 
 {% hint style="info" %}
 **A mode has no size of its own.** OpenSees scales each mode to a modal mass of one,
-φᵀMφ = 1, so the heavier the model, the smaller the mode: a building of a few thousand tonnes
+$$\varphi^\mathsf{T} M \varphi = 1$$, so the heavier the model, the smaller the mode: a building of a few thousand tonnes
 moved a few centimetres and needed a deformation scale in the hundreds. Alpaca4d reads each mode
 with its largest translation 1, as [Linear Buckling](linear-buckling.md) does its buckling modes,
 and [Model View](../visualisation/model-view.md) draws it at **Deformation scale** 1 with its

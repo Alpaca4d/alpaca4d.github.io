@@ -35,14 +35,14 @@ yield** and **ultimate state**: the ductility of the section and what makes it f
 | κy | `κy` | Number (list) | Curvature about the local *y* axis, in `rad/m`. |
 | κz | `κz` | Number (list) | Curvature about the local *z* axis, in `rad/m`. |
 | fiberStressStrain | `fiberStressStrain` | Generic | Stress and strain history of every fibre. Unpack it with [Fiber Stress Strain](fiber-stress-strain.md). |
-| M | `M` | Number (list) | Moment along Direction, in `kN·m`: My cos a + Mz sin a. |
-| κ | `κ` | Number (list) | Curvature along Direction, in `rad/m`: κy cos a + κz sin a. Plot M against κ for the curve. |
+| M | `M` | Number (list) | Moment along Direction, in `kN·m`: $$M_y \cos a + M_z \sin a$$. |
+| κ | `κ` | Number (list) | Curvature along Direction, in `rad/m`: $$\kappa_y \cos a + \kappa_z \sin a$$. Plot M against κ for the curve. |
 | YieldCurvature | `κYield` | Number | Curvature along Direction at first yield. Empty when nothing yields. |
 | YieldMoment | `MYield` | Number | Moment along Direction at first yield, in `kN·m`. |
 | UltimateCurvature | `κUltimate` | Number | Curvature along Direction at the ultimate state. Empty when the curve ends before it. |
 | UltimateMoment | `MUltimate` | Number | Moment along Direction there, in `kN·m`. |
-| Ductility | `μ` | Number | Curvature ductility, κUltimate / κYield. |
-| YieldStiffness | `EI` | Number | Secant stiffness to first yield, MYield / κYield, in `kN·m²`: an effective cracked stiffness. |
+| Ductility | `μ` | Number | Curvature ductility, $$\kappa_\text{Ultimate}/\kappa_\text{Yield}$$. |
+| YieldStiffness | `EI` | Number | Secant stiffness to first yield, $$M_\text{Yield}/\kappa_\text{Yield}$$, in `kN·m²`: an effective cracked stiffness. |
 | Failure | `Failure` | Text | Which material reaches its ultimate strain first, and where. |
 | Result | `Result` | Generic | All of it, for [Moment Curvature Diagram](moment-curvature-diagram.md) to draw. |
 
@@ -52,7 +52,7 @@ The curve is read against the strain limits of [Interaction Domain](interaction-
 
 | Point | Where |
 | --- | --- |
-| **First yield** | The first fibre of [Steel01](steel01.md) or [ReinforcingSteel](reinforcing-steel.md) at its yield strain, fy / E, in tension or compression: a bar, or the extreme fibre of a steel section. |
+| **First yield** | The first fibre of [Steel01](steel01.md) or [ReinforcingSteel](reinforcing-steel.md) at its yield strain, $$f_y/E$$, in tension or compression: a bar, or the extreme fibre of a steel section. |
 | **Ultimate state** | The first fibre at its ultimate strain: concrete at `εcu`, or at `εc2` about point C when it is all in compression, and everything else at `±εud` or its `MinMax` bounds. |
 
 Each is read between the increments either side of it, so it does not fall on the increment the
@@ -61,19 +61,20 @@ section that is elastic until then. **Failure** names the material and the point
 that reached its limit.
 
 The analysis **stops** at the ultimate state, at the first increment past it, unless
-`StopAtUltimate` is off. The point of the domain at the same N and direction is the same ultimate
+`StopAtUltimate` is off. The point of the domain at the same $$N$$ and direction is the same ultimate
 state reached along a straight path; the two agree to within a few tenths of a percent.
 
-On an HEA 300 in S355 at N = 0, εud = 5 %, the curve yields at exactly Wel,y fy, at fy / E over
-half the depth, with the secant stiffness E Iy, and ends at Mpl,y at εud over half the depth: a
-ductility of εud / εy = 29.6.
+On an HEA 300 in S355 at $$N = 0$$, $$\varepsilon_{ud} = 5\%$$, the curve yields at exactly
+$$W_{el,y} f_y$$, at $$f_y/E$$ over half the depth, with the secant stiffness $$E I_y$$, and ends at
+$$M_{pl,y}$$ at $$\varepsilon_{ud}$$ over half the depth: a ductility of
+$$\varepsilon_{ud}/\varepsilon_y = 29.6$$.
 
 ## Any direction
 
 `Direction`, between −180 and 180 degrees, holds the **moment** to its direction and leaves the
-curvature across it free, as bending about *y* always held Mz at zero. The two ways about an axis
+curvature across it free, as bending about *y* always held $$M_z$$ at zero. The two ways about an axis
 differ for a section that is not symmetric: a beam with 3 φ20 at the bottom and 2 φ16 at the top,
-at N = −1000 kN, reaches 249 kN·m at `0` and 264 kN·m at `180`. A section bent off its axes, or an unsymmetric one,
+at $$N = -1000\ \text{kN}$$, reaches 249 kN·m at `0` and 264 kN·m at `180`. A section bent off its axes, or an unsymmetric one,
 turns its neutral axis as it needs to, and its curve ends on the [N-M Diagram](domain-views.md#n-m-diagram)
 cut at the same angle. Under the hood the element is turned so that the direction lies on a global
 axis; the forces and deformations come back in the section's own axes.

@@ -10,9 +10,9 @@ below, nothing typed in by hand.
 
 | | |
 | --- | --- |
-| Plate | 0.8 × 0.8 m, t = 8 mm |
-| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: E = 2.1·10⁵ N/mm², ν = 0.3 |
-| Load | p = 1 kN/m², downwards, with [Mesh Load](../basics/loads/shell-load.md) |
+| Plate | 0.8 × 0.8 m, $$t = 8\ \text{mm}$$ |
+| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: $$E = 2.1 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$ |
+| Load | $$p = 1\ \text{kN/m}^2$$, downwards, with [Mesh Load](../basics/loads/shell-load.md) |
 | Elements | 16 × 16 [ASD Shells](../basics/elements/shell.md) (ASDShellQ4) on a [Plate Fiber Section](../basics/sections/plate-fiber.md) |
 | Supports | every edge simply supported — see below |
 | Analysis | linear static, one step |
@@ -43,17 +43,17 @@ $$
 w = 0.0040624 \cdot \frac{1 \cdot 0.8^4}{9.846} = \mathbf{1.6899 \cdot 10^{-4}}\; m
 $$
 
-— the 1.689·10⁻⁴ m that ST6 quotes from Timoshenko & Woinowsky-Krieger.
+— the $$1.689 \cdot 10^{-4}\ \text{m}$$ that ST6 quotes from Timoshenko & Woinowsky-Krieger.
 
 ### 1.2 Benchmark
 
 | ASDShellQ4 mesh | Plate theory | Alpaca4d | Difference |
 | --- | --- | --- | --- |
-| 8 × 8 | 1.6899 · 10⁻⁴ m | 1.6821 · 10⁻⁴ m | −0.46% |
-| **16 × 16 — the definition** | 1.6899 · 10⁻⁴ m | 1.6887 · 10⁻⁴ m | −0.07% |
-| 32 × 32 | 1.6899 · 10⁻⁴ m | 1.6903 · 10⁻⁴ m | +0.02% |
-| 16 × 16, soft support | 1.6899 · 10⁻⁴ m | 1.6912 · 10⁻⁴ m | +0.07% |
-| 32 × 32, soft support | 1.6899 · 10⁻⁴ m | 1.6951 · 10⁻⁴ m | +0.30% |
+| 8 × 8 | $$1.6899 \cdot 10^{-4}\ \text{m}$$ | $$1.6821 \cdot 10^{-4}\ \text{m}$$ | −0.46% |
+| **16 × 16 — the definition** | $$1.6899 \cdot 10^{-4}\ \text{m}$$ | $$1.6887 \cdot 10^{-4}\ \text{m}$$ | −0.07% |
+| 32 × 32 | $$1.6899 \cdot 10^{-4}\ \text{m}$$ | $$1.6903 \cdot 10^{-4}\ \text{m}$$ | +0.02% |
+| 16 × 16, soft support | $$1.6899 \cdot 10^{-4}\ \text{m}$$ | $$1.6912 \cdot 10^{-4}\ \text{m}$$ | +0.07% |
+| 32 × 32, soft support | $$1.6899 \cdot 10^{-4}\ \text{m}$$ | $$1.6951 \cdot 10^{-4}\ \text{m}$$ | +0.30% |
 
 The deflection converges on plate theory as the mesh is refined. ASDEA's own verification of the
 same test, on a quarter of the plate, reports −0.53% and −1.12% for OpenSees's ShellDKGT and
@@ -73,10 +73,10 @@ not error — but the benchmark compares like with like.
 
 | | |
 | --- | --- |
-| Plate | 10 × 10 m, t = 0.05 m |
-| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: E = 2.0·10⁵ N/mm², ν = 0.3, ρ = 8000 kg/m³ |
+| Plate | 10 × 10 m, $$t = 0.05\ \text{m}$$ |
+| Material | [nD](../basics/materials/ND.md) Elastic Isotropic: $$E = 2.0 \cdot 10^{5}\ \text{N/mm}^2$$, $$\nu = 0.3$$, $$\rho = 8000\ \text{kg/m}^3$$ |
 | Elements | 16 × 16 [ASD Shells](../basics/elements/shell.md) (ASDShellQ4) on a [Plate Fiber Section](../basics/sections/plate-fiber.md) |
-| Supports | one edge clamped — every displacement and rotation held along x = 0 |
+| Supports | one edge clamped — every displacement and rotation held along $$x = 0$$ |
 | Analysis | [Natural Vibration](../basics/analysis/natural-vibration.md), 6 modes |
 
 ### 2.1 Benchmark
@@ -96,9 +96,9 @@ ASDEA's verification of the same element on its regular fine mesh reports 0.418,
 ### 2.2 Against converged plate theory
 
 NAFEMS's targets are classic Ritz solutions: the first five are Young's and Barton's of 1950–51
-(frequency parameters λ = ωa²√(ρt/D) = 3.494, 8.547, 21.44, 27.46, 31.17), the sixth Leissa's of
-1973 (54.443). A Ritz solution can only overestimate a frequency, and later, converged solutions of
-the same Kirchhoff plate show these are high by up to 1%. Against the converged values Alpaca4d
+(frequency parameters $$\lambda = \omega a^2 \sqrt{\rho t/D} = 3.494,\ 8.547,\ 21.44,\ 27.46,\ 31.17$$),
+the sixth Leissa's of 1973 (54.443). A Ritz solution can only overestimate a frequency, and later,
+converged solutions of the same Kirchhoff plate show these are high by up to 1%. Against the converged values Alpaca4d
 closes in steadily as the mesh is refined:
 
 | Mode | Plate theory, converged | Alpaca4d, 16 × 16 | Difference | Alpaca4d, 32 × 32 | Difference |
@@ -111,7 +111,7 @@ closes in steadily as the mesh is refined:
 | 6 | 6.5241 Hz | 6.4316 Hz | −1.42% | 6.4983 Hz | −0.40% |
 
 Halving the element size cuts the difference by three to four times. The converged values come from a
-Rayleigh-Ritz solution taken to five figures — λ = 3.4710, 8.5063, 21.284, 27.199, 30.955, 54.184 —
+Rayleigh-Ritz solution taken to five figures — $$\lambda = 3.4710,\ 8.5063,\ 21.284,\ 27.199,\ 30.955,\ 54.184$$ —
 which agree with Sukhoterin et al. (2016) to the last digit they print; the script is in the
 Alpaca4d repository, next to the one that builds these benchmarks.
 

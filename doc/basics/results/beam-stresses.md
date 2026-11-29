@@ -35,44 +35,44 @@ the model's `kN/m²`, which would read a thousand times larger.
 
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
-| SigmaN | `σN` | Number (tree) | Axial stress N/A. Positive is tension. |
-| SigmaMy | `σMy` | Number (tree) | The largest bending stress My causes on its own, at the fibre furthest along local *z*. |
-| SigmaMz | `σMz` | Number (tree) | The largest bending stress Mz causes on its own, at the fibre furthest along local *y*. |
-| SigmaMax | `σmax` | Number (tree) | The largest direct stress anywhere on the section — N, My and Mz together. |
+| SigmaN | `σN` | Number (tree) | Axial stress $$N/A$$. Positive is tension. |
+| SigmaMy | `σMy` | Number (tree) | The largest bending stress $$M_y$$ causes on its own, at the fibre furthest along local *z*. |
+| SigmaMz | `σMz` | Number (tree) | The largest bending stress $$M_z$$ causes on its own, at the fibre furthest along local *y*. |
+| SigmaMax | `σmax` | Number (tree) | The largest direct stress anywhere on the section — $$N$$, $$M_y$$ and $$M_z$$ together. |
 | SigmaMin | `σmin` | Number (tree) | The smallest, most compressive, direct stress anywhere on the section. |
-| TauV | `τV` | Number (tree) | Peak shear stress from Vy and Vz. |
+| TauV | `τV` | Number (tree) | Peak shear stress from $$V_y$$ and $$V_z$$. |
 | TauT | `τT` | Number (tree) | Peak shear stress from torsion. |
-| VonMises | `VonMises` | Number (tree) | √(σ² + 3τ²), σ the larger of σmax and σmin in size and τ = τV + τT. |
+| VonMises | `VonMises` | Number (tree) | $$\sqrt{\sigma^2 + 3\tau^2}$$, $$\sigma$$ the larger of $$\sigma_{max}$$ and $$\sigma_{min}$$ in size and $$\tau = \tau_V + \tau_T$$. |
 | Element | `Element` | Element (list) | The beams read, in the order of the branches. |
 
 ## 💡 How the stresses are worked out
 
-**Direct stress.** σ = N/A − Mz·y/Iz + My·z/Iy, with *y* and *z* measured from the centroid — the
-convention OpenSees bends its fibre sections by, so a positive Mz compresses the +y side. It is
-checked at every corner of the shape, which is where a linear stress over a polygon has its
-extremes, and exactly for a round section. An I with unequal flanges or a pair of angles has its
-centroid away from the middle of the drawing, and the stresses are measured from it.
+**Direct stress.** $$\sigma = N/A - M_z y / I_z + M_y z / I_y$$, with $$y$$ and $$z$$ measured from the
+centroid — the convention OpenSees bends its fibre sections by, so a positive $$M_z$$ compresses the
+$$+y$$ side. It is checked at every corner of the shape, which is where a linear stress over a
+polygon has its extremes, and exactly for a round section. An I with unequal flanges or a pair of
+angles has its centroid away from the middle of the drawing, and the stresses are measured from it.
 
-**Shear and torsion.** τ from Vy and Vz is the peak of the textbook (Jourawski) distribution,
-V·S / (I·b), worked out piece by piece so that each flange outstand of an I carries its own share.
-Torsion uses each shape's own formula:
+**Shear and torsion.** $$\tau$$ from $$V_y$$ and $$V_z$$ is the peak of the textbook (Jourawski)
+distribution, $$V S / (I b)$$, worked out piece by piece so that each flange outstand of an I carries
+its own share. Torsion uses each shape's own formula:
 
-| Shape | τ from V | τ from T |
+| Shape | $$\tau$$ from $$V$$ | $$\tau$$ from $$T$$ |
 | --- | --- | --- |
-| [Rectangular](../sections/rectangular.md) | 1.5 V/A | Saint-Venant, within 0.5% of the tables |
-| [Circular](../sections/circular.md), solid or tube | across a diameter: 4V/3A solid, → 2V/A thin | T·R / Ip |
-| [Rectangular Hollow](../sections/rectangular-hollow.md) | through both walls | Bredt, T / (2·Am·t) |
-| [I Section](../sections/h-section.md) | mid-web for Vy, each flange outstand for Vz | T·t / J, J = Σ b·t³/3 |
-| [Double L-Angle](../sections/double-angle.md) | both long legs for Vy, the short leg's root for Vz | T·t / J |
+| [Rectangular](../sections/rectangular.md) | $$1.5\,V/A$$ | Saint-Venant, within 0.5% of the tables |
+| [Circular](../sections/circular.md), solid or tube | across a diameter: $$4V/(3A)$$ solid, $$\to 2V/A$$ thin | $$T R / I_p$$ |
+| [Rectangular Hollow](../sections/rectangular-hollow.md) | through both walls | Bredt, $$T / (2 A_m t)$$ |
+| [I Section](../sections/h-section.md) | mid-web for $$V_y$$, each flange outstand for $$V_z$$ | $$T t / J$$, $$J = \sum b t^3 / 3$$ |
+| [Double L-Angle](../sections/double-angle.md) | both long legs for $$V_y$$, the short leg's root for $$V_z$$ | $$T t / J$$ |
 
 {% hint style="warning" %}
-**Von Mises is conservative, mostly.** It puts the worst σ with the worst τ, which rarely meet:
-bending peaks at the corners, where a free surface carries no shear, and shear peaks on the neutral
-axis, where bending is zero. Close to exact on slender members, conservative on short deep ones.
-It is not a strict bound: τV puts the peaks from Vy and Vz together as √(τy² + τz²), but where
-both act their shear flows can add along one wall of an I or a box, and the shear there is then
-higher than τV — by about a fifth on a box sheared equally both ways, and by a few percent under
-Vz alone on a box whose side walls are thinner than its flanges.
+**Von Mises is conservative, mostly.** It puts the worst $$\sigma$$ with the worst $$\tau$$, which
+rarely meet: bending peaks at the corners, where a free surface carries no shear, and shear peaks
+on the neutral axis, where bending is zero. Close to exact on slender members, conservative on
+short deep ones. It is not a strict bound: τV puts the peaks from $$V_y$$ and $$V_z$$ together as
+$$\sqrt{\tau_y^2 + \tau_z^2}$$, but where both act their shear flows can add along one wall of an I
+or a box, and the shear there is then higher than τV — by about a fifth on a box sheared equally
+both ways, and by a few percent under $$V_z$$ alone on a box whose side walls are thinner than its flanges.
 {% endhint %}
 
 {% hint style="info" %}
@@ -86,7 +86,7 @@ says so.
 **Use it when**
 
 - You want the stress in a beam rather than the force, to compare members of different sections.
-- You need σ and τ separately — a timber check, say, treats bending and shear apart.
+- You need $$\sigma$$ and $$\tau$$ separately — a timber check, say, treats bending and shear apart.
 
 **Do not use it when**
 
@@ -101,7 +101,7 @@ elastic fibre sections — a round bar, a tube, an IPE 300, an unequal I and a p
 to within the fibre mesh, a few hundredths of a percent. The shears and torsion match the
 published worked examples of Hibbeler's *Mechanics of Materials* to every digit printed.
 
-Exact elasticity (a finite element solution of the cross-section) reads the shear from V up to
+Exact elasticity (a finite element solution of the cross-section) reads the shear from $$V$$ up to
 **10% higher** on thick round tubes, and about 4% on solid bars and thin tubes: Jourawski takes
 the shear as uniform across a cut, and on a circle it is not. That is beam theory, not a bug — it
 is what textbooks and EN 1993-1-1 6.2.6(4) use.

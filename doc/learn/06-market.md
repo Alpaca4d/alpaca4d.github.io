@@ -38,7 +38,7 @@ into eight elements of 0.5 m, so there is a node under each load and on each tre
 
 1. **Predict the reactions.** Open market-start. Before reading anything, work out what each
    trestle carries, and type it into a panel. Up and down, the two add up to the loads,
-   1.6 kN. Taking moments about trestle A gives trestle B's: B × 3 = 1 × 1.5 + 0.6 × 4.
+   1.6 kN. Taking moments about trestle A gives trestle B's: $$B \times 3 = 1 \times 1.5 + 0.6 \times 4$$.
 2. **Read them.** Add [Reaction Forces](../basics/results/reaction-forces.md), its AlpacaModel
    from Run Analysis, and wire ReactionForce into a panel: {0, 0, 0.3} and {0, 0, 1.3}. It gives
    one vector per support, in the order Assemble Model has them, the pin's first. Each vector is

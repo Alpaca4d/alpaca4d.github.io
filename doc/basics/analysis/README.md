@@ -110,7 +110,7 @@ participating masses are in its [Modal Report](natural-vibration.md#modal-report
 ### [Linear Buckling](linear-buckling.md)
 
 Finds the load factors at which the model buckles under its loads, lowest first, and the shapes
-it buckles into. The first is the critical load factor α_cr, which EN 1993-1-1 compares with 10
+it buckles into. The first is the critical load factor $$\alpha_{cr}$$, which EN 1993-1-1 compares with 10
 to decide whether a frame needs a second-order analysis.
 
 Like Natural Vibration it needs no [Analysis Settings](analysis-settings.md). Connect the
@@ -129,7 +129,7 @@ to yield, give them a [Fiber Section](../moment-curvature/fiber-section.md). Exa
 
 ### [Footfall](footfall.md)
 
-How much a floor or a stair shakes when someone walks on it, after SCI P354: a response factor R at
+How much a floor or a stair shakes when someone walks on it, after SCI P354: a response factor $$R$$ at
 every node, the steady-state and transient responses of a walker at that node, worked out from the
 modes of [Natural Vibration](natural-vibration.md). Walking on floors uses P354 Table 3.1, stairs
 Table 3.2. Examples:

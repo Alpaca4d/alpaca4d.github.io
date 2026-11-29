@@ -74,7 +74,8 @@ together, and each is a cantilever from its footing, pushed by half the wind:
 
 $$\delta = \frac{(H/2)\, h^3}{3 E I} = \frac{H h^3}{6 E I}$$
 
-with H = 3 kN, h = 4 m, E = 10 500 MPa for C24 and I = bh³/12 = 0.2 × 0.3³ / 12 = 4.5 × 10⁻⁴ m⁴:
+with $$H = 3\ \text{kN}$$, $$h = 4\ \text{m}$$, $$E = 10\,500\ \text{MPa}$$ for C24 and
+$$I = b h^3/12 = 0.2 \times 0.3^3/12 = 4.5 \times 10^{-4}\ \text{m}^4$$:
 
 $$\delta = \frac{3 \times 4^3}{6 \times 10\,500\,000 \times 4.5 \times 10^{-4}} = 0.0068\ \text{m} = 6.8\ \text{mm}$$
 

@@ -28,7 +28,7 @@ Meshing with gmsh, timber design, and buckling lengths worked out from the model
   [femur](https://alpaca4d.github.io/examples/femur/).
 - **Timber to EN 1995-1-1.** [Utilisation](../basics/results/utilisation.md) checks Steel or Timber,
   with the grades C14 to C50, D30 to D70 and GL20 to GL32. [Load Pattern](../basics/loads/load-pattern.md)
-  takes a load-duration class for k_mod, in its Duration menu, and
+  takes a load-duration class for $$k_{mod}$$, in its Duration menu, and
   [Section Optimiser](../basics/optimisation/section-optimiser.md) sizes timber, and sizes over the
   load combinations. Example: the [Wave Roof Hall](https://alpaca4d.github.io/examples/wave-roof-hall/),
   glulam arches on a steel frame.
@@ -152,7 +152,7 @@ Steel checks, linear buckling, and exchange with Karamba3D and FEM-Design.
 - **[Linear Buckling Analysis](../basics/analysis/linear-buckling.md):** the lowest buckling modes
   and their load factors.
 - **Steel to EN 1993-1-1** in [Utilisation](../basics/results/utilisation.md): lateral-torsional
-  buckling (6.3.2), with M_cr from the moment diagram, bending with compression (6.3.3), and
+  buckling (6.3.2), with $$M_{cr}$$ from the moment diagram, bending with compression (6.3.3), and
   buckling lengths per axis.
 - **[Explorer](../basics/optimisation/explorer-inputs.md):** a design study through every
   combination of the sliders, value lists and panels wired into it.
