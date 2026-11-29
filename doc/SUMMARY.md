@@ -71,6 +71,7 @@
   * [Double L-Angle](basics/sections/double-angle.md)
   * [Generic Section](basics/sections/parametric-cross-section.md)
   * [Steel Section Library](basics/sections/library.md)
+  * [Reinforced Concrete Section](basics/sections/concrete-section.md)
   * [Plate Fiber Section](basics/sections/plate-fiber.md)
   * [Layered Shell Section](basics/sections/layered-shell.md)
 * [🎢 Elements](basics/elements/README.md)

@@ -19,6 +19,7 @@ thickness, or a stack of them.
 | [Double L-Angle](double-angle.md) | `2L` | Beams | Height, Width, Thickness, Gap |
 | [Generic Section](parametric-cross-section.md) | `Generic Section` | Beams | A, Izz, Iyy, J, AlphaY, AlphaZ entered directly |
 | [Steel Section Library](library.md) | `Section Library` | Beams | A catalogue name — IPE200, HEA300, and 600 more |
+| [Reinforced Concrete Section](concrete-section.md) | `Concrete Section` | Beams | A rectangle, circle or T, its bars and stirrups as callouts — `3Ø16`, `Ø8/200` — and its class |
 | [Plate Fiber Section](plate-fiber.md) | `PFS` | Shells | Thickness |
 | [Layered Shell Section](layered-shell.md) | `Layered Shell` | Shells | A material and a thickness for each layer |
 
@@ -27,6 +28,7 @@ thickness, or a stack of them.
 | You know | Use |
 | --- | --- |
 | A catalogue steel profile by name | **Steel Section Library** |
+| A reinforced concrete beam or column, to check to Eurocode 2 | **Concrete Section** — example: [Concrete Frame](https://alpaca4d.github.io/examples/concrete-frame/) |
 | The dimensions of a parametric profile | the matching parametric component |
 | Only the stiffness properties — a homogenised deck, a section computed elsewhere | **Generic Section** |
 | A shell thickness | **Plate Fiber Section** |
