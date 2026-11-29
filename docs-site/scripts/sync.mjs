@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { initCards, componentCards } from "./cards.mjs";
+import { inlineMath } from "./math.mjs";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOC = path.resolve(site, "../doc");
@@ -63,16 +64,6 @@ function tryIt(ghUrl) {
 }
 
 const hintKind = { info: "info", success: "tip", warning: "warning", danger: "danger" };
-
-function inlineMath(body) {
-  let fence = false;
-  return body.split("\n").map((line) => {
-    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
-    if (fence || !line.includes("$$") || /^\s*\$\$.*\$\$\s*$|^\s*\$\$\s*$/.test(line)) return line;
-    // Outside code spans only.
-    return line.split(/(`[^`]*`)/).map((part) => (part.startsWith("`") ? part : part.replace(/\$\$([^$]+?)\$\$/g, (_, m) => `$${m.trim()}$`))).join("");
-  }).join("\n");
-}
 
 function convert(text, rel) {
   const dir = path.posix.dirname(rel.split(path.sep).join("/"));

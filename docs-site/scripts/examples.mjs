@@ -18,6 +18,7 @@
 // then "# Title", the picture and the "[name](name.gh)" link, and the page. Another .gh of the folder,
 // linked alone on its line further down the page, is attached the same way where it stands. An example
 // that lives on a component's page in the docs gives title, link, picture and gh instead of a page.
+// Formulas are written $$...$$ as in the docs, inline too (scripts/math.mjs).
 //
 // An example with a <slug>-try.json beside its .gh - Alpaca4d's Tools/TryIt/bake.sh writes it, the
 // definition solved for every setting of a few inputs - gets a "Try it" section under its picture,
@@ -28,6 +29,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createMarkdownRenderer } from "vitepress";
 import sharp from "sharp";
+import { inlineMath } from "./math.mjs";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(site, "..");
@@ -106,7 +108,7 @@ async function readExamples(md) {
       const env = { relativePath: `examples/${slug}/index.md`, cleanUrls: false };
       ex.html = md
         // A folder's page in the docs is its README, built as index.html.
-        .render(body.trim().replace(/README\.md(?=[#)])/g, "index.md"), env)
+        .render(inlineMath(body.trim().replace(/README\.md(?=[#)])/g, "index.md")), env)
         // Another example: its folder. (The renderer has made ../x/x.md into ./../x/x.html.)
         .replace(/href="(?:\.\/)?\.\.\/([a-z0-9-]+)\/\1\.html(#[^"]*)?"/g, 'href="../$1/$2"')
         // Another .gh of the folder, linked alone on its line further down - a second definition, as the

@@ -17,7 +17,8 @@ Every push to main publishes the website and these docs together, built by
 `src/public`, and SUMMARY.md becomes the sidebar. A component's picture and its Inputs and
 Outputs tables become one card (`scripts/cards.mjs`), and "Relation to OpenSees" folds away.
 Formulas are MathJax (`markdown-it-mathjax3`): GitBook's `$$...$$` on lines of its own is shown
-on its own, and `$$x$$` within a line becomes `$x$`, inline. (`tslib` is listed only because npm
+on its own, and `$$x$$` within a line becomes `$x$`, inline (`scripts/math.mjs`, which the
+examples use too). Write every formula and symbol that way, never as plain text. (`tslib` is listed only because npm
 leaves it out otherwise: two packages share it, and the one it is filed under is for another platform.)
 `src/`, `dist/` and the sidebar are generated and not committed.
 
