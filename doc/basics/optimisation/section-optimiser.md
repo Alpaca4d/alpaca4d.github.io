@@ -1,9 +1,10 @@
 # Section Optimiser
 
-The **Section Optimiser** sizes steel and timber beams from lists of sections. It analyses the model,
-checks every beam with every section of its list on the forces the beam carried — steel to
-EN 1993-1-1 and timber to EN 1995-1-1, each section by its own material, as
-[Utilisation](../results/utilisation.md)'s Steel and Timber types do — puts each beam on the first section of its list
+The **Section Optimiser** sizes steel, timber and reinforced concrete beams from lists of sections. It
+analyses the model, checks every beam with every section of its list on the forces the beam carried —
+steel to EN 1993-1-1, timber to EN 1995-1-1 and a [Concrete Section](../sections/concrete-section.md)
+to EN 1992-1-1, each section by its own material, as [Utilisation](../results/utilisation.md)'s types
+do — puts each beam on the first section of its list
 that keeps it at or below **MaxUtilisation**, and analyses again: the new sections change the
 self-weight and, in a statically indeterminate structure, where the forces go. It stops when no
 section changes, or after **Iterations** analyses.
@@ -46,6 +47,10 @@ is static, in one step. Press **Escape** to stop after the iteration under way.
 | Algorithm | `Algorithm` | Text | `Newton` | How each analysis is iterated to equilibrium. `Linear` does one solve with no iteration: a little faster on an elastic model, and only right on one. Connect a Value List for the options: `Linear`, `Newton`, `NewtonLineSearch`, `ModifiedNewton`, `KrylovNewton`, `SecantNewton`, `BFGS`, `Broyden`. In the **Analysis** menu. |
 | ServiceClass | `ServiceClass` | Integer (list) | `1` | Timber: the service class, 1, 2 or 3 (EN 1995-1-1 2.3.1.3), which sets k_mod with the duration of the loads — the shortest **Duration** among the model's [Load Patterns](../loads/load-pattern.md). One value, or one per beam. In the **Design** menu. |
 | γM | `γM` | Number | *(empty)* | Timber: the partial factor for the material. Empty takes Table 2.3's — 1.3 for solid timber, 1.25 for glulam. In the **Design** menu. |
+| γc | `γc` | Number | `1.5` | Concrete: the partial factor for concrete in persistent and transient combinations (EN 1992-1-1 Table 2.1N); an accidental one takes 1.2. In the **Design** menu. |
+| γs | `γs` | Number | `1.15` | Concrete: the partial factor for the reinforcement; an accidental combination takes 1.0. In the **Design** menu. |
+| αcc | `αcc` | Number | `1.0` | Concrete: α_cc of f_cd = α_cc f_ck / γc (3.1.6), 1.0 as recommended; some National Annexes take 0.85. In the **Design** menu. |
+| φef | `φef` | Number | `0` | Concrete: the effective creep ratio of columns (5.8.4), for their slenderness limit and curvature. In the **Design** menu. |
 
 ### Outputs
 
@@ -68,14 +73,19 @@ is static, in one step. Press **Escape** to stop after the iteration under way.
 
 - You want the lightest sections of a steel or timber frame, truss or beam grid that pass
   EN 1993-1-1 or EN 1995-1-1 under its loads, and the forces depend on the sections themselves.
+- You want the bars a reinforced concrete beam or column needs, piece by piece: a ladder of Concrete
+  Sections — see **Concrete** below.
 - You want to try timber against steel: one list can hold both, in the order to try them, and each
   section is checked by its own material.
 - A member drawn as several beams must end up with one section: give it a Design Group of its own.
 
 **Do not use it when**
 
-- The members are neither steel nor timber, or timber sections that are not solid rectangles or
-  circles: nothing else can be checked, and so sized.
+- The members are neither steel, timber nor Concrete Sections, or timber sections that are not solid
+  rectangles or circles: nothing else can be checked, and so sized.
+- You want to size the concrete itself, its width and depth: the optimiser tries bars, the concrete
+  of a group staying one size. Try a few sizes side by side with
+  [Explorer Inputs](explorer-inputs.md).
 - You want to compare a few designs side by side: [Explorer Inputs](explorer-inputs.md) steps
   through them and records each.
 
@@ -83,6 +93,22 @@ The [Two-Span Beam](https://alpaca4d.github.io/examples/two-span-beam/) example 
 over two spans from a list of HEAs, element by element and as one section. The
 [Wave Roof Hall](https://alpaca4d.github.io/examples/wave-roof-hall/) sizes glulam arches and purlins
 and their steel frame together, over six ULS combinations.
+
+## 💡 Concrete
+
+A concrete group is a ladder: [Concrete Sections](../sections/concrete-section.md) of one size and
+class, the bars growing down the list — `2Ø16`, `3Ø16`, `3Ø20`, `4Ø20` at the bottom of a beam, say —
+in the order you would pay for them. Give the group **Uniform** off and each piece of a member takes
+the first rung that passes it, as the bars of a real beam follow its moment: more in the span, less
+near the supports. The checks are Utilisation's **Concrete** type: the section under N, My and Mz, the
+member as a column, shear with the stirrups given, the members and buckling lengths worked out from
+the model as there, or given in **LengthY** and **LengthZ**.
+
+The analysis sees each Concrete Section as gross concrete, so the rungs of a ladder are equally stiff:
+the forces stay as they are, and the second iteration only confirms the first. Each section's
+domain is drawn only where its checks need it — for a beam, the levels around N = 0, a few hundredths
+of a second — and kept; every check after that takes microseconds. A pool of 25 sections costs the
+first iteration about two seconds.
 
 ## 💡 Load combinations
 
