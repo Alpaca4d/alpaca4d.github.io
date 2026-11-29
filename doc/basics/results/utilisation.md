@@ -9,6 +9,10 @@ drop-down under it, each with the inputs and outputs of its code:
 - **Timber**, to **EN 1995-1-1** (Eurocode 5) — cross-section resistance, column buckling and
   lateral-torsional buckling, with k_mod from the service class and the duration of the loads:
   see **Timber** below.
+- **Concrete**, to **EN 1992-1-1** (Eurocode 2), for beams with a
+  [Concrete Section](../sections/concrete-section.md) — the section under N, My and Mz, columns with
+  their second-order effects, shear with the stirrups given and the stirrups needed: a first look at
+  a design, see **Concrete** below.
 
 Each type checks its own material alone. A model of both takes two Utilisation components, one of
 each type; a beam of the other material comes back with its **Type**, nothing checked, and a remark.
@@ -54,6 +58,17 @@ each type; a beam of the other material comes back with its **Type**, nothing ch
 Buckling menu to see them. A length you give goes over the one worked out, for every beam or for each.
 {% endhint %}
 
+### Inputs — Concrete
+
+| Name | Nick | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| AlpacaModel | `AlpacaModel` | Model | — | The analysed model. |
+| Step | `Step` | Integer | `0` | Which recorded step to check. |
+| ElementId | `ElementId` | Text (list) | *(empty)* | Check only some of the beams, as for steel. |
+| LengthY | `LengthY` | Number (list) | *(empty)* | The column buckling length l0 about local *y* — across a rectangle's Width — in `m`, for 5.8. Empty: worked out from the model, as for steel. One value for every beam, or one per beam checked. |
+| LengthZ | `LengthZ` | Number (list) | *(empty)* | As **LengthY**, about local *z* — across the Height. |
+| Combination | `Combination` | Text (list) | *(empty)* | Load combinations to read, as for steel. Name the ULS ones: the check is an ultimate one. |
+
 ### Outputs — Steel
 
 One item per beam, in the order of the **Element** output. A check that could not be made is
@@ -97,6 +112,23 @@ One item per beam, as for steel.
 | Max | `Max` | Number (list) | The largest of the above. Empty when a check that applies could not be made. |
 | Element | `Element` | Element (list) | The beams checked. |
 
+### Outputs — Concrete
+
+One item per beam, as for steel. A beam whose section is not a Concrete Section is not checked: its
+**Max** is empty and its **Type** says what it is.
+
+| Name | Nick | Type | Description |
+| --- | --- | --- | --- |
+| Axial | `Axial` | Number (list) | N against the section's resistance in pure compression, (Ac − As) f_cd + As σ_s(ε_c2), or pure tension, As f_yd. |
+| Combined | `Combined` | Number (list) | N, My and Mz against the section's N-My-Mz domain (6.1), N held and the moments scaled to the boundary, at every integration point; in compression the moments at least N e0, e0 = max(h/30, 20 mm), one direction at a time (6.1(4)). |
+| Column | `Column` | Number (list) | The member as a column (5.8): the imperfection, and past λ_lim the second-order moment of nominal curvature, along its piece of member; see **Concrete** below. Zero in tension, and for a beam that is neither upright nor under 0.1 Ac f_cd of compression. |
+| ShearY | `ShearY` | Number (list) | Vy against the larger of V_Rd,c (6.2.2) and the stirrups' V_Rd,s at the strut angle that gives most, no more than V_Rd,max (6.2.3). |
+| ShearZ | `ShearZ` | Number (list) | Vz, as **ShearY**, with the legs along the Width. |
+| AswY | `AswY` | Number (list) | The stirrups needed for Vy, in `cm²/m`: V / (z f_ywd cot θ) at the flattest strut V_Rd,max allows, none up to V_Rd,c; a beam's at least the minimum of 9.2.2(5). Empty where the strut crushes whatever the stirrups. |
+| AswZ | `AswZ` | Number (list) | As **AswY**, for Vz, with no minimum. |
+| Max | `Max` | Number (list) | The largest of the utilisations. |
+| Element | `Element` | Element (list) | The beams checked. |
+
 ### Design menu
 
 Below the component, folded away until you open it. Its inputs are set once per project and then
@@ -132,6 +164,23 @@ left alone; its outputs say more about a beam than how loaded it is.
 | kmod | `kmod` | Number (list) | k_mod each beam was checked with: Table 3.1, from its service class and the shortest load duration of the combination. |
 | Governing | `Governing` | Text (list) | Which check gives **Max**, or which checks could not be made. |
 | Report | `Report` | Report (list) | Everything worked out on the way, as an object: a Panel shows it as text; [Deconstruct](../utility/deconstruct.md) splits it into its values — Grade, the strengths, ServiceClass, Duration and DurationSource, Kmod, GammaM and GammaMSource, KhY, KhZ, KhTension, the section's properties, the design strengths (Ft0d, Fc0d, FmYd, FmZd, Fvd), KcY, KcZ, Mcr, Kcrit, Max, Governing — and **Checks**, which a second Deconstruct splits into each check's Name, Value, Clause, Section, Position and Detail. Empty unless the **Report** input is on. |
+
+**Concrete**
+
+| Input | Nick | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| γc | `γc` | Number | `1.5` | Partial factor for concrete, persistent and transient combinations (Table 2.1N); an accidental combination takes 1.2. |
+| γs | `γs` | Number | `1.15` | Partial factor for reinforcement; an accidental combination takes 1.0. |
+| αcc | `αcc` | Number | `1.0` | α_cc of f_cd = α_cc f_ck / γc (3.1.6(1)P): 1.0 is recommended; some National Annexes take 0.85. |
+| φef | `φef` | Number | `0` | The effective creep ratio of 5.8.4, for λ_lim and the nominal curvature of columns. Left at 0, columns are checked without creep, as a remark says. |
+| Report | `Report` | Boolean | `false` | Write the **Report** output, as for steel. |
+
+| Output | Nick | Type | Description |
+| --- | --- | --- | --- |
+| Type | `Type` | Text (list) | `Concrete`, `Steel`, `Timber` or `Unknown`. |
+| Governing | `Governing` | Text (list) | Which check gives **Max**. |
+| Detailing | `Detailing` | Text (list) | The limits of As each beam breaks — As,max = 0.04 Ac; a beam's As,min on each face a moment stretches (9.2.1.1(1)); a column's As,min = max(0.10 N/f_yd, 0.002 Ac) (9.5.2(2)) and its 4 or 6 bars (9.5.2(4)) — in words; empty when none. |
+| Report | `Report` | Report (list) | Everything worked out, as an object: a Panel shows it as text; Deconstruct splits it into its values — Concrete, Steel, Fcd, Fyd, NRdCompression, NRdTension, ColumnN, ColumnBiaxial, ColumnAt, ColumnY and ColumnZ (l0, λ, λ_lim, M01, M02, M0e, e_i, 1/r, e2, M2, MEd), ShearY and ShearZ (V, bw, d, z, V_Rd,c, cot θ, V_Rd,s, V_Rd,max, the stirrups given, needed and the minimum), Detailing, Max, Governing. Empty unless the **Report** input is on. |
 
 {% hint style="danger" %}
 **Steel, not checked yet:** torsional and torsional-flexural buckling (6.3.1.4) — which can govern a pair
@@ -400,6 +449,46 @@ name the ultimate ones in **Combination** to check only those. A model without c
 all its patterns acting at once, and the shortest of them sets k_mod.
 {% endhint %}
 
+## 💡 Concrete, EN 1992-1-1
+
+A first look at a design, for beams and columns with a [Concrete Section](../sections/concrete-section.md):
+the forces come from the analysis, in which the section is elastic gross concrete, and are checked
+against what its bars and stirrups resist.
+
+- **The section (6.1)** is checked against its N-My-Mz domain: every combination of axial force and
+  bending about both axes it carries without a fibre passing its ultimate strain — the
+  [Interaction Domain](../moment-curvature/interaction-domain.md)'s sweep, here with EN 1992-1-1's own
+  design laws: the parabola-rectangle at f_cd for the concrete, net of the bars (3.1.7), and the
+  bilinear law with a horizontal top at f_yd for the steel, held to ε_ud = 0.9 ε_uk (3.2.7). No
+  OpenSees run: the laws are drawn, and the domain is drawn as levels of constant N, more of them
+  where it bends, each the convex hull of its points — only the levels a check needs, those around
+  N = 0 for a beam, a few hundredths of a second, kept for the next — after which a check takes
+  microseconds. Drawn inside the domain, it errs on the safe side, by under 1.2 %
+  against the domain traced at 720 points a level. Against hand calculations of the stress block —
+  beams, a T sagging and hogging, columns at two axial forces — it agrees within 0.3 %. The same
+  check sizes bars in the [Section Optimiser](../optimisation/section-optimiser.md).
+- **Columns (5.8)**: the members are the ones the buckling lengths come from — beams in line one
+  member — and each piece of a member between restraints is a column with its own l0. Every station
+  of every beam in it is checked with N of the piece, its own first-order moments, the imperfection
+  e_i = l0/400 (5.2(7)) and, where λ passes λ_lim (5.8.3.1), the second-order moment N e2 of nominal
+  curvature (5.8.8), with d = h/2 + i_s; both spread along the piece as it bows, sin(π ξ) between
+  restraints, in full on an unbraced piece. Between restraints the first-order moment is raised to
+  (5.32)'s M0e as far as that bow reaches, and an end keeps its M02. The imperfection about one axis at
+  a time (5.8.9(2)); the two directions on their own or together as 5.8.9(3) says; the moment about
+  the imperfect axis at least N e0. So a member whose pieces have sections of their own has each
+  checked under its own share. Only upright members, and others under at least 0.1 Ac f_cd of
+  compression, are columns: a beam's few kN of axial force is left to **Combined**.
+- **Shear (6.2)** in each direction, with the face the moment stretches: d from the other face to the
+  stretched bars, bw the web (a circle's πD/4), z = 0.9 d, ρ_l from the stretched bars. The stirrups
+  given resist V_Rd,s at the cot θ between 1 and 2.5 that gives most, V_Rd,max its cap; the stirrups
+  needed are at the flattest strut V_Rd,max allows.
+- **Not checked**: torsion, punching, cracks and deflection, anchorage and laps, and a column's links
+  (9.5.3).
+
+Benchmarks: `Alpaca4d.Test/ConcreteCheck` holds the hand calculations; the
+[Concrete Frame](https://alpaca4d.github.io/examples/concrete-frame/) example checks a two-storey
+frame end to end.
+
 ## 💡 Sharp corners
 
 The check uses the section the analysis used. An [I Section](../sections/h-section.md) — including
@@ -413,7 +502,8 @@ hot-finished tubes.
 
 **Use it when**
 
-- You want to know whether steel or timber members are big enough, and which check governs.
+- You want to know whether steel, timber or reinforced concrete members are big enough, and which
+  check governs.
 - You are sizing members: feed **Max** back into a section choice.
 
 **Do not use it when**
