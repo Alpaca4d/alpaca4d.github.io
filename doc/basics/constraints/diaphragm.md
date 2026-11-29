@@ -14,9 +14,9 @@ than the columns and walls around it.
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| SlavePoints | `SlavePoints` | Point (list) | — | The nodes tied into the diaphragm. |
-| MasterPoint | `MasterPoint` | Point | centroid of the slave points | The node whose motion drives the rigid body. |
-| Direction | `Direction` | Integer | `3` | Global axis **perpendicular** to the rigid plane: `1` → *yz* plane, `2` → *xz* plane, `3` → *xy* plane. |
+| SlavePoints | `SlavePoints` | Point (list) | — | The nodes tied into the diaphragm. They must lie in an *xy*, *xz* or *yz* plane, unless **Direction** is given. |
+| MasterPoint | `MasterPoint` | Point | centroid of the slave points | The node whose motion drives the rigid body. With **Direction** left empty, it must lie in the slave points' plane. |
+| Direction | `Direction` | Integer | from the points | Global axis **normal** to the rigid plane: `1` → *yz* plane, `2` → *xz*, `3` → *xy*. Left empty, it is the plane the points lie in. Give it to tie points that are not in one of those planes, such as a pitched roof tied in plan (`3`). |
 
 ### Outputs
 
@@ -42,9 +42,20 @@ than the columns and walls around it.
 
 ## 💡 Notes
 
-- The slave points must be roughly coplanar. The component warns you if they are not.
-- The **Direction** must match the plane the points actually lie in — a floor slab in plan is
-  `3`.
+- OpenSees ties a diaphragm only in a global plane, never a sloped one: Direction `3` ties
+  *ux*, *uy* and *θz*, `2` ties *ux*, *uz* and *θy*, and `1` ties *uy*, *uz* and *θx*.
+- Leave **Direction** empty and the component takes the plane the points lie in, MasterPoint
+  included, within the document's absolute tolerance. A floor slab in plan gets `3`. Points that
+  set no such plane are refused, with the reason: a pitched roof, points at several levels, a
+  MasterPoint off the plane, or points on one line along an axis.
+- Give **Direction** to tie such points anyway. OpenSees ties a node off the master's plane all the
+  same, as part of one body that is rigid in that plane: with `3`, two storeys move together in
+  plan, each at its own height, and a pitched roof is tied in plan. The component notes this as a
+  remark.
+- A Direction that ties the points in a plane other than their own, such as `3` on a wall in
+  *xz*, is kept, with a warning: it ties the wall's *ux*, *uy* and *θz*, not its in-plane motion.
+- In a definition made with an older Alpaca4d, Direction still holds `3`, its old default.
+  Clear it to use the points' plane.
 - Diaphragms dominate the global lateral behaviour. Check the direction before reading any
   storey drift.
 
