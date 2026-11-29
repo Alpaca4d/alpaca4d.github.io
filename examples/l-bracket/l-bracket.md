@@ -29,8 +29,8 @@ so it needs one.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The domain | The two legs' sides meshed in unit squares with **Mesh Plane**, a copy moved 1 along y, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), one leg a branch. |
-| 2 - Unit values | The material, E = 1 and Poisson's ratio 0.3; and a softer one, E = 0.5, for Multi-Material. |
+| 1 - The domain | The two legs' sides meshed in unit squares with **Mesh Plane**, a copy moved 1 along $$y$$, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), one leg a branch. |
+| 2 - Unit values | The material, $$E = 1$$ and Poisson's ratio 0.3; and a softer one, $$E = 0.5$$, for Multi-Material. |
 | 3 - Held and loaded | A [Support](../../docs/basics/elements/support.md) on every node of the top of the upright leg; a [Point Load](../../docs/basics/loads/point-load.md) of 1 down at the middle of the end of the lower leg, half on each face. |
 | 4 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and the load. |
 | 5 - Three ways | Three Topology Optimisation components: on SIMP with **Run SIMP**, on BESO with **Run BESO**, on Multi-Material with **Run Multi-Material**, 60% of the volume in the stiff material and 40% in the soft. **VolumeFraction** and **Iterations** are shared. A panel beside each shows its compliance. |
@@ -49,7 +49,7 @@ so it needs one.
 
 | Method | Iterations | Compliance | Grey elements |
 | --- | --- | --- | --- |
-| SIMP, p = 3 | 225 | 231.4 | 25% |
+| SIMP, $$p = 3$$ | 225 | 231.4 | 25% |
 | BESO | 64 | 198.1 | none |
 | Multi-Material | 262 | 265.2 | |
 

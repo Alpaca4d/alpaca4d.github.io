@@ -40,8 +40,8 @@ middle, where plate theory puts first yield at 772 kN/m². The middle follows, a
 joins them along the diagonals, until the plate has turned into four triangles hinging about the
 lines between them - the pattern yield-line theory draws.
 
-Yield-line theory gives that pattern a pressure of 24 mp / L² = 1 331 kN/m², with the plastic moment
-mp = Fy t² / 4 = 55.5 kNm per metre. The model levels off at 1 347 kN/m², 1% over, as a model of the
+Yield-line theory gives that pattern a pressure of $$24\,m_p / L^2 = 1\,331\ \text{kN/m}^2$$, with the
+plastic moment $$m_p = f_y t^2 / 4 = 55.5\ \text{kNm}$$ per metre. The model levels off at 1 347 kN/m², 1% over, as a model of the
 whole plate, which lets the yielding spread over bands rather than lines, should.
 
 The analysis is of small deflections. A plate that sags by more than its thickness also stretches, and

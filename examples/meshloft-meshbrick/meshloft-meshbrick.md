@@ -27,8 +27,8 @@ A concrete barrel vault 8 m across, 2.5 m high, 6 m long and 400 mm thick, built
 
 ## Two things Mesh Loft needs
 
-- **Every polyline of a branch has the same number of points.** Mesh Loft joins point *i* of one polyline to point *i* of the next, so a curve divided into a different count breaks the mesh.
-- **The meshes match face for face.** Mesh Series to Brick joins face *f* of one mesh to face *f* of the next. Draw every surface with the same divisions, in the same order.
+- **Every polyline of a branch has the same number of points.** Mesh Loft joins point $$i$$ of one polyline to point $$i$$ of the next, so a curve divided into a different count breaks the mesh.
+- **The meshes match face for face.** Mesh Series to Brick joins face $$f$$ of one mesh to face $$f$$ of the next. Draw every surface with the same divisions, in the same order.
 
 ## What it shows
 

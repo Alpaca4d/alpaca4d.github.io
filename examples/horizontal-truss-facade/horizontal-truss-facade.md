@@ -21,7 +21,7 @@ A glass facade 24 m wide and 12 m tall, its mullions 2 m apart standing on their
 | 1 - Geometry | The sliders, and a Python component that draws the geometry from them: the members as lines, each cut where another meets it, the points the structure is held at, and the widths its loads are worked out from. Open the component to see how. Width, height, mullion spacing, truss depth and how many trusses. |
 | 2 - Members | S355: mullions of RHS 150x100x5, their depth across the facade, chords of CHS 114.3x5 and posts of CHS 76.1x4 as [ForceBeamColumn](../../docs/basics/elements/force-beam-column.md), the posts built into the mullions so that they carry the inner chord; the diagonals, CHS 60.3x4, as trusses. |
 | 3 - Supports | The mullions on their feet and held across at the top; the trusses' ends held on the building's columns. |
-| 4 - Loads | The wind in kN/m², times the width of facade each mullion catches, as a [Linear Load](../../docs/basics/loads/beam-load.md) along +y; and the own weight. |
+| 4 - Loads | The wind in kN/m², times the width of facade each mullion catches, as a [Linear Load](../../docs/basics/loads/beam-load.md) along $$+y$$; and the own weight. |
 | 5 - Analysis | [Assemble](../../docs/basics/assemble.md) and [Run Analysis](../../docs/basics/analysis/run-analysis.md). |
 | 6 - Results | A [Model View](../../docs/basics/visualisation/model-view.md) of the analysed model, deformed and coloured by its displacement, with a [Legend](../../docs/basics/visualisation/legend.md); one of the model at rest, as light grey lines behind it; and one of the supports and the loads. The deformed shape is drawn 100 times its size. |
 

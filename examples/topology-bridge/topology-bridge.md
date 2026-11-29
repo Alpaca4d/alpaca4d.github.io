@@ -20,8 +20,8 @@ the optimisation finds. Each method keeps a fifth of the rest:
 - **[BESO](../../docs/basics/optimisation/topology-optimisation.md#beso)** carves the block down, every brick
   solid or void all along;
 - **[Multi-Material](../../docs/basics/optimisation/topology-optimisation.md#multi-material)** chooses, brick by
-  brick, between steel (E = 210 GPa) and concrete (E = 33 GPa), with at most 5% of the block in
-  steel and 15% in concrete.
+  brick, between steel ($$E = 210\ \text{GPa}$$) and concrete ($$E = 33\ \text{GPa}$$), with at most
+  5% of the block in steel and 15% in concrete.
 
 ::: info
 Without a license, Topology Optimisation runs on models of up to 500 elements. At 3 bricks per
@@ -34,7 +34,7 @@ metre this one has 3 456, so it needs one; at 1 brick per metre, 128 bricks, it 
 | --- | --- |
 | 1 - How fine | **Bricks per metre**, the same every way. The Expressions turn it into the bricks along and across, the height of a layer and the number of levels. |
 | 2 - The design domain and the deck | The plan, a 16 x 2 m rectangle, meshed once with **Mesh Plane**, copied up level by level and made into bricks between each pair of levels by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md). The domain runs from the bottom to the deck's underside; the deck is the one layer above. |
-| 3 - Steel and concrete, and the bricks | Two [nD](../../docs/basics/materials/ND.md) materials: steel, E = 210 GPa and ν = 0.3, and concrete C30/37, E = 33 GPa and ν = 0.2, for Multi-Material. The bricks, steel, are two sets of [SSP Bricks](../../docs/basics/elements/brick.md), named **Domain** and **Deck** through their ElementId. |
+| 3 - Steel and concrete, and the bricks | Two [nD](../../docs/basics/materials/ND.md) materials: steel, $$E = 210\ \text{GPa}$$ and $$\nu = 0.3$$, and concrete C30/37, $$E = 33\ \text{GPa}$$ and $$\nu = 0.2$$, for Multi-Material. The bricks, steel, are two sets of [SSP Bricks](../../docs/basics/elements/brick.md), named **Domain** and **Deck** through their ElementId. |
 | 4 - Pinned ends, and the deck load | The nodes along the bottom of both ends, held in X, Y and Z by a [Support](../../docs/basics/elements/support.md) and free to rotate. The deck load, 10 kN/m² over 32 m², shared equally among the nodes of the deck's top as [Point Loads](../../docs/basics/loads/point-load.md), in a [Load Pattern](../../docs/basics/loads/load-pattern.md). |
 | 5 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the domain, the supports and the loads. |
 | 6 - Three ways | Three Topology Optimisation components on the same model, **Keep** naming the Deck for all three. **SIMP**: **VolumeFraction** 0.2, **Iterations** 100. **BESO**: the same VolumeFraction, Iterations 200. **Multi-Material**: **Materials** the steel and the concrete, **VolumeFractions** the **Steel share**, 0.05, and the **Concrete share**, 0.15, Iterations 300. Each has its own **Run** and **Step**, and panels showing its compliance and whether it converged. |

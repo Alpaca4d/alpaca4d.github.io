@@ -31,12 +31,12 @@ so it needs one.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The domain | The side of the cantilever meshed in unit squares with **Mesh Plane**, a copy moved 1 along y, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md). |
-| 2 - Unit values | The material, E = 1 and Poisson's ratio 0.3; and a softer one, E = 0.5, for Multi-Material. |
+| 1 - The domain | The side of the cantilever meshed in unit squares with **Mesh Plane**, a copy moved 1 along $$y$$, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md). |
+| 2 - Unit values | The material, $$E = 1$$ and Poisson's ratio 0.3; and a softer one, $$E = 0.5$$, for Multi-Material. |
 | 3 - Held and loaded | A [Support](../../docs/basics/elements/support.md) on every node of the left end; a [Point Load](../../docs/basics/loads/point-load.md) of 1 down at the middle of the free end, half on each face. |
 | 4 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and the load. |
 | 5 - Three ways | Five Topology Optimisation components on SIMP, **Penalty** 1 to 5 in their Settings menu, one **Run SIMP** for all five; one on BESO with **Run BESO**; one on Multi-Material with **Run Multi-Material**, 60% of the volume in the stiff material and 40% in the soft. **VolumeFraction** and **Iterations** are shared. A panel beside each shows its compliance. |
-| 6 - Side by side | SIMP's five designs in a column on the left, p = 1 at the top; BESO's on the right; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
+| 6 - Side by side | SIMP's five designs in a column on the left, $$p = 1$$ at the top; BESO's on the right; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
 
 ## Running it
 
@@ -51,11 +51,11 @@ so it needs one.
 
 | Method | Iterations | Compliance | Grey elements |
 | --- | --- | --- | --- |
-| SIMP, p = 1 | 28 | 65.2 | 72% |
-| SIMP, p = 2 | 184 | 80.9 | 26% |
-| SIMP, p = 3 | 216 | 84.5 | 20% |
-| SIMP, p = 4 | 164 | 87.8 | 20% |
-| SIMP, p = 5 | 120 | 91.1 | 20% |
+| SIMP, $$p = 1$$ | 28 | 65.2 | 72% |
+| SIMP, $$p = 2$$ | 184 | 80.9 | 26% |
+| SIMP, $$p = 3$$ | 216 | 84.5 | 20% |
+| SIMP, $$p = 4$$ | 164 | 87.8 | 20% |
+| SIMP, $$p = 5$$ | 120 | 91.1 | 20% |
 | BESO | 74 | 75.5 | none |
 | Multi-Material | 260 | 103.2 | |
 

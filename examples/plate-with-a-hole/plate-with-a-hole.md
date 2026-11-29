@@ -36,12 +36,12 @@ to 500 kN.
 ## What it shows
 
 At the edge of the hole, across the pull, the stress is 2.34 times the average over the net section
-(Heywood: Kt = 2 + (1 - d/W)³ for d/W = 0.3). So the steel there yields when the average is
-355 / 2.34 = 152 MPa, at 212 kN. The model shows it at 227 kN: it reads its stresses at the points
+(Heywood: $$K_t = 2 + (1 - d/W)^3$$ for $$d/W = 0.3$$). So the steel there yields when the average
+is $$355 / 2.34 = 152\ \text{MPa}$$, at 212 kN. The model shows it at 227 kN: it reads its stresses at the points
 inside the elements, a little in from the edge.
 
 From there the yielding fans out from the hole to the plate's edges, and the plate levels off when the
-whole net section has yielded: Fy times (200 - 60) x 10 mm², 497 kN. The model reaches 500 kN and would
+whole net section has yielded: $$f_y$$ times $$(200 - 60) \times 10\ \text{mm}^2$$, 497 kN. The model reaches 500 kN and would
 level off at 510, 2.6% over, as a plane stress model of the plate also does: across the net section the
 steel is held a little sideways as well, and von Mises lets it carry a little more for it.
 
@@ -50,6 +50,6 @@ steel is held a little sideways as well, and von Mises lets it carry a little mo
 ## Try
 
 - Move **Step** to watch the yielding start at the edge of the hole.
-- A bigger hole: the net section's load drops with its area, Kt with Heywood's formula.
+- A bigger hole: the net section's load drops with its area, $$K_t$$ with Heywood's formula.
 - **Load** past 510 kN, and the analysis stops converging: the net section has nothing more to give.
 - The plate has 925 elements, so it needs a license.

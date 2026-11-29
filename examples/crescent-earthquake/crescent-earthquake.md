@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [crescent-earthquake](crescent-earthquake.gh)
 
-Fourteen storeys of a concrete frame curved in plan, a block twelve bays long that follows 150° of a ring 30 m from its middle, two bays of 7.5 m deep, with a 220 mm slab at every floor. The El Centro earthquake shakes the ground along x, across its middle.
+Fourteen storeys of a concrete frame curved in plan, a block twelve bays long that follows 150° of a ring 30 m from its middle, two bays of 7.5 m deep, with a 220 mm slab at every floor. The El Centro earthquake shakes the ground along $$x$$, across its middle.
 
 <figure><video src="crescent-earthquake-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 20 s of El Centro, as they happened, the movement drawn larger than it is. Beside it, the ground's acceleration and the movement along x of a tip of the roof, over the same 20 s.</p></figcaption></figure>
 
@@ -33,7 +33,7 @@ El Centro, 18 May 1940, the north-south component: 0.32 g at its peak, 2 s in, t
 
 ## What it shows
 
-The block sways along x almost as one, its floors tied together by their slabs: the tips of its roof move 168 mm at the most, 6.2 s in, and the middle of its outer face 3% less. Its first three periods come close together, at 1.6 s, 1.6 s and 1.5 s.
+The block sways along $$x$$ almost as one, its floors tied together by their slabs: the tips of its roof move 168 mm at the most, 6.2 s in, and the middle of its outer face 3% less. Its first three periods come close together, at 1.6 s, 1.6 s and 1.5 s.
 
 <figure><img src="crescent-earthquake-2.png" alt="A crescent-shaped fourteen-storey block twisting and swaying under the El Centro earthquake, its slabs in iso-surfaces of displacement, at the moment it moves the most, with the ground's acceleration and its movement until then"><figcaption><p>The moment it moves the most, and the record up to then.</p></figcaption></figure>
 
@@ -41,4 +41,4 @@ The block sways along x almost as one, its floors tied together by their slabs: 
 
 - **Sweep** at 270: nearly a ring.
 - **Bays deep** at 3: a deeper block, stiffer across.
-- Shake it along y, across the other way: type Y into the ground motion's Load Pattern.
+- Shake it along $$y$$, across the other way: type Y into the ground motion's Load Pattern.

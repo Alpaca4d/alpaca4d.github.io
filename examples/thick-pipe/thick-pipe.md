@@ -35,12 +35,12 @@ component's **J2Plasticity** unit. Twenty steps take the pressure to 280 MPa.
 ## What it shows
 
 A pressure inside a thick pipe stretches its wall round the circumference, hardest at the bore. So the
-steel yields there first, at p = Fy / √3 (1 - a² / b²) = 154 MPa with a = 100 and b = 200 mm, the
-radii. The model shows it at 156 MPa.
+steel yields there first, at $$p = f_y / \sqrt{3}\,(1 - a^2 / b^2) = 154\ \text{MPa}$$ with
+$$a = 100$$ and $$b = 200\ \text{mm}$$, the radii. The model shows it at 156 MPa.
 
-From there a ring of yielded steel grows outwards, its edge at the radius c where
-p = Fy / √3 (1 - c² / b² + 2 ln(c / a)). The pipe has nothing more to give when the ring reaches the
-outside, at p = 2 Fy / √3 ln(b / a) = 284.1 MPa. Pushed on in OpenSees, the same model levels off at
+From there a ring of yielded steel grows outwards, its edge at the radius $$c$$ where
+$$p = f_y / \sqrt{3}\,(1 - c^2 / b^2 + 2 \ln(c / a))$$. The pipe has nothing more to give when the
+ring reaches the outside, at $$p = 2 f_y / \sqrt{3}\,\ln(b / a) = 284.1\ \text{MPa}$$. Pushed on in OpenSees, the same model levels off at
 284.0, 0.05% under; at 280 MPa, as here, a thin ring at the outside is still elastic.
 
 That pressure is the basis of a pipe's or a pressure vessel's limit design, and of autofrettage, which
@@ -52,7 +52,7 @@ left in compression when the pressure comes off.
 ## Try
 
 - Move **Step** to watch the ring of yielded steel grow from the bore.
-- A thinner wall: b / a nearer 1, and first yield and collapse come closer together.
+- A thinner wall: $$b / a$$ nearer 1, and first yield and collapse come closer together.
 - **Load** past 284 MPa, and the analysis stops converging: the whole wall has yielded.
 - The tetrahedra need an OpenSees built from the master branch since 16 October 2026 (Alpaca4d >
   Settings > Set OpenSees Executable). The model has 4 860 elements, so it needs a license.

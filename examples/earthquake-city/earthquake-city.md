@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [earthquake-city](earthquake-city.gh)
 
-Sixteen buildings in four rows, from two storeys to twenty, on a grid of 5 m bays: rectangles, Ls, blocks with a penthouse on top, a tower on a wide podium, slabs with balconies along their south face. Every one is a steel frame of HEB300 columns and IPE400 beams with a concrete slab at every floor. The El Centro earthquake shakes the ground under all of them at once, along x.
+Sixteen buildings in four rows, from two storeys to twenty, on a grid of 5 m bays: rectangles, Ls, blocks with a penthouse on top, a tower on a wide podium, slabs with balconies along their south face. Every one is a steel frame of HEB300 columns and IPE400 beams with a concrete slab at every floor. The El Centro earthquake shakes the ground under all of them at once, along $$x$$.
 
 <figure><video src="earthquake-city-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 12 s of El Centro, as they happened, the movement drawn larger than it is. Under it, the ground's acceleration and a bar for each building's roof, lowest to tallest: where it is now, over the most it moves either way.</p></figcaption></figure>
 

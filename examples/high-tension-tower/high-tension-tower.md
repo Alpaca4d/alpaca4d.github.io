@@ -27,12 +27,12 @@ A steel lattice pylon 42 m tall. A square body tapers from feet 8 m apart to a s
 
 ## The loads
 
-Each conductor hangs 20 kN at the tip of its arm: the wire, its insulators and ice, over half the span on either side. The wind blowing across the line pushes each conductor 12 kN along +x. The earth wire takes half of both. The wind on the tower itself, 1.0 kN/m², falls on the two windward legs. Each takes half the face's width times a quarter of it, the share of a lattice face that is steel.
+Each conductor hangs 20 kN at the tip of its arm: the wire, its insulators and ice, over half the span on either side. The wind blowing across the line pushes each conductor 12 kN along $$+x$$. The earth wire takes half of both. The wind on the tower itself, 1.0 kN/m², falls on the two windward legs. Each takes half the face's width times a quarter of it, the share of a lattice face that is steel.
 
 <figure><img src="high-tension-tower-2.png" alt="The pylon with its supports and loads drawn by Model View"><figcaption><p>The supports and the loads, as <strong>Model View</strong> draws them. Tick <strong>Show Values</strong> in its Loads menu to write what each is worth.</p></figcaption></figure>
 
 ## What it shows
 
-The top moves 48 mm, most of it along the wind: about h/870. The tower works as a cantilever, so the wind pulls on the windward legs and pushes on the leeward ones. The axial forces run from 227 kN of compression, at the foot of a leeward leg, to 103 kN of tension. Turn on the **Axial forces** view to see them as a diagram along each member, red pulled and blue pushed.
+The top moves 48 mm, most of it along the wind: about $$h/870$$. The tower works as a cantilever, so the wind pulls on the windward legs and pushes on the leeward ones. The axial forces run from 227 kN of compression, at the foot of a leeward leg, to 103 kN of tension. Turn on the **Axial forces** view to see them as a diagram along each member, red pulled and blue pushed.
 
 Try an arm reach of 9 m and watch the chords take more, or a base width of 5 m and watch the legs work harder. With the wind on a conductor at 0, you see what the wires' weight alone does.

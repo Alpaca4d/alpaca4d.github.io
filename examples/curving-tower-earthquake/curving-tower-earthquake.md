@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [curving-tower-earthquake](curving-tower-earthquake.gh)
 
-Forty storeys of a round steel tower, 36 m across, whose floors move out along x and back as it rises: 12 m out half way up, and back over its foot at the roof. Three rings of sixteen columns stand round an open core, with ring and radial beams and a 200 mm slab at every floor. The El Centro earthquake shakes the ground along x, the way it bows.
+Forty storeys of a round steel tower, 36 m across, whose floors move out along $$x$$ and back as it rises: 12 m out half way up, and back over its foot at the roof. Three rings of sixteen columns stand round an open core, with ring and radial beams and a 200 mm slab at every floor. The El Centro earthquake shakes the ground along $$x$$, the way it bows.
 
 <figure><video src="curving-tower-earthquake-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 20 s of El Centro, as they happened, the movement drawn larger than it is. Beside it, the ground's acceleration and the movement along x of the edge of the roof, over the same 20 s.</p></figcaption></figure>
 
@@ -18,7 +18,7 @@ Forty storeys of a round steel tower, 36 m across, whose floors move out along x
 
 | Group | What it does |
 | --- | --- |
-| 1 - Geometry | The sliders - **Columns round it**, **Radius**, **Core radius**, **Storeys**, **Storey height** and **Bend** - and a Python component that draws the frame from them: three rings of columns, from the core's to the outside's, each floor moved along x by **Bend** times the sine of its height over the tower's times π, ring and radial beams, a slab mesh round the core at every floor, the columns' feet, and the edge of the roof the charts follow. |
+| 1 - Geometry | The sliders - **Columns round it**, **Radius**, **Core radius**, **Storeys**, **Storey height** and **Bend** - and a Python component that draws the frame from them: three rings of columns, from the core's to the outside's, each floor moved along $$x$$ by **Bend** times the sine of its height over the tower's times $$\pi$$, ring and radial beams, a slab mesh round the core at every floor, the columns' feet, and the edge of the roof the charts follow. |
 | 2 - Members | S355 from [Material Library](../../docs/basics/materials/MaterialDatabase.md); box columns 700 × 40 mm, a [Rectangle Hollow CS](../../docs/basics/sections/rectangular-hollow.md), and IPE600 beams from [Steel Section Library](../../docs/basics/sections/library.md), as [ForceBeamColumn](../../docs/basics/elements/force-beam-column.md); 200 mm of concrete, a [Plate Fiber Section](../../docs/basics/sections/plate-fiber.md), as [ASD Shell](../../docs/basics/elements/shell.md)s. |
 | 3 - Supports | Every column built in at the ground, with a [Support](../../docs/basics/elements/support.md). |
 | 4 - Ground motion | The El Centro record from a Python component, its first **Duration** seconds times **Ground motion scale**; a Path Time Series of it; a Load Pattern of the UniformExcitation type, along the direction it shakes. |
@@ -33,7 +33,7 @@ El Centro, 18 May 1940, the north-south component: 0.32 g at its peak, 2 s in, t
 
 ## What it shows
 
-The tower sways along x, its roof 236 mm off at the most, 6.4 s in. Bowed, it is a little softer the way it bows - its first period is 2.2 s that way, and 2.0 s across, against 1.9 s both ways with **Bend** at 0: its columns lean, first out and then back in, and lean columns stiffen a frame less than straight ones.
+The tower sways along $$x$$, its roof 236 mm off at the most, 6.4 s in. Bowed, it is a little softer the way it bows - its first period is 2.2 s that way, and 2.0 s across, against 1.9 s both ways with **Bend** at 0: its columns lean, first out and then back in, and lean columns stiffen a frame less than straight ones.
 
 <figure><img src="curving-tower-earthquake-2.png" alt="A round forty-storey tower bowing out half way up, swaying under the El Centro earthquake, its slabs in iso-surfaces of displacement, at the moment it moves the most, with the ground's acceleration and its movement until then"><figcaption><p>The moment it moves the most, and the record up to then.</p></figcaption></figure>
 

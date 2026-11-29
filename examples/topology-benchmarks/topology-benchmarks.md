@@ -36,7 +36,7 @@ Without a license, Topology Optimisation runs on models of up to 500 elements, s
 
 | Group | What it does |
 | --- | --- |
-| 1 - top3d's material | An [nD](../../docs/basics/materials/ND.md) material with E = 1 and ν = 0.3, and a second one half as stiff, E = 0.5, for Multi-Material. |
+| 1 - top3d's material | An [nD](../../docs/basics/materials/ND.md) material with $$E = 1$$ and $$\nu = 0.3$$, and a second one half as stiff, $$E = 0.5$$, for Multi-Material. |
 | 2 - Cantilever | 60 x 4 x 20 unit [SSP Bricks](../../docs/basics/elements/brick.md), held at every node of its left end. A [Point Load](../../docs/basics/loads/point-load.md) of -1 acts at each node of the bottom edge of the free end. This is top3d's own example, `top3d(60,20,4,0.3,3,1.5)`. |
 | 3 - Simply supported beam | 120 x 4 x 20 bricks, built to the right of the cantilever so that their designs do not overlap. They are pinned along the bottom edge of the left end and on rollers, free along X, along the bottom edge of the right end. A load of -1 acts at each node of the top edge at mid-span. |
 | 4 - Cantilever, three ways | [Assemble](../../docs/basics/assemble.md), then three Topology Optimisation components on its methods, all started by **Run Cantilever** and stepped back by **Step Cantilever**. Beside SIMP, panels show its last compliance, the iterations run, what to expect and the history; beside BESO and Multi-Material, their last compliance. |

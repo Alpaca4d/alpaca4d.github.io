@@ -12,7 +12,7 @@ tags: ["Shells", "Dynamics", "Design checks"]
 
 Thirty-six steps in a straight line: three flights of twelve, with a landing between each two, rising 6.3 m over about 11.5 m. Nothing holds it between the two floors, no post and no hanger. Two steel plate stringers run its whole length, and the open treads and the landings are steel plates between them. Every plate is a shell.
 
-A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every tread and landing by its **response factor** R, green to orange up to the limit you accept and red past it. SCI P354 accepts 32 on a stair in light use and 24 in heavy use.
+A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every tread and landing by its **response factor** $$R$$, green to orange up to the limit you accept and red past it. SCI P354 accepts 32 on a stair in light use and 24 in heavy use.
 
 ## The model
 
@@ -35,11 +35,11 @@ As it opens, the stringers 400 mm deep, its first mode, at 4.2 Hz, sways it side
 
 <figure><img src="footfall-straight-stair-mode.gif" alt="The straight stair bouncing in its fundamental mode, bowing down in the middle"><figcaption><p>The fundamental, 6.9 Hz, in blues, drawn far larger than it moves.</p></figcaption></figure>
 
-Walking down at 3.45 steps a second, the second harmonic of the footfall is at 6.9 Hz, right on that bounce. With 0.5% damping the response builds up over all 36 steps to **R = 697**: twenty times the 32 P354 accepts on a stair in light use. The legend stops at a few bands past the limit, every one red; its title gives the largest.
+Walking down at 3.45 steps a second, the second harmonic of the footfall is at 6.9 Hz, right on that bounce. With 0.5% damping the response builds up over all 36 steps to **$$R = 697$$**: twenty times the 32 P354 accepts on a stair in light use. The legend stops at a few bands past the limit, every one red; its title gives the largest.
 
 This is what a stair held only at its ends has to clear. Fast walking down a stair is up to 4.5 steps a second, so its second harmonic reaches 9 Hz, and with 0.5% damping a bounce below that is in resonance. Deepen the stringers and the frequency climbs:
 
-| Stringer depth | Fundamental | Largest R |
+| Stringer depth | Fundamental | Largest $$R$$ |
 | --- | --- | --- |
 | 300 mm | 5.1 Hz | 1 101 |
 | 400 mm | 6.9 Hz | 697 |
@@ -48,7 +48,7 @@ This is what a stair held only at its ends has to clear. Fast walking down a sta
 | 800 mm | 14.7 Hz | 7.1 |
 | 1 000 mm | 18.8 Hz | 4.7 |
 
-Between 500 and 600 mm the fundamental clears 9 Hz and the largest R drops thirtyfold, under both of P354's limits. A post under a landing, which this stair does without, is the other way out.
+Between 500 and 600 mm the fundamental clears 9 Hz and the largest $$R$$ drops thirtyfold, under both of P354's limits. A post under a landing, which this stair does without, is the other way out.
 
 <figure><img src="footfall-straight-stair-3.png" alt="The straight stair in its fundamental mode with its legend"><figcaption><p>The fundamental mode, still, its frequency in the legend's title.</p></figcaption></figure>
 

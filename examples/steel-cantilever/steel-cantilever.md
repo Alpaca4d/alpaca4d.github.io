@@ -26,7 +26,7 @@ lateral-torsional buckling.
 | --- | --- |
 | 1 - The cantilever | **Length**, **Tip load**, **Section** and **Grade**: the four things to try. |
 | 2 - Geometry | A line along X, from the root at the origin to the tip. |
-| 3 - Member | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) makes S355, and stamps the grade on the material: that is how Utilisation knows the beam is steel, and its fy. [Steel Section Library](../../docs/basics/sections/library.md) gives the HEA 200. The [Force Beam Column](../../docs/basics/elements/force-beam-column.md) has no ZAxis, so its local y points up: the depth of the I is vertical, and the tip load bends it about its major axis. |
+| 3 - Member | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) makes S355, and stamps the grade on the material: that is how Utilisation knows the beam is steel, and its $$f_y$$. [Steel Section Library](../../docs/basics/sections/library.md) gives the HEA 200. The [Force Beam Column](../../docs/basics/elements/force-beam-column.md) has no ZAxis, so its local $$y$$ points up: the depth of the I is vertical, and the tip load bends it about its major axis. |
 | 4 - Support and loads | Built in at the root, all six restrained. A [Point Load](../../docs/basics/loads/point-load.md) at the tip and [Gravity](../../docs/basics/loads/gravity.md), in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
 | 5 - Analysis | [Run Analysis](../../docs/basics/analysis/run-analysis.md) with the default settings: one step, to the full load. |
 | 6 - Utilisation | The check, and panels for what it gives. |
@@ -37,7 +37,7 @@ lateral-torsional buckling.
    the analysis recorded. **Step** is left at 0, the one step.
 2. **LengthY**, **LengthZ** and **LengthLT** are each twice the length, from an Expression
    `f(L)=2*L`. Left empty, each would be the beam's own length, held at both ends - and a
-   cantilever's tip is not held at all. 2 L is the flexural buckling length of a cantilever.
+   cantilever's tip is not held at all. $$2L$$ is the flexural buckling length of a cantilever.
    For lateral-torsional buckling, a **LengthLT** longer than the beam stands for an effective
    length, with the root moment taken as uniform over all of it: on the safe side for a root
    built in sideways and against twist.
@@ -56,7 +56,7 @@ sway column or a member drawn as several beams needs its lengths given; see the
 
 The HEA 200 and the IPE 300 weigh the same, 42 kg/m. Switch **Section** to compare them:
 
-| Section | Bending (BendingZ) | LTB, lengths 2 L | LTB, lengths left empty | Max |
+| Section | Bending (BendingZ) | LTB, lengths $$2L$$ | LTB, lengths left empty | Max |
 | --- | --- | --- | --- | --- |
 | HEA 200 | 0.48 | **0.89** | 0.52 | 0.89, LTB |
 | IPE 300 | 0.30 | **1.11** | 0.38 | 1.11, LTB |
@@ -74,7 +74,8 @@ LTB        0.888  L_LT = 8, longer than the member (4): its peak moment taken as
 Max 0.888, from LTB
 ```
 
-M_Ed is the tip load and half the beam's weight times the 4 m arm: (15 + 0.79) × 4 = 63.1 kNm.
-The section is Class 3 - its flanges, with no root radius - so the resistance uses W_el.
+$$M_{Ed}$$ is the tip load and half the beam's weight times the 4 m arm:
+$$(15 + 0.79) \times 4 = 63.1\ \text{kNm}$$.
+The section is Class 3 - its flanges, with no root radius - so the resistance uses $$W_{el}$$.
 
 Try **Length**, **Tip load** and **Grade** too, and watch which check governs.

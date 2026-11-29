@@ -40,7 +40,7 @@ the brace's stiff wall pushes on the chord's soft one. From there the yielding s
 chord's face and down its sides, the chord's wall bending in round the brace's foot - what
 EN 1993-1-8 calls chord face failure. The curve bends over and keeps climbing more and more slowly.
 
-EN 1993-1-8 gives this joint 388 kN for chord face failure (Table 7.2, with γM5 = 1). Its limit is a
+EN 1993-1-8 gives this joint 388 kN for chord face failure (Table 7.2, with $$\gamma_{M5} = 1$$). Its limit is a
 deformation rather than a collapse: a chord wall that yields keeps carrying more as it dents, so these
 joints are judged at an indentation of 3% of the chord's diameter, 9 mm here. The model reaches it at
 about 580 kN: the code's formula is a lower bound fitted to tests, and the margin is what to expect.

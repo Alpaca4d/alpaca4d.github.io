@@ -27,14 +27,14 @@ and an [Interaction Domain](../../docs/basics/moment-curvature/interaction-domai
 
 | Group | What it does |
 | --- | --- |
-| 1 - Laws | Concrete02 for the slab and the beams, Concrete04 for the encasing, Steel02 for the HEA, ReinforcingSteel for the bars, and Other Laws' **Elastic** for the laminate: linear, E 160 GPa, rupturing at a strain of 1.7 %. |
+| 1 - Laws | Concrete02 for the slab and the beams, Concrete04 for the encasing, Steel02 for the HEA, ReinforcingSteel for the bars, and Other Laws' **Elastic** for the laminate: linear, $$E$$ 160 GPa, rupturing at a strain of 1.7 %. |
 | 2 - The sections | Each rolled section as three rectangles, the slab and the encasing as rectangles around it, the laminate as a thin patch 3 mm thick on each face. Full interaction between the materials, as fibres imply: there is no slip. |
 | 3 - Moment Curvature | The beams bent with **Direction** 180 so that the slab is in compression, and so that the bottom bars are in tension, under no axial force; the column under 1500 kN of compression. The domain of each. |
-| 4 - Results | One diagram of the four curves, an N–M cut of each domain, and panels with the ultimate moment, ductility and what failed first. |
+| 4 - Results | One diagram of the four curves, an $$N$$–$$M$$ cut of each domain, and panels with the ultimate moment, ductility and what failed first. |
 
 ## What it shows
 
-| Section | M<sub>y</sub> kNm | M<sub>u</sub> kNm | Ductility | Fails when |
+| Section | $$M_y$$ kNm | $$M_u$$ kNm | Ductility | Fails when |
 | --- | --- | --- | --- | --- |
 | Composite beam | 379 | 548 | 6.6 | the slab's concrete crushes |
 | Encased column | 435 | 467 | 1.6 | the encasing's concrete crushes |
@@ -50,7 +50,7 @@ and an [Interaction Domain](../../docs/basics/moment-curvature/interaction-domai
   every compressed section. Its domain reaches 8198 kN in compression and 3007 kN in tension.
 
 ::: info
-The sections share their coordinates, so only the first one draws in Rhino; the diagram and the N–M cuts are all
+The sections share their coordinates, so only the first one draws in Rhino; the diagram and the $$N$$–$$M$$ cuts are all
 there. The picture above places them side by side for show.
 :::
 

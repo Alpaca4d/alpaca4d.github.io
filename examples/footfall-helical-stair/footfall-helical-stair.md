@@ -12,7 +12,7 @@ tags: ["Shells", "Dynamics", "Design checks"]
 
 A stair with no column and no stringers. A steel ribbon climbs round an open well between two parapets, curved steel walls that rise with it, one round the well and one round the outside. The parapets are not a balustrade added on: they are the structure, deep curved beams that carry the ribbon from the floor at its foot to the floor it arrives at. Everything is a plate, and every plate is a shell.
 
-A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every step by its **response factor** R, green to orange up to the limit you accept and red past it. SCI P354 accepts 32 on a stair in light use and 24 in heavy use.
+A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every step by its **response factor** $$R$$, green to orange up to the limit you accept and red past it. SCI P354 accepts 32 on a stair in light use and 24 in heavy use.
 
 ## The model
 
@@ -35,11 +35,11 @@ As it opens - 3.6 m in 20 risers, turning 300 degrees round a well 1.6 m across,
 
 <figure><img src="footfall-helical-stair-mode.gif" alt="The helical stair bouncing in its fundamental mode, its far side dipping most"><figcaption><p>The fundamental, 15.7 Hz, in blues - the colours of a mode, never of a response - drawn far larger than it moves.</p></figcaption></figure>
 
-The fundamental is above the 12 Hz cut-off for stairs, so the steady state takes the modes up to twice it. The largest response factor is **R = 15.9**, on the outside of the ribbon a quarter of the way up, at a pace of 4.5 steps a second: half of P354's limit for a stair in light use, 32, and under the 24 of a busy one.
+The fundamental is above the 12 Hz cut-off for stairs, so the steady state takes the modes up to twice it. The largest response factor is **$$R = 15.9$$**, on the outside of the ribbon a quarter of the way up, at a pace of 4.5 steps a second: half of P354's limit for a stair in light use, 32, and under the 24 of a busy one.
 
 The ribbon carries the walker to the parapets, and its thickness is what counts:
 
-| Ribbon | Fundamental | Largest R |
+| Ribbon | Fundamental | Largest $$R$$ |
 | --- | --- | --- |
 | 10 mm | 12.4 Hz | 36.8: past both limits |
 | 15 mm | 15.7 Hz | 15.9 |
@@ -48,7 +48,7 @@ The ribbon carries the walker to the parapets, and its thickness is what counts:
 | 30 mm | 22.3 Hz | 5.8 |
 | 40 mm | 16.4 Hz | 3.7 |
 
-At 40 mm the heavier ribbon brings another mode down to be the first that moves up and down, but the response keeps falling. The parapets' height matters far less: from 0.3 to 1.2 m the largest R stays between 15.8 and 20.2, as taller walls are stiffer and heavier at once.
+At 40 mm the heavier ribbon brings another mode down to be the first that moves up and down, but the response keeps falling. The parapets' height matters far less: from 0.3 to 1.2 m the largest $$R$$ stays between 15.8 and 20.2, as taller walls are stiffer and heavier at once.
 
 <figure><img src="footfall-helical-stair-3.png" alt="The helical stair in its fundamental mode with its legend"><figcaption><p>The fundamental mode, still, its frequency in the legend's title.</p></figcaption></figure>
 

@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics", "Design checks"]
 
 [footfall-stair](footfall-stair.gh)
 
-A steel stair between two floors 4.2 m apart. It climbs in a U: a long flight up, a quarter landing, a short flight across, a second quarter landing, and a long flight back up to the floor above. Every flight hangs between two steel stringers, and its open treads are steel plates. A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every tread and landing by its **response factor** R: how many times over the threshold of perception it shakes. SCI P354 accepts 32 on a stair in light use, such as an office's, and 24 on one in heavy use.
+A steel stair between two floors 4.2 m apart. It climbs in a U: a long flight up, a quarter landing, a short flight across, a second quarter landing, and a long flight back up to the floor above. Every flight hangs between two steel stringers, and its open treads are steel plates. A [Footfall Analysis](../../docs/basics/analysis/footfall.md) walks a person up and down it and colours every tread and landing by its **response factor** $$R$$: how many times over the threshold of perception it shakes. SCI P354 accepts 32 on a stair in light use, such as an office's, and 24 on one in heavy use.
 
 The stringers' depth is a slider. Deepen them and watch the colours fade.
 
@@ -35,13 +35,13 @@ With the stringers 140 mm deep, as it opens, the stair's first mode, at 4.2 Hz, 
 
 <figure><img src="footfall-stair-mode.gif" alt="The stair bouncing in its fundamental mode, the middle of both long flights moving up and down the most"><figcaption><p>The fundamental, 11.1 Hz, drawn far larger than it moves.</p></figcaption></figure>
 
-Footfall Analysis finds the largest response factor in the middle of the top flight: **R = 15.8**, at a pace of 4.5 steps a second, a fast descent. Its second harmonic, at 9 Hz, comes closest to the flights' 11.1 Hz. That is under both of P354's limits for a stair, 32 in light use and 24 in heavy use. The landings, held by their posts, stay under 6.
+Footfall Analysis finds the largest response factor in the middle of the top flight: **$$R = 15.8$$**, at a pace of 4.5 steps a second, a fast descent. Its second harmonic, at 9 Hz, comes closest to the flights' 11.1 Hz. That is under both of P354's limits for a stair, 32 in light use and 24 in heavy use. The landings, held by their posts, stay under 6.
 
 The fundamental is below the 12 Hz cut-off for stairs, so P354 would check the transient response too; SCI's Advisory Desk note AD 406 finds that check does not apply to stairs, and the component checks the steady state alone. The walker climbs the whole stair, 24 steps, so the response builds up to 0.53 of its steady state.
 
 Drag **Stringer depth** and the stair stiffens:
 
-| Stringer depth | Fundamental | Largest R |
+| Stringer depth | Fundamental | Largest $$R$$ |
 | --- | --- | --- |
 | 120 mm | 9.8 Hz | 40.4: too lively even for an office |
 | 140 mm | 11.1 Hz | 15.8 |
@@ -51,7 +51,7 @@ Drag **Stringer depth** and the stair stiffens:
 | 250 mm | 18.0 Hz | 4.5 |
 | 300 mm | 20.6 Hz | 3.4 |
 
-Below 140 mm the bounce comes within reach of the second harmonic of a fast descent, and R more than doubles. The treads are 20 mm plates, standing for folded steel trays: thin flat plates have modes of their own, at a few tens of hertz, that a walker standing on one tread picks up on its own.
+Below 140 mm the bounce comes within reach of the second harmonic of a fast descent, and $$R$$ more than doubles. The treads are 20 mm plates, standing for folded steel trays: thin flat plates have modes of their own, at a few tens of hertz, that a walker standing on one tread picks up on its own.
 
 <figure><img src="footfall-stair-3.png" alt="The stair in its fundamental mode with a legend, the long flights bowed down in the middle"><figcaption><p>The fundamental mode, still.</p></figcaption></figure>
 

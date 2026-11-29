@@ -17,8 +17,8 @@ Where a node of a space truss needs its steel, found three ways side by side, by
 cube of steel bricks, 1 m a side, coming at it from every side, so the node is shaped in three
 dimensions, not in a plane:
 
-- two chords along x, in tension: 450 kN on one side, 250 kN on the other;
-- two chords along y, in compression: 300 kN on one side, 150 kN on the other;
+- two chords along $$x$$, in tension: 450 kN on one side, 250 kN on the other;
+- two chords along $$y$$, in compression: 300 kN on one side, 150 kN on the other;
 - a post on top, bringing 600 kN down;
 - four diagonals leaving from the bottom corners, held at their feet: the supports.
 
@@ -41,7 +41,7 @@ Without a license, Topology Optimisation runs on models of up to 500 elements. A
 | 1 - How fine | **Bricks per 10 cm**, 1 to 3, the same every way, so that every member's edges fall on the grid: 1 000, 8 000 or 27 000 bricks in the cube. |
 | 2 - The node | The cube, 1 m a side: its plan meshed once with **Mesh Plane**, copied up level by level and made into bricks by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), as [SSP Bricks](../../docs/basics/elements/brick.md) named **Node**. |
 | 3 - The members | The nine stubs, each a box of bricks, all through one chain of components, each in a branch of its own: their sizes in the panels, their plans in **Rectangle 3Pt**. The bricks are named **Member**. |
-| Materials | Steel, E = 210 GPa, for every brick, and aluminium, E = 70 GPa, for Multi-Material to choose. |
+| Materials | Steel, $$E = 210\ \text{GPa}$$, for every brick, and aluminium, $$E = 70\ \text{GPa}$$, for Multi-Material to choose. |
 | 4 - Supports and loads | The ends of the members, each meshed with **Mesh Plane** to find its nodes: the diagonals' feet held by a [Support](../../docs/basics/elements/support.md); each loaded end's force divided among its nodes as [Point Loads](../../docs/basics/loads/point-load.md). |
 | 5 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and loads. |
 | 6 - Three ways | Three Topology Optimisation components on the same model, one on each method. **Keep** names the members. SIMP and BESO keep 12% of the cube (**VolumeFraction**); Multi-Material up to 4% in steel and 8% in aluminium. Each has its **Run**, **Iterations** and **Step**, and a panel of its compliance. |
@@ -73,7 +73,7 @@ or 3. SIMP and Multi-Material find the whole node at all three.
 
 All three find a node every member is joined to: a body in the middle where the chords meet, the
 post's load coming down through it, and four legs from it into the diagonals, which carry the post's
-600 kN and what the chords leave over - 200 kN along x, 150 kN along y. The chord pulling with
+600 kN and what the chords leave over - 200 kN along $$x$$, 150 kN along $$y$$. The chord pulling with
 450 kN is joined most strongly. Seen from any side the node is different: no plane through it would
 show the whole of it.
 

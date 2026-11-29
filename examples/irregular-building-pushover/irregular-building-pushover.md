@@ -40,9 +40,9 @@ in proportion to its height, as a building sways in its first mode, and scales t
 controls the displacement of the top storey's roof: 200 steps of 1.56 mm take it to 312 mm, 3% of the
 building's 10.4 m, whatever the load does on the way.
 
-On a beam, a fibre section's *y* is the beam's local *y*, which on a horizontal beam points up: so the
-beam's section is drawn with its 500 mm depth along x. Its **GJ** is a cracked section's, 3 000 kN m²:
-a fibre section's torsion is a fixed elastic stiffness, and Fiber Section's default of 10⁸ is meant
+On a beam, a fibre section's $$y$$ is the beam's local $$y$$, which on a horizontal beam points up: so the
+beam's section is drawn with its 500 mm depth along $$x$$. Its **GJ** is a cracked section's, 3 000 kN m²:
+a fibre section's torsion is a fixed elastic stiffness, and Fiber Section's default of $$10^{8}$$ is meant
 for a section on its own.
 
 ## What it shows

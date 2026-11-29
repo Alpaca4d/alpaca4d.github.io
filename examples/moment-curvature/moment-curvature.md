@@ -23,14 +23,14 @@ studies of your own sections.
 | --- | --- |
 | 1 - Materials | [Concrete01](../../docs/basics/moment-curvature/concrete01.md) and [ReinforcingSteel](../../docs/basics/moment-curvature/reinforcing-steel.md), with their presets. |
 | 2 - The section | The outline, a Rectangle 3Pt 300 × 500 mm, meshed into 12 × 20 faces by Mesh Plane: a [Patch](../../docs/basics/moment-curvature/patch.md) of concrete, one fibre a face. φ24 bars 30 mm in from its short faces, eight along the bottom and three along the top, a [Fiber Point](../../docs/basics/moment-curvature/fiber-point.md) each. Both into a [Fiber Section](../../docs/basics/moment-curvature/fiber-section.md). Sizes in metres: a fibre section is in metres and its materials in kN/m². |
-| 3 - Moment Curvature | **Axial** -400 kN, compression, held while the curvature about the section's local y axis grows, in 200 increments, until the first fibre reaches its ultimate strain. **Direction** 180, so that the eight bars are the ones in tension. |
+| 3 - Moment Curvature | **Axial** -400 kN, compression, held while the curvature about the section's local $$y$$ axis grows, in 200 increments, until the first fibre reaches its ultimate strain. **Direction** 180, so that the eight bars are the ones in tension. |
 | 4 - Results | Panels with the moment at first yield, the ultimate moment and curvature, the curvature ductility, the cracked stiffness to first yield and which fibre failed; [Moment Curvature Diagram](../../docs/basics/moment-curvature/moment-curvature-diagram.md) draws the curve beside the section, 0.5 m across. |
 
 ## What it shows
 
 With the eight bars in tension, the section first yields at 666 kN·m and reaches 696 kN·m at a
-curvature of 0.0143 rad/m, where the concrete crushes at its top corner (εcu 3.5 ‰): a curvature
-ductility of 1.4. Its cracked stiffness to first yield, EI, is 65 800 kN·m², about half the
+curvature of 0.0143 rad/m, where the concrete crushes at its top corner ($$\varepsilon_{cu}$$ 3.5 ‰): a curvature
+ductility of 1.4. Its cracked stiffness to first yield, $$EI$$, is 65 800 kN·m², about half the
 uncracked section's.
 
 Bent the other way, **Direction** 0, the three bars are in tension: it yields at 329 kN·m and
@@ -41,9 +41,9 @@ concrete gives out before the steel has stretched far. Three make it weaker and 
 ## What to try
 
 * **Sweep the axial force.** Feed a range into **Axial** (negative for compression) and watch the
-  ductility fall as the compression grows. For the whole M–N interaction at the ultimate limit
+  ductility fall as the compression grows. For the whole $$M$$–$$N$$ interaction at the ultimate limit
   state use [Interaction Domain](../../docs/basics/moment-curvature/interaction-domain.md) instead.
-* **Bend it the other way.** **Direction** 0 bends it about y the other way: the three bars go into
+* **Bend it the other way.** **Direction** 0 bends it about $$y$$ the other way: the three bars go into
   tension, and the section is weaker but far more ductile.
 * **Bend it off its axes.** Give **Direction** an angle, `30` say: the moment holds that direction
   and the neutral axis turns as it needs to.

@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [leaning-towers-earthquake](leaning-towers-earthquake.gh)
 
-Two towers leaning 15° towards each other over a street 60 m wide at the ground, the west one twenty-six storeys tall and the east one twenty: each floor sits 0.96 m further over the street than the one under it. Each is a steel frame of three bays by four of 7.5 m with a 200 mm slab at every floor. The El Centro earthquake shakes the ground along x, the way they lean.
+Two towers leaning 15° towards each other over a street 60 m wide at the ground, the west one twenty-six storeys tall and the east one twenty: each floor sits 0.96 m further over the street than the one under it. Each is a steel frame of three bays by four of 7.5 m with a 200 mm slab at every floor. The El Centro earthquake shakes the ground along $$x$$, the way they lean.
 
 <figure><video src="leaning-towers-earthquake-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 20 s of El Centro, as they happened, the movement drawn larger than it is. Beside it, the ground's acceleration and the movement along x of the top of each tower's leaning face, over the same 20 s.</p></figcaption></figure>
 
@@ -40,5 +40,5 @@ Leaning, a tower sways slower than it would upright: the west tower's first peri
 ## Try
 
 - **Lean** at 0: upright, both sway quicker and less.
-- **Storeys, east tower** at 26, the same as the west one: mirror images, shaken the same way, they sway along x together, step for step.
+- **Storeys, east tower** at 26, the same as the west one: mirror images, shaken the same way, they sway along $$x$$ together, step for step.
 - **Apart at the ground** and **Lean** together: how close can the tops come before they touch?

@@ -24,7 +24,7 @@ the first point yields.
 | Group | What it does |
 | --- | --- |
 | 1 - The beam in tetrahedra | The tetrahedra as gmsh wrote them - the nodes, and four node numbers per tetrahedron - made into meshes by List Item and Construct Mesh: 7 478 of them, finer round the holes. |
-| 2 - S355 that yields | The [nD](../../docs/basics/materials/ND.md) component on its **J2Plasticity** unit: E 210 GPa, ν 0.3, Fy 355 MPa, no hardening. [Ten Node Tetrahedra](../../docs/basics/elements/ten-node-tetrahedron.md), which carry it best: they follow beam theory before yield and level off after it. |
+| 2 - S355 that yields | The [nD](../../docs/basics/materials/ND.md) component on its **J2Plasticity** unit: $$E$$ 210 GPa, $$\nu$$ 0.3, $$f_y$$ 355 MPa, no hardening. [Ten Node Tetrahedra](../../docs/basics/elements/ten-node-tetrahedron.md), which carry it best: they follow beam theory before yield and level off after it. |
 | 3 - Supports | The beam rests on its end faces, as on end plates: every node of both faces holds Z, so they carry the shear and still turn, and Y. One node at the middle of the underside holds X; by symmetry it carries nothing. |
 | 4 - Load | 740 kN on a strip 100 mm long across the top at midspan, shared among its nodes, as [Point Loads](../../docs/basics/loads/point-load.md) in a [Load Pattern](../../docs/basics/loads/load-pattern.md) with a [Linear Time Series](../../docs/basics/time-history/linear.md), so that the load grows step by step. |
 | 5 - Assemble | [Assemble](../../docs/basics/assemble.md), with a tolerance of 1 mm, well under the distance between the tetrahedra's nodes. |

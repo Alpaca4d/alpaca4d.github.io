@@ -12,7 +12,7 @@ tags: ["Beams & frames", "Design checks", "Optimisation"]
 
 A hall 50 m across and 60 m long, timber and steel together. Thirteen glulam arches, 5 m apart, span from column head to column head as parabolas; their rise swings between 5.3 and 9.7 m along the hall, so the roof rolls in waves from one end to the other. Glulam purlins run from arch to arch. Steel holds it all up and steady: HEB columns built in across the hall, a round tie rod under every arch taking its thrust, HEA eave beams along the column heads, and crosses of round bars in the walls and the roof of the two end bays, which work in tension only. Every dimension is a slider.
 
-Each member is checked to the code of its material — the glulam to EN 1995-1-1, the steel to EN 1993-1-1 — over six ULS combinations, timber with the k_mod of each combination's loads. Then one Section Optimiser sizes the timber and the steel together.
+Each member is checked to the code of its material — the glulam to EN 1995-1-1, the steel to EN 1993-1-1 — over six ULS combinations, timber with the $$k_{mod}$$ of each combination's loads. Then one Section Optimiser sizes the timber and the steel together.
 
 <figure><img src="wave-roof-hall-deforming.gif" alt="The wave roof hall sagging under the snow and back, again and again"><figcaption><p>SLS 1, the permanent load and the snow, drawn 100 times its size.</p></figcaption></figure>
 
@@ -23,17 +23,17 @@ Each member is checked to the code of its material — the glulam to EN 1995-1-1
 | 1 - Geometry | The sliders, and a Python component that draws the hall from them: the members as lines, the points it stands on, the widths its loads are worked out from, and the lengths its checks need. Span, length, arch spacing, column height, the arches' mean rise, how far the wave lifts and lowers it and its wavelength along the hall. |
 | 2 - Members | GL30h 240 × 1200 arches and GL24h 140 × 400 purlins, from [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) and [Rectangular](../../docs/basics/sections/rectangular.md) sections, drawn in wood colour. S355 HEB 300 columns and HEA 200 eave beams from the [Steel Section Library](../../docs/basics/sections/library.md), 80 mm tie rods and 30 mm bars, [Circular](../../docs/basics/sections/circular.md) and solid; the rods and the bars as the beam's Truss type, the bars in tension only. Every member has an ElementId the checks pick it by: Arch, Purlin, Column, Eave, Tie, WallBrace, RoofBrace. |
 | 3 - Supports | The columns built in across the hall and pinned along it, where the crosses in the walls hold them, a [Support](../../docs/basics/elements/support.md). |
-| 4 - Loads | Four [Load Pattern](../../docs/basics/loads/load-pattern.md)s, each named and with the duration timber's k_mod is set by in its **Duration** menu: G permanent — the own weight and 0.5 kN/m² of roof build-up; S short-term — 1.0 kN/m² of snow; Wx and Wy instantaneous — 0.7 kN/m² of wind pressure and 0.4 kN/m² of suction across the hall and on the gables. Each load in kN/m², times the width of roof, wall or gable each member carries. |
+| 4 - Loads | Four [Load Pattern](../../docs/basics/loads/load-pattern.md)s, each named and with the duration timber's $$k_{mod}$$ is set by in its **Duration** menu: G permanent — the own weight and 0.5 kN/m² of roof build-up; S short-term — 1.0 kN/m² of snow; Wx and Wy instantaneous — 0.7 kN/m² of wind pressure and 0.4 kN/m² of suction across the hall and on the gables. Each load in kN/m², times the width of roof, wall or gable each member carries. |
 | 5 - Model | [Assemble](../../docs/basics/assemble.md), and Analysis Settings. |
 | 6 - Load combinations | Six ULS combinations and two SLS ones to EN 1990, a line each in three panels, added to the model by one [Load Combination](../../docs/basics/loads/load-combination.md). |
 | 7 - Analysis | [Run Analysis](../../docs/basics/analysis/run-analysis.md) solves every combination and hands on one model that holds them all. |
 | 8 - Views | The hall in its materials; and one combination deformed, picked by its place — SLS 1 as it opens — over the hall at rest, with a [Legend](../../docs/basics/visualisation/legend.md). |
-| 9 - Checks | Four [Utilisation](../../docs/basics/results/utilisation.md)s over the ULS combinations, a branch each: on the **Timber** type the arches and the purlins, on the **Steel** type the columns and the rest; their largest utilisation, the arches' k_mod of each combination, and the largest displacement under SLS 1. |
+| 9 - Checks | Four [Utilisation](../../docs/basics/results/utilisation.md)s over the ULS combinations, a branch each: on the **Timber** type the arches and the purlins, on the **Steel** type the columns and the rest; their largest utilisation, the arches' $$k_{mod}$$ of each combination, and the largest displacement under SLS 1. |
 | 10 - Sizing | Lists of sections, a [Design Group](../../docs/basics/optimisation/design-group.md) for each kind of member, and two [Section Optimiser](../../docs/basics/optimisation/section-optimiser.md)s over the six ULS combinations: one stopped after its first iteration, which checks the hall as drawn, and one that sizes it. Each one's utilisation is drawn as a plot, the sized hall beside the one as drawn. |
 
 ## Loads and combinations
 
-| Combination | Type | Formula | k_mod |
+| Combination | Type | Formula | $$k_{mod}$$ |
 | --- | --- | --- | --- |
 | ULS 1 | ULS | 1.35 G | 0.6 |
 | ULS 2 | ULS | 1.35 G + 1.5 S | 0.9 |
@@ -44,7 +44,7 @@ Each member is checked to the code of its material — the glulam to EN 1995-1-1
 | SLS 1 | SLS characteristic | G + S | — |
 | SLS 2 | SLS quasi-permanent | G | — |
 
-The factors are EN 1990's, Table A1.2(B), with ψ0 = 0.5 for snow below 1000 m and 0.6 for wind. ULS 1, the permanent load alone, is there for the timber: its k_mod is lowest under it, 0.6 in service class 1, and it can govern a member that the snow, at 0.9, and the wind, at 1.1, do not. Each combination takes the k_mod of the shortest duration among its own patterns, as EN 1995-1-1 3.1.3(2) says: no k_mod is typed anywhere, only each pattern's Duration.
+The factors are EN 1990's, Table A1.2(B), with $$\psi_0 = 0.5$$ for snow below 1000 m and 0.6 for wind. ULS 1, the permanent load alone, is there for the timber: its $$k_{mod}$$ is lowest under it, 0.6 in service class 1, and it can govern a member that the snow, at 0.9, and the wind, at 1.1, do not. Each combination takes the $$k_{mod}$$ of the shortest duration among its own patterns, as EN 1995-1-1 3.1.3(2) says: no $$k_{mod}$$ is typed anywhere, only each pattern's Duration.
 
 ## The checks
 
@@ -61,7 +61,7 @@ The arches are held sideways at every purlin, about 6 m apart, and buckle in the
 
 ## Sizing timber and steel together
 
-One [Section Optimiser](../../docs/basics/optimisation/section-optimiser.md) sizes the whole hall: each Design Group's members on one section, the lightest of its list that holds, each section checked by its own code — glulam to EN 1995-1-1 with each combination's k_mod, steel to EN 1993-1-1 — under the worst of the six ULS combinations, every one solved again in every iteration.
+One [Section Optimiser](../../docs/basics/optimisation/section-optimiser.md) sizes the whole hall: each Design Group's members on one section, the lightest of its list that holds, each section checked by its own code — glulam to EN 1995-1-1 with each combination's $$k_{mod}$$, steel to EN 1993-1-1 — under the worst of the six ULS combinations, every one solved again in every iteration.
 
 <figure><img src="wave-roof-hall-3.png" alt="Two halls side by side, coloured by utilisation: as drawn on the left, mostly below 0.4; sized on the right, between 0.6 and 1"><figcaption><p>The utilisation over the six ULS combinations, in bands of 0.2: as drawn on the left, sized on the right.</p></figcaption></figure>
 

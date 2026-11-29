@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [twisting-tower-earthquake](twisting-tower-earthquake.gh)
 
-Thirty storeys of a concrete frame, four bays of 7 m each way, every floor turned 3° further round than the one under it: a quarter turn from the ground to the roof. The columns lean round the tower from floor to floor, each a straight piece a storey tall, and the beams and a 220 mm slab at every floor turn with them. The El Centro earthquake shakes the ground along x.
+Thirty storeys of a concrete frame, four bays of 7 m each way, every floor turned 3° further round than the one under it: a quarter turn from the ground to the roof. The columns lean round the tower from floor to floor, each a straight piece a storey tall, and the beams and a 220 mm slab at every floor turn with them. The El Centro earthquake shakes the ground along $$x$$.
 
 <figure><video src="twisting-tower-earthquake-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 20 s of El Centro, as they happened, the movement drawn larger than it is. Beside it, the ground's acceleration and the movement along x of the corner of the roof, over the same 20 s.</p></figcaption></figure>
 
@@ -33,7 +33,7 @@ El Centro, 18 May 1940, the north-south component: 0.32 g at its peak, 2 s in, t
 
 ## What it shows
 
-The tower sways along x, more the higher up: the corner of its roof moves 360 mm at the most, 4.9 s in. Twisted, it sways a little slower than it would straight - its first period is 3.2 s, against 2.6 s with **Twist** at 0 - as its columns lean. But it is stiffer in twist: the leaning columns brace it like a spiral, and its first twisting mode has a period of 1.6 s, against 2.1 s straight.
+The tower sways along $$x$$, more the higher up: the corner of its roof moves 360 mm at the most, 4.9 s in. Twisted, it sways a little slower than it would straight - its first period is 3.2 s, against 2.6 s with **Twist** at 0 - as its columns lean. But it is stiffer in twist: the leaning columns brace it like a spiral, and its first twisting mode has a period of 1.6 s, against 2.1 s straight.
 
 <figure><img src="twisting-tower-earthquake-2.png" alt="A thirty-storey tower twisting a quarter turn from its foot to its roof, swaying under the El Centro earthquake, its slabs in iso-surfaces of displacement, at the moment it moves the most, with the ground's acceleration and its movement until then"><figcaption><p>The moment it moves the most, and the record up to then.</p></figcaption></figure>
 

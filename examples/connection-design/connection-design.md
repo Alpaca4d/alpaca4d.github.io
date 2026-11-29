@@ -27,7 +27,7 @@ The node of a steel tree column, where a trunk splits into branches. A trunk tub
 
 ## The loads
 
-Each branch carries the roof it holds up: 250 kN down and 25 kN sideways along +x, shared evenly over the nodes round its end. The trunk carries the three branches' loads, 750 kN, down to its built-in end.
+Each branch carries the roof it holds up: 250 kN down and 25 kN sideways along $$+x$$, shared evenly over the nodes round its end. The trunk carries the three branches' loads, 750 kN, down to its built-in end.
 
 <figure><img src="connection-design-2.png" alt="The node with its supports and loads drawn by Model View"><figcaption><p>The supports and the loads, as <strong>Model View</strong> draws them.</p></figcaption></figure>
 

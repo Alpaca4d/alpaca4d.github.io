@@ -10,7 +10,7 @@ tags: ["Beams & frames", "Shells", "Dynamics"]
 
 [building-earthquake](building-earthquake.gh)
 
-A steel frame of eight storeys, three bays of 6 m each way: HEB400 columns built in at the ground, IPE450 beams and a 200 mm concrete slab at every floor, meshed twice a bay so that it shares the beams' nodes. The El Centro earthquake shakes the ground along x.
+A steel frame of eight storeys, three bays of 6 m each way: HEB400 columns built in at the ground, IPE450 beams and a 200 mm concrete slab at every floor, meshed twice a bay so that it shares the beams' nodes. The El Centro earthquake shakes the ground along $$x$$.
 
 <figure><video src="building-earthquake-shaking.mp4" autoplay loop muted playsinline></video><figcaption><p>The first 12 s of El Centro, as they happened, the movement drawn larger than it is. Under it, the ground's acceleration and the roof's movement along x, over the same 12 s: the roof swings back and forth about once a second, behind the ground.</p></figcaption></figure>
 
