@@ -106,6 +106,7 @@ elements **ElementId** kept.
 | Section Names | off | The section name on each beam. |
 | Local Axes | off | The local axes of each element as red, green and blue arrows: *x*, *y*, *z* on beams, 1, 2, 3 on shells and solids. These are the axes beam and shell forces and local solid stresses are reported in. |
 | Axes size | `1`, from 0.1 to 10 | How big the local axes are drawn, as a multiple of each element's own size. Shown while **Local Axes** is on. |
+| Reinforcement | on | The bars and stirrups of beams with a [Concrete Section](../sections/concrete-section.md), in Alpaca's dark blue unless **Alpaca4d → Settings → Display...** gives them another colour, inside their extruded concrete, which turns see-through while they show: each bar a line along the beam, each stirrup a fainter loop round it at its spacing. Needs **Extruded**, and shows on the model, not over a result. |
 | End Releases | on | Each released end of a beam: a circle for a released rotation, in the plane the end turns in, and two short lines for a released translation, along the free direction — red, green and blue for local *x*, *y* and *z*. A truss gets three circles at each end, a ball joint. Nothing where nothing is released. |
 | Release size | `1`, from 0.1 to 5 | How big the release symbols are drawn. Shown while **End Releases** is on. |
 | Colour by | `Element` | What the elements are drawn in: `Element`, `Section` or `Material` — see [Colouring by section or material](#colouring-by-section-or-material). Shown with no result ticked. |
@@ -444,7 +445,7 @@ or turn them off again once you have looked.
 {% endhint %}
 
 {% hint style="info" %}
-The colours of the ids, section names, loads, gravity, masses and result values are set once for
+The colours of the ids, section names, loads, gravity, masses, result values, edges and bars are set once for
 every definition, in **Alpaca4d → Settings → Display...** in the Grasshopper menu bar. They apply
 as soon as they are picked, and are kept for the next session. They are dark by default, to read
 on Rhino's light grey viewport and on the white plate behind every label. Until 0.12 the ids

@@ -54,7 +54,7 @@ If macOS stops gmsh from running, the component says so, with the command that c
 
 To clear a previously saved path, go to **Alpaca4d → Settings → Clear OpenSees Path**. You can then set a new one with "Set OpenSees Executable...".
 
-**Alpaca4d → Settings → Display...** sets the colours [Model View](basics/visualisation/model-view.md) draws node ids, element ids, section names, loads, gravity, masses, result values and the elements' edges in. They are kept in the same settings file as the OpenSees path.
+**Alpaca4d → Settings → Display...** sets the colours [Model View](basics/visualisation/model-view.md) draws node ids, element ids, section names, loads, gravity, masses, result values, the elements' edges and the bars and stirrups of a Concrete Section in. They are kept in the same settings file as the OpenSees path.
 
 ## Solving on several cores
 
