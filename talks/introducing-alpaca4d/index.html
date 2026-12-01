@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducing Alpaca4d · Talk</title>
+  <meta name="description" content="Introducing Alpaca4d: structural analysis inside Grasshopper, with OpenSees. The slides of a 45-minute talk with two live demos, by Marco Pellegrino.">
+  <meta name="author" content="Marco Pellegrino">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Introducing Alpaca4d">
+  <meta property="og:image" content="https://alpaca4d.github.io/assets/site/img/og.jpg">
+  <meta name="theme-color" content="#1d1f23">
+  <link rel="icon" href="../../assets/site/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600;700&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap">
+  <link rel="stylesheet" href="../../assets/site/site.css?v=2">
+  <link rel="stylesheet" href="deck.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<!--
+  The slides of the introductory talk: one page, a screen a slide, scrolled or stepped with the arrow keys
+  (space, page up and down, Home, End). T starts the 45-minute timer, which turns orange when a slide comes up
+  more than a minute and a half after its plan (data-at, in minutes) and green when well ahead; N shows the
+  speaker's notes (the aside.notes of each slide); F goes full screen; L held shows a laser pointer, and a quick
+  tap keeps it on until the next. The demo is live in Grasshopper: its slides say what to show, and carry the
+  pictures to fall back on.
+-->
+<body data-root="../../" data-page="talk">
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="deck-brand" href="../../index.html"><img src="../../assets/site/img/logo.png" alt="" width="26" height="31"><span>Alpaca4d</span></a>
+  <div class="deck-progress" aria-hidden="true"><i></i></div>
+  <div class="deck-hud">
+    <button type="button" id="deck-notes-button" title="Speaker notes (N)">notes</button>
+    <button type="button" id="deck-timer">start 00:00 / 45:00</button>
+    <button type="button" id="deck-number" title="Next slide (arrow keys, space)">01 / 23</button>
+    <button type="button" class="keys" title="Arrows or space: next and back · L: laser pointer (hold, or tap to keep it on) · T: timer · N: notes · F: full screen · Home / End">keys</button>
+  </div>
+  <div class="deck-notes" id="deck-notes" hidden></div>
+
+  <main id="main">
+
+    <!-- ============ 1 · Title ============ -->
+    <section class="slide title-slide canvas-grid on-dark" data-bg="night" data-at="0">
+      <div class="wrap">
+        <span class="eyebrow reveal">Introducing Alpaca4d · online talk</span>
+        <h1 class="display reveal" style="--d: .06s">Structural analysis that lives in Grasshopper<span class="dot">.</span></h1>
+        <p class="lead reveal" style="--d: .12s">OpenSees, inside your parametric model.</p>
+        <canvas class="bridge-canvas" aria-label="A footbridge of two trusses whose top chords buckle sideways, again and again"></canvas>
+        <div class="who reveal" style="--d: .2s">
+          <img src="../../assets/images/mp_profile_picture.jpg" alt="Portrait of Marco Pellegrino">
+          <div><b>Marco Pellegrino</b><span>Structural engineer · creator of Alpaca4d</span></div>
+        </div>
+        <p class="scroll-cue">Scroll, or press <kbd>&rarr;</kbd></p>
+      </div>
+      <aside class="notes">
+        <ul>
+          <li>Welcome. Who is in the room: students of engineering and architecture, a few engineers.</li>
+          <li>One line: model, analyse, check and optimise with OpenSees, the open-source engine from UC Berkeley, without leaving your parametric model.</li>
+          <li>Promise: by the end they will have seen a footbridge built live from a blank canvas - steel trusses and a timber deck, beams and shells - sized, checked for buckling and vibration, and shaped by Galapagos into the lightest steel that passes.</li>
+          <li>Press T now to start the timer.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ============ 2 · Agenda ============ -->
+    <section class="slide" data-bg="paper" data-at="1">
+      <div class="wrap">
+        <span class="eyebrow reveal">The next 45 minutes</span>
+        <h2 class="h2 reveal" style="--d: .06s">Half slides, half live in Grasshopper<span class="dot">.</span></h2>
+        <div class="agenda reveal" role="list" aria-label="Agenda">
+          <div class="seg" role="listitem" style="--m: 2; --c: var(--white)"><b>Welcome</b><span>2'</span></div>
+          <div class="seg" role="listitem" style="--m: 4; --c: var(--orange); --d: .08s"><b>About me</b><span>4'</span></div>
+          <div class="seg" role="listitem" style="--m: 5; --c: var(--blue); --d: .16s"><b>Alpaca4d in five minutes</b><span>5'</span></div>
+          <div class="seg live" role="listitem" style="--m: 24; --c: var(--green); --d: .24s"><b>Live · A footbridge from a blank canvas: steel and timber, sized, checked, shaped by Galapagos</b><span>24'</span></div>
+          <div class="seg" role="listitem" style="--m: 4; --c: var(--purple); --d: .32s"><b>What else</b><span>4'</span></div>
+          <div class="seg" role="listitem" style="--m: 6; --c: var(--orange); --d: .48s"><b>Start · Q&amp;A</b><span>6'</span></div>
+        </div>
+        <p class="lead reveal" style="--d: .3s">Questions in the chat, any time.</p>
+      </div>
+      <aside class="notes"><ul><li>One minute. The green block is live, built from a blank canvas: if Rhino misbehaves, the slides carry the pictures and the finished file.</li><li>Questions: I will take them at the end, and during the demos when they fit.</li></ul></aside>
+    </section>
+
+    <!-- ============ 3 · About me ============ -->
+    <section class="slide" data-bg="white" data-at="2">
+      <div class="wrap me">
+        <img class="portrait-big reveal" src="../../assets/images/mp_profile_picture.jpg" alt="Portrait of Marco Pellegrino">
+        <div>
+          <span class="eyebrow reveal">About me</span>
+          <h2 class="h2 reveal" style="--d: .06s">An engineer first, a developer second<span class="dot">.</span></h2>
+          <blockquote class="reveal" style="--d: .12s">I wish to be an artist. Meanwhile, I do engineering.</blockquote>
+          <p class="lead reveal" style="--d: .18s">Structural engineer and researcher. I started Alpaca4d in 2020 and still write most of it: the components, the docs and the examples.</p>
+          <div class="chips reveal" style="--d: .24s"><span>OpenSees</span><span>Grasshopper</span><span>Shells</span><span>Optimisation</span><span>C#</span></div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Two minutes on yourself: path into engineering, why parametric, why software.</li><li>Then the projects: they are why Alpaca4d exists.</li></ul></aside>
+    </section>
+
+    <!-- ============ 4 · Projects ============ -->
+    <section class="slide canvas-grid on-dark" data-bg="night" data-at="4">
+      <div class="wrap">
+        <span class="eyebrow reveal">Projects I worked on · engineering by Format Engineers</span>
+        <h2 class="h2 reveal" style="--d: .06s">One-off, free-form, built<span class="dot">.</span></h2>
+        <div class="carousel reveal" style="--d: .1s" data-carousel role="region" aria-roledescription="carousel" aria-label="Projects">
+          <div class="car-stage">
+            <figure class="car-card"><img src="img/project-galaxia.jpg" alt="Galaxia, a spiralling timber temple in the desert at Burning Man"><figcaption><b>Galaxia</b><span>Burning Man, Nevada · Mamou-Mani</span></figcaption></figure>
+            <figure class="car-card"><img src="img/project-tale-whale.jpg" alt="The Tale Whale, a steel gridshell over fountains in Dundee"><figcaption><b>The Tale Whale</b><span>Dundee, UK · Lee Simmons, LHW</span></figcaption></figure>
+            <figure class="car-card"><img src="img/project-forests-and-skies.jpg" alt="Forests and Skies, a canopy of slender columns in a London courtyard"><figcaption><b>Forests and Skies</b><span>London, UK · Nebbia Works</span></figcaption></figure>
+            <figure class="car-card"><img src="img/project-circadian.jpg" alt="Circadian, a perforated steel tree between office buildings"><figcaption><b>Circadian</b><span>London, UK · Lee Simmons</span></figcaption></figure>
+            <figure class="car-card"><img src="img/project-steam-punk.jpg" alt="Steam Punk, a pavilion of steam-bent timber strips"><figcaption><b>Steam Punk</b><span>Tallinn, Estonia · Fologram, Soomeen, Pantic</span></figcaption></figure>
+            <figure class="car-card"><img src="img/project-neuschnee.jpg" alt="Neuschnee Shell, a lattice shell in the snow of the Austrian Alps"><figcaption><b>Neuschnee Shell</b><span>Lusens, Austria · University of Innsbruck, Walter Klasz</span></figcaption></figure>
+          </div>
+          <div class="car-bar">
+            <button type="button" class="car-arrow" data-dir="-1" aria-label="Previous project">&larr;</button>
+            <div class="car-dots"></div>
+            <button type="button" class="car-arrow" data-dir="1" aria-label="Next project">&rarr;</button>
+          </div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>The carousel turns by itself, every 4.5 s; click a side picture or a bar to jump.</li><li>Art installations and pavilions that no standard tool models well: every one asked for quick structural answers inside the design model.</li><li>Pick two to tell properly (Galaxia and Neuschnee?), 30 seconds each: what was hard to model, what you wished the tool did.</li><li>Bridge to the next slide: "so I built the tool I wanted".</li></ul></aside>
+    </section>
+
+    <!-- ============ 5 · Why ============ -->
+    <section class="slide" data-bg="blue" data-at="6">
+      <div class="wrap">
+        <span class="eyebrow reveal">Why Alpaca4d</span>
+        <h2 class="h2 reveal" style="--d: .06s">One model, many options, the best to the client<span class="dot">.</span></h2>
+        <figure class="race reveal" style="--d: .1s">
+          <canvas class="race-canvas" aria-label="Two workflows on one time axis. The usual way: model, export, rebuild in the analysis program, analyse, report - one option, and the next only starting. With Alpaca4d: one model, then a stream of options, each analysed in about a second - over a hundred, and the best three go to the client."></canvas>
+        </figure>
+        <div class="why-pills">
+          <div class="why-pill reveal" style="--c: var(--red); --d: .3s"><b>One model</b><span>no exports, no rebuilding</span></div>
+          <div class="why-pill reveal" style="--c: var(--purple); --d: .38s"><b>Every option analysed</b><span>in seconds</span></div>
+          <div class="why-pill reveal" style="--c: var(--green); --d: .46s"><b>The best to the client</b><span>compared</span></div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Top lane, the usual way: model in Rhino, export, rebuild the model in the analysis program - from scratch, every time - analyse, write it up. By the time one option is done, the next is only starting.</li><li>Bottom lane, Alpaca4d: the model is built once, in Grasshopper. Every slider move is a new option, analysed by OpenSees in about a second. In the time of one option the usual way, you compare a hundred, and take the best three to the client.</li><li>Parametric: geometry, sections and loads are wires. A real FE engine: OpenSees, 25 years of research (PEER, Berkeley). Free to start: every analysis free up to 50 elements.</li></ul></aside>
+    </section>
+
+    <!-- ============ 6 · It reads like Grasshopper ============ -->
+    <section class="slide canvas-grid" data-bg="white" data-at="8">
+      <div class="wrap">
+        <div class="fit-head reveal">
+          <div>
+            <span class="eyebrow">Feels like home</span>
+            <h2 class="h2">It reads like any Grasshopper definition<span class="dot">.</span></h2>
+          </div>
+          <p class="lead">No scripting, no new interface: one wire at a time.</p>
+        </div>
+        <div class="definition" data-deck-definition="m:0>s:2, s:0>b:1, b:0>a:0, a:0>r:0, r:1>v:0">
+          <svg class="wires" aria-hidden="true"></svg>
+          <div class="def-grid">
+            <div class="node" style="--y: 0px">
+              <div class="gh" data-id="m">
+                <div class="gh-io in"><span>Name</span><span>DBPath</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/material-library.svg" alt=""></div>
+                <div class="gh-io out"><span>Material</span></div>
+                <div class="gh-tab">Material Library</div>
+              </div>
+              <p class="node-cap"><b>01 MATERIAL</b>From a library, or your own.</p>
+            </div>
+            <div class="node" style="--y: 64px">
+              <div class="gh" data-id="s">
+                <div class="gh-io in"><span>Height</span><span>Web</span><span>Material</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/i-section.svg" alt=""></div>
+                <div class="gh-io out"><span>Section</span></div>
+                <div class="gh-tab">I Section</div>
+              </div>
+              <p class="node-cap"><b>02 SECTION</b>Profiles, a steel library, any shape.</p>
+            </div>
+            <div class="node" style="--y: 16px">
+              <div class="gh" data-id="b">
+                <div class="gh-io in"><span>Line</span><span>Section</span><span>GeomTransf</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/beam.svg" alt=""></div>
+                <div class="gh-io out"><span>Element</span></div>
+                <div class="gh-tab">ForceBeamColumn</div>
+              </div>
+              <p class="node-cap"><b>03 ELEMENT</b>Beams, shells, bricks.</p>
+            </div>
+            <div class="node" style="--y: 24px">
+              <div class="gh" data-id="a">
+                <div class="gh-io in"><span>Elements</span><span>Supports</span><span>LoadPatterns</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/assemble.svg" alt=""></div>
+                <div class="gh-io out"><span>AlpacaModel</span><span>Mass</span></div>
+                <div class="gh-tab">Assemble Model</div>
+              </div>
+              <p class="node-cap"><b>04 ASSEMBLE</b>Nodes, supports, loads: one model.</p>
+            </div>
+            <div class="node" style="--y: 0px">
+              <div class="gh" data-id="r">
+                <div class="gh-io in"><span>AlpacaModel</span><span>Settings</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/run-analysis.svg" alt=""></div>
+                <div class="gh-io out"><span>log</span><span>AlpacaModel</span></div>
+                <div class="gh-tab">Run Analysis</div>
+              </div>
+              <p class="node-cap"><b>05 ANALYSE</b>OpenSees, on your machine.</p>
+            </div>
+            <div class="node" style="--y: 56px">
+              <div class="gh" data-id="v">
+                <div class="gh-io in"><span>AlpacaModel</span><span>Step</span><span>Colors</span></div>
+                <div class="gh-icon"><img src="../../assets/site/img/icons/view-results.svg" alt=""></div>
+                <div class="gh-io out"><span>Info</span><span>Values</span></div>
+                <div class="gh-tab">Model View</div>
+              </div>
+              <p class="node-cap"><b>06 VIEW</b>Results in the Rhino viewport.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>The wires draw themselves in as the slide comes up. Six components are a whole analysis.</li><li>Materials flow into sections, sections into elements, elements into a model, and the model into OpenSees. Contours, diagrams and legends come back in the Rhino viewport.</li><li>The same chain is what the bridge demo builds, only bigger.</li></ul></aside>
+    </section>
+
+    <!-- ============ 7 · Six years ============ -->
+    <section class="slide" data-bg="paper" data-at="9">
+      <div class="wrap grid-2 wide-right">
+        <div>
+          <span class="eyebrow reveal">Six years of alpaca</span>
+          <h2 class="h2 reveal" style="--d: .06s">From a side project to a tool research cites<span class="dot">.</span></h2>
+          <div class="tiles" style="grid-template-columns: 1fr 1fr">
+            <div class="tile-num reveal" style="--c: var(--red)"><b><span data-count="10900">10,900</span><small>+</small></b><span>downloads</span></div>
+            <div class="tile-num reveal" style="--c: var(--purple); --d: .06s"><b><span data-count="90">90</span><small>+</small></b><span>components</span></div>
+            <div class="tile-num reveal" style="--c: var(--green); --d: .12s"><b data-count="18">18</b><span>papers that use it</span></div>
+            <div class="tile-num reveal" style="--c: var(--blue); --d: .18s"><b data-count="67">67</b><span>examples</span></div>
+          </div>
+        </div>
+        <div class="timeline" data-deck-timeline>
+          <div class="rail"><i></i></div>
+          <div class="moment" style="--c: var(--red)"><span class="year">2020</span><h3>The first alpaca</h3><p>OpenSees from Grasshopper, no Tcl.</p></div>
+          <div class="moment" style="--c: var(--orange)"><span class="year">2021</span><h3>A community</h3><p>Contributors and Patreon supporters.</p></div>
+          <div class="moment" style="--c: var(--purple)"><span class="year">2022</span><h3>Into research</h3><p>A PhD models whole city blocks.</p></div>
+          <div class="moment" style="--c: var(--green)"><span class="year">2023</span><h3>Hello, Mac</h3><p>macOS, and Rhino's Package Manager.</p></div>
+          <div class="moment" style="--c: var(--blue)"><span class="year">2024</span><h3>Shells and domes</h3><p>Isler's shells and geodesic domes, at IWSS.</p></div>
+          <div class="moment" style="--c: var(--navy)"><span class="year">2026</span><h3>A new chapter</h3><p>Commercial, with a free tier.</p></div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Thirty seconds: the numbers speak. 10,900+ downloads from Rhino's Package Manager; 90+ components in one tab; 18 papers, theses and articles that use or cite it; 67 examples.</li><li>2020: a Grasshopper plug-in that drives OpenSees without a line of Tcl. 2021: shared with the community; contributors and Patreon supporters. 2022: a PhD thesis at the University of Catania models whole city blocks with it. 2023: macOS, Package Manager. 2024: IWSS papers on Isler's shells, geodesic domes and hypars. 2026: a commercial release with a free tier; optimisation, tetrahedra, buckling, the Explorer.</li><li>2026 is why we are here today.</li></ul></aside>
+    </section>
+
+    <!-- ============ 8 · What it does ============ -->
+    <section class="slide" data-bg="green" data-at="10">
+      <div class="wrap">
+        <span class="eyebrow reveal">Everything in the toolbar</span>
+        <h2 class="h2 reveal" style="--d: .06s">From a beam to a building in an earthquake<span class="dot">.</span></h2>
+        <div class="caps">
+          <div class="cap reveal"><img src="../../assets/site/img/icons/beam.svg" alt=""><b>Beams and trusses</b></div>
+          <div class="cap reveal" style="--d: .04s"><img src="../../assets/site/img/icons/shell.svg" alt=""><b>Shells</b></div>
+          <div class="cap reveal" style="--d: .08s"><img src="../../assets/site/img/icons/tetrahedron.svg" alt=""><b>Solids</b></div>
+          <div class="cap reveal" style="--d: .12s"><img src="../../assets/site/img/icons/run-analysis.svg" alt=""><b>Static and non-linear</b></div>
+          <div class="cap reveal" style="--d: .16s"><img src="../../assets/site/img/icons/modal.svg" alt=""><b>Dynamics</b></div>
+          <div class="cap reveal" style="--d: .2s"><img src="../../assets/site/img/icons/i-section.svg" alt=""><b>Buckling</b></div>
+          <div class="cap reveal" style="--d: .24s"><img src="../../assets/site/img/icons/interaction-domain.svg" alt=""><b>Design checks</b></div>
+          <div class="cap reveal" style="--d: .28s"><img src="../../assets/site/img/icons/nl-opt.svg" alt=""><b>Section Optimiser</b></div>
+          <div class="cap reveal" style="--d: .32s"><img src="../../assets/site/img/icons/topology.svg" alt=""><b>Topology optimisation</b></div>
+          <div class="cap reveal" style="--d: .36s"><img src="../../assets/site/img/icons/view-results.svg" alt=""><b>Model View</b></div>
+          <div class="cap reveal" style="--d: .4s"><img src="../../assets/site/img/icons/legend.svg" alt=""><b>Report</b></div>
+          <div class="cap reveal" style="--d: .44s"><img src="../../assets/site/img/icons/explorer.svg" alt=""><b>Explorer</b></div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Don't read the tiles. Say: today we use seven of them, live.</li><li>If asked: beams with fibre sections, hinges, cables; shells from plates to form-found; solids meshed for you; plasticity and pushover; modes, earthquakes, footfall; buckling factors and modes; steel, timber and concrete to the Eurocodes; the lightest sections that pass; material only where it works; results in the Rhino viewport; a Word report from the canvas; hundreds of designs compared.</li></ul></aside>
+    </section>
+
+    <!-- ============ 9 · The teaser ============ -->
+    <section class="slide" data-bg="paper" data-at="10.25">
+      <div class="wrap">
+        <span class="eyebrow reveal">The teaser · 43 seconds</span>
+        <h2 class="h2 reveal" style="--d: .06s">Everything it does, in under a minute<span class="dot">.</span></h2>
+        <figure class="teaser reveal" style="--d: .1s">
+          <video src="teaser.mp4" poster="img/teaser-poster.jpg" muted playsinline preload="metadata" data-teaser aria-label="The Alpaca4d teaser: beams, shells, solids, modes, earthquakes, pushover, buckling, topology optimisation and the design explorer, one after another"></video>
+          <i class="teaser-bar" aria-hidden="true"></i>
+        </figure>
+      </div>
+      <aside class="notes"><ul><li>It starts by itself, from the beginning, when the slide comes up: 43 seconds, silent. Say nothing; let it play. A click pauses it.</li><li>When it ends on "Try it free": "That was the toolbar at full speed. Now let's slow down and build one thing properly, from a blank canvas."</li></ul></aside>
+    </section>
+
+    <!-- ============ 9 · Live: the case ============ -->
+    <section class="slide canvas-grid on-dark" data-bg="night" data-at="11">
+      <div class="wrap grid-2 wide-left">
+        <div>
+          <span class="live-badge reveal"><i></i>LIVE · FROM A BLANK CANVAS</span>
+          <h2 class="h2 reveal" style="--d: .06s; margin-top: 18px">A footbridge: steel trusses, a timber deck<span class="dot">.</span></h2>
+          <p class="lead reveal" style="--d: .1s">Beams and shells in one model: built, sized, checked, then shaped by Galapagos.</p>
+          <div class="chips reveal" style="--d: .14s"><span>30 m span</span><span>3 m deck</span><span>160 mm CLT</span><span>nothing overhead</span></div>
+          <div class="gh-get reveal" style="--d: .2s">
+            <a class="btn btn-primary" href="pony-truss-footbridge-start.gh" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Start: the geometry</a>
+            <a class="btn" href="pony-truss-footbridge.gh" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The finished bridge</a>
+            <small>Rhino 8 · Alpaca4d 0.12.0-beta.6 or later · over 50 elements: solves with a licence</small>
+          </div>
+        </div>
+        <figure class="shot reveal" style="--d: .2s"><img src="img/bridge-strength.png" alt="The pony truss footbridge: steel trusses either side of a timber deck, each kind of member in its own colour"><figcaption>S355 tubes and IPEs, a CLT deck.</figcaption></figure>
+      </div>
+      <aside class="notes"><ul><li>Two steel Pratt trusses either side of a 3 m deck, 30 m across, and nothing overhead. The top chords are held sideways only by the posts, each bent into a U with the cross beam under the deck. The deck is 160 mm of cross-laminated timber, as shells.</li><li>Point at the two downloads: the start file (sliders + the Python component) is what I open now; the finished one is the fallback, and theirs to take apart.</li><li>Switch to Rhino. Open pony-truss-footbridge-start.gh. Move Span and Panels: the Python component redraws chords, posts, diagonals, cross beams and the deck mesh.</li></ul></aside>
+    </section>
+
+    <!-- ============ 10 · Live: the plan ============ -->
+    <section class="slide" data-bg="white" data-at="12" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap">
+        <span class="eyebrow reveal">Live · The plan</span>
+        <h2 class="h2 reveal" style="--d: .06s">One Python component; the rest, live<span class="dot">.</span></h2>
+        <div class="build-map">
+          <div class="build-row">
+            <span>Build</span>
+            <ol class="build reveal">
+              <li class="ready" style="--n: 0; --c: var(--red)"><span class="ico py" aria-hidden="true">Py</span><b>Geometry</b><em>ready</em></li>
+              <li style="--n: 1; --c: var(--orange)"><img src="../../assets/site/img/icons/beam.svg" alt=""><b>Steel</b><em>tubes, IPEs</em></li>
+              <li style="--n: 2; --c: var(--orange)"><img src="../../assets/site/img/icons/shell.svg" alt=""><b>Deck</b><em>CLT shells</em></li>
+              <li style="--n: 3; --c: var(--purple)"><img src="../../assets/site/img/icons/support.svg" alt=""><b>Bearings</b></li>
+              <li style="--n: 4; --c: var(--green)"><img src="../../assets/site/img/icons/gravity.svg" alt=""><b>Loads</b><em>weight, crowd</em></li>
+              <li style="--n: 5; --c: var(--blue)"><img src="../../assets/site/img/icons/assemble.svg" alt=""><b>Assemble</b></li>
+              <li style="--n: 6; --c: var(--blue)"><img src="../../assets/site/img/icons/run-analysis.svg" alt=""><b>Analyse</b></li>
+              <li style="--n: 7; --c: var(--blue)"><img src="../../assets/site/img/icons/model-view.svg" alt=""><b>View</b></li>
+            </ol>
+          </div>
+          <div class="build-row">
+            <span>Ask</span>
+            <ol class="build then reveal" style="--d: .1s">
+              <li style="--n: 8; --c: var(--white)"><img src="../../assets/site/img/icons/nl-opt.svg" alt=""><b>Section Optimiser</b><em>strong enough</em></li>
+              <li style="--n: 9; --c: var(--white)"><img src="../../assets/site/img/icons/modal.svg" alt=""><b>Natural Vibration</b><em>does it sway?</em></li>
+              <li style="--n: 10; --c: var(--white)"><img src="../../assets/site/img/icons/i-section.svg" alt=""><b>Linear Buckling</b><em>does it buckle?</em></li>
+              <li style="--n: 11; --c: var(--white)"><span class="ico ga" aria-hidden="true">GA</span><b>Galapagos</b><em>the lightest that passes</em></li>
+            </ol>
+          </div>
+        </div>
+        <div class="canvases reveal" style="--d: .2s">
+          <figure class="shot"><img src="img/bridge-start-canvas.jpg" alt="The start definition: six sliders and the Python component that draws the bridge" loading="lazy"><figcaption>We start here.</figcaption></figure>
+          <div class="arrow" aria-hidden="true">&rarr;</div>
+          <figure class="shot"><img src="img/bridge-canvas.jpg" alt="The finished definition: the model on top; sizing, checks, Galapagos and the modes below" loading="lazy"><figcaption>Twenty minutes later.</figcaption></figure>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Build, in this order: Material Library (S355) and a Steel Section Library per kind of member; ForceBeamColumn for chords, posts, cross beams, Truss for the diagonals, each with an ElementId (TopChord, BottomChord, Post, Diagonal, CrossBeam).</li><li>Deck: nD ElasticIsotropic "CLT", E = 6e6 kN/m², ν 0.2, ρ 470 kg/m³; Plate Fiber Section 0.16 m; ASD Shell on the Deck mesh.</li><li>Bearings: Support at FixedEnd (x, y, z held), Support at SlidingEnd (y, z held).</li><li>Loads: Gravity Load (pattern G); Mesh Load on the shells, (0, 0, -4) kN/m² (pattern Q). Assemble; Load Combination "ULS", 1.35 G + 1.5 Q; Analysis Settings; Run Analysis; Model View.</li><li>Then: Design Groups and the Section Optimiser (lists ready in the finished file), Natural Vibration, Linear Buckling, Galapagos.</li></ul></aside>
+    </section>
+
+    <!-- ============ 11 · Live: first analysis ============ -->
+    <section class="slide" data-bg="paper" data-at="20" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap grid-2 wide-right">
+        <div>
+          <span class="eyebrow reveal">Live · 1 · Run Analysis</span>
+          <h2 class="h2 reveal" style="--d: .06s">Beams and shells, one model, one click<span class="dot">.</span></h2>
+          <div class="tiles">
+            <div class="tile-num reveal" style="--c: var(--orange)"><b data-num="124">124</b><span>steel beams</span></div>
+            <div class="tile-num reveal" style="--c: var(--green); --d: .06s"><b data-num="40">40</b><span>CLT shells</span></div>
+            <div class="tile-num reveal" style="--c: var(--blue); --d: .12s"><b>≈ 1<small>s</small></b><span>to solve</span></div>
+          </div>
+        </div>
+        <figure class="shot reveal" style="--d: .14s"><img src="img/bridge-first-look.png" alt="The bridge as drawn under the ULS loads, deformed 20 times and coloured by displacement" loading="lazy"><figcaption>Displacement under 1.35 G + 1.5 Q, drawn 20 times.</figcaption></figure>
+      </div>
+      <aside class="notes"><ul><li>The deck's shells share their nodes with the bottom chords and the cross beams: the Python component split the steel where the mesh meets it, so Assemble welds them together.</li><li>Model View: deformed, coloured by displacement; turn on loads and supports to check them.</li><li>10 panels: 124 beam elements and 40 shells; above the free 50, so this needs a licence.</li></ul></aside>
+    </section>
+
+    <!-- ============ 12 · Sized for strength ============ -->
+    <section class="slide" data-bg="white" data-at="22" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap grid-2 wide-right">
+        <div>
+          <span class="eyebrow reveal">Live · 2 · Section Optimiser</span>
+          <h2 class="h2 reveal" style="--d: .06s">The lightest sections that are strong enough<span class="dot">.</span></h2>
+          <p class="lead reveal" style="--d: .1s">Check every member, swap what fails, repeat.</p>
+          <div class="tiles">
+            <div class="tile-num reveal" style="--c: var(--orange)"><b><span data-num="3.01" data-decimals="2">3.01</span><small>t</small></b><span>of steel</span></div>
+            <div class="tile-num reveal" style="--c: var(--green); --d: .06s"><b data-num="0.83" data-decimals="2">0.83</b><span>largest utilisation</span></div>
+            <div class="tile-num reveal" style="--c: var(--blue); --d: .12s"><b data-num="3">3</b><span>iterations</span></div>
+          </div>
+        </div>
+        <figure class="shot reveal" style="--d: .14s"><img src="img/bridge-strength.png" alt="The bridge as sized for strength, a colour for each section" loading="lazy"><figcaption>Sized for strength: each colour a section.</figcaption></figure>
+      </div>
+      <aside class="notes"><ul><li>A Design Group for each kind of member, each with a list of sections to try, lightest first (TopChord, BottomChord, Post, CrossBeam, Diagonal). The optimiser analyses, checks every member (EN 1993-1-1), swaps what fails or is too big, and analyses again. The deck is not sized: it is not in a group.</li><li>LengthY and LengthZ: the Python component's Lengths, each member checked between its own ends, as if the U-frames held the top chords at every post. Keep that in mind: next slide.</li><li>Steel = the optimiser's Mass less the timber's: 30 × 3 × 0.16 × 470 = 6.8 t of CLT.</li></ul></aside>
+    </section>
+
+    <!-- ============ 13 · Modes and buckling ============ -->
+    <section class="slide" data-bg="paper" data-at="27" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap">
+        <span class="eyebrow reveal">Live · 3 · Natural Vibration and Linear Buckling</span>
+        <h2 class="h2 reveal" style="--d: .06s">Stiff enough to walk on. But it would buckle<span class="dot">.</span></h2>
+        <div class="grid-2" style="margin-top: 24px; align-items: start">
+          <div>
+            <figure class="shot reveal"><img src="img/bridge-strength-sway.gif" alt="The first natural mode: the trusses sway sideways and twist" loading="lazy"><figcaption>First natural mode: it sways and twists.</figcaption></figure>
+            <div class="check reveal" data-label="First frequency" data-value="3.05" data-limit="2.5" data-max="4" data-unit=" Hz"></div>
+          </div>
+          <div>
+            <figure class="shot reveal" style="--d: .08s"><img src="img/bridge-strength-buckling.gif" alt="The first buckling mode: the top chords bow out sideways, the U-frames giving way" loading="lazy"><figcaption>First buckling mode: the U-frames give way.</figcaption></figure>
+            <div class="check reveal" style="--d: .08s" data-label="α<sub>cr</sub>, buckling load factor" data-value="0.89" data-limit="3" data-max="5"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Natural Vibration: the first mode sways sideways and twists at 3.05 Hz (21% of the mass sideways, 37% in twist). Above 2.5 Hz, EN 1990 A2 needs no sideways comfort check: the CLT deck stiffens the bridge in plan.</li><li>Linear Buckling (combination ULS, 2 divisions): α<sub>cr</sub> 0.89, under 1: it buckles before its loads arrive. The U-frames are too soft to hold the top chords.</li><li>Key message: a strength check of each member is not a check of the whole. Linear Buckling sees the system.</li><li>α ≥ 10 would let a first-order analysis do (EN 1993-1-1 5.2.1); we ask 3, a margin no pony truss of sensible weight beats by much.</li></ul></aside>
+    </section>
+
+    <!-- ============ 14 · Galapagos ============ -->
+    <section class="slide canvas-grid" data-bg="purple" data-at="31" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap grid-2">
+        <div>
+          <span class="eyebrow reveal">Live · 4 · Galapagos</span>
+          <h2 class="h2 reveal" style="--d: .06s">Let evolution change the shape<span class="dot">.</span></h2>
+          <div class="genes reveal" style="--d: .12s">
+            <div class="gene"><i style="--d: 0s"></i>Panels</div>
+            <div class="gene"><i style="--d: .4s"></i>Depth at the ends</div>
+            <div class="gene"><i style="--d: .8s"></i>Depth at midspan</div>
+            <div class="gene"><i style="--d: 1.2s"></i>Smallest U-frame</div>
+          </div>
+          <div class="tiles two">
+            <div class="tile-num reveal" style="--c: var(--purple); --d: .2s"><b>≈ 1<small>s</small></b><span>a bridge</span></div>
+            <div class="tile-num reveal" style="--c: var(--green); --d: .26s"><b data-num="60">60</b><span>bridges a minute</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="formula reveal" style="--d: .2s">
+            <span class="fl" style="--i: 0">fitness = <b>steel mass</b> &times; ( 1</span>
+            <span class="fl ind" style="--i: 1">+ 4 &middot; <em>max(0, utilisation &minus; 1)</em></span>
+            <span class="fl ind" style="--i: 2">+ 4 &middot; <em>max(0, 3 / α<sub>cr</sub> &minus; 1)</em></span>
+            <span class="fl ind" style="--i: 3">+ 4 &middot; <em>max(0, 2.5 Hz / f<sub>1</sub> &minus; 1)</em> )</span>
+            <span class="fl note" style="--i: 4">minimise it</span>
+          </div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>The Section Optimiser looks after strength; Galapagos after stability. It breeds bridges from four genes, and keeps the ones with the best fitness.</li><li>A bridge 10% short of a check weighs 40% more to Galapagos. The frequency term stays as a guard: with the CLT deck it rarely bites.</li><li>About a second a bridge, the whole chain each time - geometry, sizing, frequencies, buckling.</li><li>Live: drag the four sliders into Galapagos' Genome, the Fitness into its Fitness. Settings: minimise, population 24. Start Solver; let it run over the next slide (a run made earlier).</li></ul></aside>
+    </section>
+
+    <!-- ============ 15 · The run ============ -->
+    <section class="slide" data-bg="white" data-at="32" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap">
+        <span class="eyebrow reveal">Live · 4 · Galapagos at work</span>
+        <h2 class="h2 reveal" style="--d: .06s">Bridges it tries on the way<span class="dot">.</span></h2>
+        <div class="player reveal" data-player>
+          <div class="player-stage"><span class="player-tag">Design 1</span></div>
+          <div class="player-side">
+            <div class="tile-num" style="--c: var(--purple)"><b><span data-steel>3.01</span><small>t of steel</small></b><span>sized by the Section Optimiser</span></div>
+            <div class="check" data-key="alpha" data-label="α<sub>cr</sub>" data-limit="3" data-max="5" data-decimals="2"></div>
+            <div class="check" data-key="f1" data-label="First frequency" data-limit="2.5" data-max="5" data-unit=" Hz" data-decimals="2"></div>
+            <div class="check" data-key="utilisation" data-label="Largest utilisation" data-limit="1" data-max="1.5" data-below="1" data-decimals="2"></div>
+            <div class="player-status"></div>
+            <div class="player-dots"></div>
+            <button type="button" class="btn btn-small" data-play style="align-self: flex-start">Play / pause</button>
+          </div>
+        </div>
+      </div>
+      <script type="application/json" id="designs">
+      [
+        {"img": 1, "panels": 10, "end": 1.6, "mid": 2.4, "steel": 3.01, "utilisation": 0.83, "f1": 3.05, "alpha": 0.89},
+        {"img": 2, "panels": 16, "end": 2.35, "mid": 1.56, "steel": 3.83, "utilisation": 0.85, "f1": 3.88, "alpha": 1.74},
+        {"img": 3, "panels": 6, "end": 2.61, "mid": 1.91, "steel": 4.01, "utilisation": 0.93, "f1": 3.72, "alpha": 1.97},
+        {"img": 4, "panels": 10, "end": 3.06, "mid": 3.21, "steel": 4.93, "utilisation": 0.85, "f1": 3.79, "alpha": 1.48},
+        {"img": 5, "panels": 9, "end": 2.2, "mid": 3.18, "steel": 7.38, "utilisation": 0.91, "f1": 4.00, "alpha": 3.46},
+        {"img": 6, "panels": 8, "end": 2.54, "mid": 1.91, "steel": 6.15, "utilisation": 0.89, "f1": 4.18, "alpha": 4.04},
+        {"img": 7, "panels": 8, "end": 2.68, "mid": 1.82, "steel": 4.50, "utilisation": 0.97, "f1": 4.11, "alpha": 3.04},
+        {"img": 8, "panels": 10, "end": 1.91, "mid": 1.4, "steel": 4.31, "utilisation": 0.93, "f1": 3.60, "alpha": 3.07}
+      ]
+      </script>
+      <aside class="notes"><ul><li>These were solved in Rhino before the talk, with the same definition. Galapagos is running live behind it: switch back to show where it has got to.</li><li>Notice: deep bridges are not the answer (design 4 buckles at 4.9 t); the first passing ones are heavy (7.4 t); then it finds lighter ones that still pass.</li></ul></aside>
+    </section>
+
+    <!-- ============ 16 · Result ============ -->
+    <section class="slide" data-bg="green" data-at="34" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
+      <div class="wrap">
+        <span class="eyebrow reveal">Live · 5 · The lightest bridge that passes</span>
+        <h2 class="h2 reveal" style="--d: .06s">Shallow in the middle, where it matters<span class="dot">.</span></h2>
+        <div class="versus">
+          <div class="versus-card reveal">
+            <h3>Sized for strength only</h3>
+            <div class="row"><span>Steel</span><b>3.01 t</b></div>
+            <div class="row"><span>α<sub>cr</sub> (at least 3)</span><b class="no">0.89 &#10007;</b></div>
+            <div class="row"><span>First frequency (at least 2.5 Hz)</span><b class="ok">3.05 Hz &#10003;</b></div>
+            <div class="row"><span>Shape</span><b>10 panels · 1.6 / 2.4 m</b></div>
+          </div>
+          <div class="arrow reveal" style="--d: .1s" aria-hidden="true">&rarr;</div>
+          <div class="versus-card reveal" style="--d: .2s">
+            <h3>Shaped by Galapagos</h3>
+            <div class="row"><span>Steel</span><b><span data-num="4.31" data-decimals="2" data-from="3.01">4.31</span> t</b></div>
+            <div class="row"><span>α<sub>cr</sub> (at least 3)</span><b class="ok"><span data-num="3.07" data-decimals="2" data-from="0.89">3.07</span> &#10003;</b></div>
+            <div class="row"><span>First frequency (at least 2.5 Hz)</span><b class="ok"><span data-num="3.60" data-decimals="2" data-from="3.05">3.60</span> Hz &#10003;</b></div>
+            <div class="row"><span>Shape</span><b>10 panels · 1.9 / 1.4 m</b></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 26px">
+          <figure class="shot reveal"><img src="img/bridge-design-08.png" alt="The lightest bridge that passes: deeper at the ends than in the middle, with stiffer posts and cross beams" loading="lazy"><figcaption>Short posts at midspan: stiff U-frames.</figcaption></figure>
+          <figure class="shot reveal" style="--d: .08s"><img src="img/bridge-best-buckling.gif" alt="The lightest passing bridge's first buckling mode" loading="lazy"><figcaption>Its first buckling mode, at α<sub>cr</sub> 3.07.</figcaption></figure>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>43% more steel buys a bridge that stands. Galapagos made the middle shallower than the ends: the posts are shortest where the top chord is most compressed, and a short post makes a stiff U-frame.</li><li>Its first mode is now vertical, at 3.6 Hz: under 5 Hz, EN 1990 A2 asks for a vertical comfort check - Footfall Analysis, in Alpaca4d, does it.</li><li>Back in Rhino: Galapagos' best so far; reinstate it.</li><li>Takeaway for students: strength, stability and comfort are different questions; the tools answer each, in one model.</li></ul></aside>
+    </section>
+
+    <!-- ============ What else: meshing ============ -->
+    <section class="slide" data-bg="white" data-at="35">
+      <div class="wrap">
+        <div class="fit-head">
+          <div>
+            <span class="eyebrow reveal">What else · Meshing, with gmsh</span>
+            <h2 class="h2 reveal" style="--d: .06s">Any surface, any solid: a mesh that follows it<span class="dot">.</span></h2>
+          </div>
+          <p class="lead reveal" style="--d: .1s">Mesh Surface · Mesh Solid · Mesh Refinement</p>
+        </div>
+        <div class="gallery three big">
+          <figure class="gal reveal"><img src="../../examples/free-form-canopy/free-form-canopy.png" alt="A doubly curved canopy with two holes on six columns, its quad mesh finer along the holes" loading="lazy"><figcaption><b>Free-form canopy</b>a NURBS surface, two holes, six columns</figcaption></figure>
+          <figure class="gal reveal" style="--d: .06s"><img src="../../examples/slab-with-openings/slab-with-openings.png" alt="A flat slab on columns with a stair opening and a shaft, its mesh finer round the columns and the openings" loading="lazy"><figcaption><b>Slab with openings</b>finer round the columns and the holes</figcaption></figure>
+          <figure class="gal reveal" style="--d: .12s"><img src="../../examples/pile-cap/pile-cap-2.png" alt="A pile cap on four piles from below, column, cap and piles meshed as one in tetrahedra" loading="lazy"><figcaption><b>Pile cap</b>six touching solids, one mesh</figcaption></figure>
+        </div>
+        <div class="why-pills four">
+          <div class="why-pill reveal" style="--c: var(--red); --d: .2s"><b>Points</b><span>a node exactly there</span></div>
+          <div class="why-pill reveal" style="--c: var(--orange); --d: .26s"><b>Curves</b><span>a line of nodes</span></div>
+          <div class="why-pill reveal" style="--c: var(--purple); --d: .32s"><b>Refinement</b><span>finer where needed</span></div>
+          <div class="why-pill reveal" style="--c: var(--green); --d: .38s"><b>Touching solids</b><span>shared nodes</span></div>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Hand-off from the demo: "Our deck was a rectangle, so a grid was enough. Real slabs have holes, columns and walls on top. That is what the mesher is for."</li><li>Mesh Surface meshes the NURBS surface itself, in quads or triangles. Points get a node exactly on them (a column); Curves get a line of nodes (a wall or a beam on the shell); Mesh Refinement makes it finer where the stresses peak, round a column or a hole.</li><li>Mesh Solid fills closed Breps or meshes with tetrahedra. Breps that touch are meshed as one and share their nodes: the pile cap is a column, a cap and four piles.</li><li>gmsh is a free, open-source mesher (Geuzaine and Remacle). You install it yourself, like OpenSees (brew install gmsh, or gmsh.info), and Alpaca4d finds it. All three are examples on the website.</li></ul></aside>
+    </section>
+
+    <!-- ============ 17 · What else: solids ============ -->
+    <section class="slide canvas-grid on-dark" data-bg="night" data-at="36">
+      <div class="wrap">
+        <div class="fit-head">
+          <div>
+            <span class="eyebrow reveal">What else · Solids</span>
+            <h2 class="h2 reveal" style="--d: .06s">When beams and shells are not enough<span class="dot">.</span></h2>
+          </div>
+          <p class="lead reveal" style="--d: .1s">Bricks and tetrahedra, for what has no axis and no mid-surface.</p>
+        </div>
+        <div class="gallery mosaic">
+          <figure class="gal tall reveal"><img src="../../doc/basics/elements/ten-node-tetrahedron/rebellious-slave/rebellious-slave.png" alt="Michelangelo's Rebellious Slave under its own weight" loading="lazy"><figcaption><b>Rebellious Slave</b>875 kg of marble</figcaption></figure>
+          <figure class="gal reveal" style="--d: .05s"><img src="../../doc/basics/elements/ten-node-tetrahedron/femur/femur.png" alt="A femur under the force of the hip" loading="lazy"><figcaption><b>Femur</b>the hip's force on its head</figcaption></figure>
+          <figure class="gal reveal" style="--d: .1s"><img src="../../examples/pile-cap/pile-cap.png" alt="A column on a pile cap on four piles" loading="lazy"><figcaption><b>Pile cap</b>column, cap and four piles</figcaption></figure>
+          <figure class="gal reveal" style="--d: .15s"><img src="../../examples/beam-column-joint/beam-column-joint.png" alt="A beam-column joint found by topology optimisation" loading="lazy"><figcaption><b>Beam-column joint</b>by topology optimisation</figcaption></figure>
+          <figure class="gal reveal" style="--d: .2s"><img src="../../examples/meshloft-meshbrick/meshloft-meshbrick-deforming.gif" alt="A vault of bricks deforming" loading="lazy"><figcaption><b>A vault of bricks</b>from polylines</figcaption></figure>
+          <figure class="gal reveal" style="--d: .25s"><img src="../../examples/beam-with-holes/beam-with-holes-pushing.gif" alt="A steel beam with holes yielding" loading="lazy"><figcaption><b>Beam with holes</b>steel past first yield</figcaption></figure>
+          <figure class="gal reveal" style="--d: .3s"><img src="../../examples/thick-pipe/thick-pipe-pushing.gif" alt="A thick pipe in tetrahedra yielding under its inner pressure" loading="lazy"><figcaption><b>Thick pipe</b>tetrahedra, past first yield</figcaption></figure>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Solid elements for what has no axis and no mid-surface: a node, a pile cap, a bone, a statue, a sculpture. Mesh Solid fills any closed Brep with tetrahedra.</li><li>Thirty seconds; then the printed shell.</li></ul></aside>
+    </section>
+
+    <!-- ============ 18 · What else: 3D printing ============ -->
+    <section class="slide" data-bg="orange" data-at="37" data-gh="../../examples/3d-printed-structure/3d-printed-structure.gh" data-gh-name="3d-printed-structure.gh">
+      <div class="wrap grid-2 wide-right">
+        <div>
+          <span class="eyebrow reveal">What else · A 3D printed shell</span>
+          <h2 class="h2 reveal" style="--d: .06s">Will it stand while it is being printed<span class="dot">?</span></h2>
+          <ol class="steps-live reveal" style="--d: .12s">
+            <li style="--c: var(--white)"><div><b>Printed layer by layer</b><span>every layer a ring of bricks</span></div></li>
+            <li style="--c: var(--white)"><div><b>Concrete still setting</b><span>stiffer as it ages</span></div></li>
+            <li style="--c: var(--white)"><div><b>Linear Buckling at every moment</b><span>1.00 at layer 20: it collapses</span></div></li>
+          </ol>
+        </div>
+        <figure class="shot reveal" style="--d: .1s"><video src="../../examples/3d-printed-structure/3d-printed-structure-printing.mp4" poster="../../examples/3d-printed-structure/3d-printed-structure.png" autoplay loop muted playsinline preload="metadata" aria-label="A branching shell printed layer by layer, coloured by the age of its concrete, with its buckling factor falling"></video><figcaption>36 layers in 7.8 minutes.</figcaption></figure>
+      </div>
+      <aside class="notes"><ul><li>A 40 × 10 mm filament laid along each section, at 5 m/min: every layer a ring of bricks. E = 0.078 + 0.0012 t MPa, t in minutes (TU/e): the bottom layers are older and stiffer.</li><li>The factor on its own weight falls to 1.00 at layer 20: that is the moment it would collapse. Video: orange just printed, blue the oldest.</li><li>The printing is three GhPython components in the example: your own logic around Alpaca4d's analysis. The .gh is the green link, top right.</li></ul></aside>
+    </section>
+
+    <!-- ============ 19 · What else ============ -->
+    <section class="slide" data-bg="white" data-at="38">
+      <div class="wrap">
+        <span class="eyebrow reveal">What else</span>
+        <h2 class="h2 reveal" style="--d: .06s">More to take apart: 67 examples on the website<span class="dot">.</span></h2>
+        <div class="gallery">
+          <figure class="gal reveal"><video src="../../examples/girder-bridge-earthquake/girder-bridge-earthquake-shaking.mp4" poster="../../examples/girder-bridge-earthquake/girder-bridge-earthquake.png" autoplay loop muted playsinline preload="metadata" aria-label="A girder bridge shaken by El Centro"></video><figcaption><b>Earthquakes</b>El Centro, step by step</figcaption></figure>
+          <figure class="gal reveal" style="--d: .04s"><img src="../../examples/irregular-building-pushover/irregular-building-pushover.png" alt="An irregular concrete building pushed over, its hinges coloured" loading="lazy"><figcaption><b>Pushover</b>plastic hinges</figcaption></figure>
+          <figure class="gal reveal" style="--d: .08s"><img src="../../examples/footfall-stair/footfall-stair-mode.gif" alt="A steel stair swinging in its first mode" loading="lazy"><figcaption><b>Footfall</b>SCI P354, on a stair</figcaption></figure>
+          <figure class="gal reveal" style="--d: .12s"><img src="../../examples/compressed-shell/compressed-shell-deforming.gif" alt="A shell form-found with Kangaroo, deforming under its weight" loading="lazy"><figcaption><b>Form-found shells</b>Kangaroo, then analysed</figcaption></figure>
+          <figure class="gal reveal" style="--d: .16s"><img src="../../examples/topology-bridge/topology-bridge.png" alt="A bridge carved out of a block by topology optimisation, three ways" loading="lazy"><figcaption><b>Topology</b>a bridge carved out</figcaption></figure>
+          <figure class="gal reveal" style="--d: .2s"><img src="../../examples/wave-roof-hall/wave-roof-hall-deforming.gif" alt="A hall of glulam arches on a steel frame sagging under snow" loading="lazy"><figcaption><b>Timber and steel</b>EC5 and EC3, sized together</figcaption></figure>
+          <figure class="gal reveal" style="--d: .24s"><img src="../../doc/basics/report/report-view-results.png" alt="A Word report made from the canvas, its results chapter" loading="lazy"><figcaption><b>Report</b>Word, from the canvas</figcaption></figure>
+          <figure class="gal reveal" style="--d: .28s"><img src="../../examples/footbridge-study/footbridge-study.png" alt="The Explorer comparing a hundred footbridge designs" loading="lazy"><figcaption><b>Explorer</b>108 designs, filtered</figcaption></figure>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Four minutes. Pick what the audience reacts to. Mention the Playground for students: ten lessons on an island.</li></ul></aside>
+    </section>
+
+    <!-- ============ 20 · Get started ============ -->
+    <section class="slide" data-bg="blue" data-at="39">
+      <div class="wrap">
+        <span class="eyebrow reveal">Get started tonight</span>
+        <h2 class="h2 reveal" style="--d: .06s">Install it, open an example, break it<span class="dot">.</span></h2>
+        <div class="start">
+          <ol class="reveal" style="--d: .1s">
+            <li style="--c: var(--red)"><b>Install</b><span>Rhino &rarr; Package Manager &rarr; search "Alpaca4d".</span></li>
+            <li style="--c: var(--orange)"><b>Learn</b><span>The Playground: ten short lessons. The docs, and 67 examples to open.</span></li>
+            <li style="--c: var(--green)"><b>Try it free</b><span>Every analysis up to 50 elements, no licence needed.</span></li>
+            <li style="--c: var(--purple)"><b>Go deeper</b><span>A one-day online workshop, beginner to intermediate.</span></li>
+          </ol>
+          <div class="reveal" style="--d: .18s">
+            <div class="prices">
+              <div class="price-card"><span>Free</span><b>0 €</b><span>up to 50 elements</span></div>
+              <div class="price-card"><span>Student</span><b>30 €</b><span>a year</span></div>
+              <div class="price-card"><span>Professional</span><b>490 €</b><span>a year</span></div>
+            </div>
+            <p style="font-size: 13px; margin: 8px 0 0">Plus VAT. Every component, at any size, with a licence.</p>
+            <div class="qr">
+              <div id="qr" data-url="https://alpaca4d.github.io/talks/introducing-alpaca4d/" aria-label="QR code to these slides"></div>
+              <p>These slides, with every link:<br><code>alpaca4d.github.io/talks/introducing-alpaca4d</code></p>
+            </div>
+          </div>
+        </div>
+        <div class="thanks-links reveal" style="--d: .24s">
+          <a class="btn btn-primary" href="../../download.html">Download</a>
+          <a class="btn" href="../../playground.html">Playground</a>
+          <a class="btn" href="../../docs/">Docs</a>
+          <a class="btn" href="../../examples/">Examples</a>
+          <a class="btn" href="../../workshop.html">Workshop</a>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Leave the QR on screen a while. Students: the Student licence is 30 € a year.</li></ul></aside>
+    </section>
+
+    <!-- ============ 21 · Questions ============ -->
+    <section class="slide canvas-grid on-dark" data-bg="night" data-at="41">
+      <div class="wrap">
+        <span class="eyebrow reveal">Thank you</span>
+        <h2 class="display reveal" style="--d: .06s">Questions<span class="dot">?</span></h2>
+        <p class="lead reveal" style="--d: .12s">Write to me, tell me what you build with it, and what it should do next.</p>
+        <div class="thanks-links reveal" style="--d: .18s">
+          <a class="btn btn-primary" href="mailto:alpaca4d@gmail.com">alpaca4d@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/mp0110/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/company/alpaca4d/" target="_blank" rel="noopener">Alpaca4d on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Marco-Pellegrino" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="../../research/">Research that uses it</a>
+        </div>
+      </div>
+      <aside class="notes"><ul><li>Six minutes. If the chat is quiet: "What would you analyse first?"</li></ul></aside>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="../../assets/site/site.js?v=2" defer></script>
+  <script src="deck.js" defer></script>
+</body>
+</html>
