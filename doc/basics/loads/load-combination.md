@@ -24,7 +24,7 @@ combination, a branch each, with the combination's place first: `{combination}`,
 | AlpacaModel | `AlpacaModel` | AlpacaModel | — | The assembled model, from [Assemble](../assemble.md) or from another Load Combination. Its load patterns must be named in [Load Pattern](load-pattern.md)'s **Name** input. It must not be analysed yet. |
 | Name | `Name` | Text list | *each combination's formula* | Each combination's name, one item per combination: `ULS 1`. The [Report](../report/report.md) and the **Combination** inputs call it by this name. |
 | Type | `Type` | Text list | `ULS` | What each combination is checked for: `ULS`, `SLS characteristic`, `SLS frequent`, `SLS quasi-permanent`, `Accidental` or `Seismic`. Case, spaces and hyphens don't matter. One item gives every combination that type. A shorter list repeats its last item for the remaining combinations. |
-| Combination | `Combination` | Text list | — | Each combination's patterns and factors, joined by `+`: `1.35 G + 1.5 Q + 0.9 W`. Each term is a factor and a Load Pattern's **Name**, in any case: `1.5 Q`, `1.5*Q`, or `Q` alone for a factor of 1. Write a negative factor as `+ -1.5 W`, because a pattern's name may contain a minus. |
+| Combination | `Combination` | Text list | — | Each combination's patterns and factors, joined by `+` or `-`: `1.35 G + 1.5 Q - 0.9 W`. Each term is a factor and a Load Pattern's **Name**, in any case: `1.5 Q`, `1.5*Q`, or `Q` alone for a factor of 1. Put spaces around a minus, `G - W`: one glued to a name is part of the name, as in a pattern named `Wind -X` or `Wind-X`. `+ -1.5 W` still works. |
 
 ### Outputs
 
