@@ -1,9 +1,10 @@
 # Karamba3D to Alpaca4D
 
 Turns an assembled Karamba3D 3.1 model into the parts of an Alpaca model: its elements, supports,
-point masses and one load pattern per load case. Plug them into [Assemble](../assemble.md) with
-elements, loads or constraints of your own, or with a dynamic excitation in place of Karamba's
-loads, and analyse the model in OpenSees.
+point masses, one load pattern per load case, and Karamba's combinations. Plug them into
+[Assemble](../assemble.md) with elements, loads or constraints of your own, or with a dynamic
+excitation in place of Karamba's loads, add the combinations with
+[Load Combination](../loads/load-combination.md), and analyse the model in OpenSees.
 
 ## 🔧 Grasshopper component
 
@@ -27,11 +28,13 @@ Karamba3D 3.1 must be installed and loaded. Alpaca4d ships none of its files.
 | --- | --- | --- | --- |
 | Elements | `Elements` | Element (list) | Beams and shells, for Assemble's **Elements**, with any of your own. Each keeps its Karamba id as its ElementId. |
 | Supports | `Supports` | Support (list) | For Assemble's **Supports**. |
-| LoadPatterns | `LoadPatterns` | LoadPattern (tree) | One branch per load case, each holding that case's load pattern, self-weight included. Plugged into Assemble as it is, it gives one model per load case. |
-| LoadCase | `LoadCase` | Text (tree) | The load case of each branch of LoadPatterns, in a tree of the same shape. |
+| LoadPatterns | `LoadPatterns` | LoadPattern (list) | A load pattern per load case, named after it, self-weight included. Without combinations they all act at once: give the model **CombinationName** and **Combination** through Load Combination. The patterns act on these **Elements**, so plug in all of them; elements of your own get no self-weight from them. |
+| LoadCase | `LoadCase` | Text (list) | The load case of each pattern, in the same order. |
 | Masses | `Masses` | Load (list) | Karamba's point masses, as [Mass Point](../loads/mass-point.md) gives them, for a dynamic analysis: plug them into Assemble's **LoadPatterns** beside your excitation. A static analysis does not need them. |
 | Tolerance | `Tolerance` | Number | A node tolerance that keeps Karamba's nodes apart, in `m`. Plug it into Assemble's **Tolerance**: its default can merge Karamba nodes that lie closer. |
 | Report | `Report` | Text (list) | Everything the conversion left out or changed, errors first. The same messages show on the component. |
+| CombinationName | `CombinationName` | Text (list) | Each combination's name, for Load Combination's **Name**. |
+| Combination | `Combination` | Text (list) | Each combination as `1.35 G + 1.5 Q`, for Load Combination's **Combination**. Every load case alone, then each of Karamba's load-case combinations, as Karamba analyses them. |
 
 ## 📈 When to use it
 
@@ -60,14 +63,24 @@ in kilograms.
 | Shell | [ASD Shell](../elements/shell.md) triangles: a quadrilateral face is split into two |
 | Shell material | Isotropic, from $$E$$ and Poisson's ratio: its $$G$$ is $$E / 2(1 + \nu)$$, not Karamba's |
 | Support | [Support](../elements/support.md). A support with turned axes is held by a very stiff spring on an extra node. |
+| Load case | A [Load Pattern](../loads/load-pattern.md) named after it, with its load duration for the timber check, and a combination of it alone |
+| Load-case combination | A combination for [Load Combination](../loads/load-combination.md); one with alternatives (`\|` in its rule) is one per alternative, `LCC (1)`, `LCC (2)`. One whose name starts with `_` is left out, as Karamba does not show it. |
 | Point load, uniform line load over a whole beam | The same loads, in the load pattern of their load case |
 | Mesh load | The point loads on nodes and line loads on beams Karamba spreads it into |
 | Gravity | Self-weight as loads of its own: a line load along each beam, and a share of each shell triangle's weight at its corners |
 | Point mass | A mass on the node, acting in all three directions |
 
-The load patterns carry their load case's name. Assemble applies every pattern of a branch at
-once, so flatten the branches that should act together. For load combinations, flatten them all
-into one model and add a [Load Combination](../loads/load-combination.md), naming the load cases.
+Every load case goes into one model, a load pattern each, named after it. Without combinations
+an Alpaca model applies all its patterns at once, so plug **CombinationName** and **Combination**
+into a [Load Combination](../loads/load-combination.md) after Assemble: Run Analysis then solves
+each load case on its own and each of Karamba's combinations, as Karamba does. Leave out the ones
+you do not need. Load Combination takes the type, ULS unless you give one, since Karamba does not
+say which combination is which.
+
+A combination is left out with a remark when it needs a load case you did not pick in
+**LoadCases**. A combination of load cases named by a number, or holding ` + ` or ` - `, cannot
+be written as a formula that reads back the same, and is an error: rename those load cases in
+Karamba.
 
 ## ⚠️ Not converted yet
 
@@ -81,9 +94,8 @@ These turn the component red, and nothing is output unless **AllowPartial** is `
 - concentrated forces and moments on beams, distributed moments, temperature and initial strain
   loads, imperfections and gaps; line loads that vary along a beam or cover part of it.
 
-Karamba's load-case combinations are not converted either: a warning says so, and combining them
-is up to you. A nonlinear Karamba material keeps its elastic modulus only, and the initial normal
-force Karamba uses in second-order analysis is not carried over.
+A nonlinear Karamba material keeps its elastic modulus only, and the initial normal force Karamba
+uses in second-order analysis is not carried over.
 
 {% hint style="info" %}
 The **Report** gives the total load of each load case, in `kN`. Compare it with the sum of
