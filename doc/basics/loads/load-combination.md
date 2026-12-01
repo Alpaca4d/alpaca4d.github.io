@@ -107,8 +107,13 @@ pattern's own.
   methods, solves each design for each combination and makes the sum of the compliances least.
   Its Multi-Material method can make the worst one least instead. See
   [Load combinations](../optimisation/topology-optimisation.md#load-combinations).
-- **Section Optimiser does not use them yet.** It sizes the members under every pattern at once,
-  and warns when the model has combinations.
+- **Section Optimiser sizes over the ultimate ones.** In every iteration it solves each ULS,
+  accidental and seismic combination, and checks every beam under each, the worst governing. See
+  [Load combinations](../optimisation/section-optimiser.md#load-combinations).
+- **From Karamba3D, and to FEM-Design.** [Karamba3D to Alpaca4D](../utility/karamba3d-to-alpaca4d.md)
+  gives Karamba's combinations as lists for this component's **Name** and **Combination**.
+  [Alpaca4D to FEM-Design](../utility/alpaca4d-to-femdesign.md) writes each combination as a
+  FEM-Design one of the same type.
 
 ## 🔗 Relation to OpenSees
 
