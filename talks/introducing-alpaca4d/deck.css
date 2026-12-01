@@ -157,7 +157,18 @@ html.laser-on, html.laser-on * { cursor: none !important; }
 .me blockquote::after { content: "\201D"; color: var(--green); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .chips span { font-family: var(--mono); font-size: 13px; font-weight: 600; border: 2px solid currentColor; border-radius: 999px; padding: 3px 12px; }
-@media (max-width: 760px) { .me { grid-template-columns: 1fr; } .me .portrait-big { max-width: 260px; } }
+/* Where I worked, work and teach: a card each. A logo is drawn in the text's colour (its file only gives the
+   shape), left-aligned at one height, so the three read as a row. */
+.career { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.career li { display: grid; gap: 8px; align-content: start; padding: 14px 16px 16px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--c, var(--ink)); }
+.career .when { font: 600 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.career .logo { display: block; height: 32px; margin: 4px 0 2px; background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.career .logo-format { --logo: url(../../assets/site/img/logos/format.svg); }
+.career .logo-strusoft { --logo: url(../../assets/site/img/logos/strusoft.svg); }
+.career .logo-iaac { --logo: url(../../assets/site/img/logos/iaac.svg); }
+.career b { font-size: 16px; line-height: 1.25; }
+.career small { font: 600 12px/1.3 var(--mono); color: var(--ink-3); }
+@media (max-width: 760px) { .me { grid-template-columns: 1fr; } .me .portrait-big { max-width: 260px; } .career { grid-template-columns: 1fr; } }
 
 
 /* ---------- Pillars, capabilities ---------- */
