@@ -561,18 +561,20 @@
     const shown = new Map();        // the option in each of the best three's cards, and when it arrived
     const draw = (p, done, now) => {
       ctx.clearRect(0, 0, w, h);
-      const narrow = w < 640;
-      const x0 = narrow ? 96 : 176, x1 = w - (narrow ? 74 : 132), lw = x1 - x0;
+      // Three sizes: a phone's, a middling screen's, and a screen the talk is presented from, its text 16 px and over.
+      const narrow = w < 640, big = w >= 1000;
+      const fs = (n, m, b) => (narrow ? n : big ? b : m);
+      const x0 = narrow ? 96 : big ? 236 : 176, x1 = w - (narrow ? 74 : 132), lw = x1 - x0;
       const X = (t) => x0 + lw * t;
       const laneH = Math.max(30, Math.min(46, h * 0.12));
-      const y1 = 28, y2 = y1 + laneH + 30, axis = y2 + laneH + 18, cardsTop = axis + 22;
+      const y1 = 28, y2 = y1 + laneH + 30, axis = y2 + laneH + (big ? 30 : 18), cardsTop = axis + 22;
       const count = Math.max(0, Math.floor((p - once) / every + 1e-9) + (p >= once ? 1 : 0));
       // Labels on the left.
       const label = (y, title, sub, colour) => {
-        ctx.fillStyle = colour || ink; ctx.font = font(800, narrow ? 13 : 16); ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = colour || ink; ctx.font = font(800, fs(13, 16, 20)); ctx.textBaseline = "alphabetic";
         ctx.fillText(title, 6, y + laneH / 2 - 1);
-        ctx.fillStyle = ink3; ctx.font = font(600, narrow ? 10 : 12, true);
-        ctx.fillText(sub, 6, y + laneH / 2 + 15);
+        ctx.fillStyle = ink3; ctx.font = font(600, fs(10, 12, 16), true);
+        ctx.fillText(sub, 6, y + laneH / 2 + (big ? 19 : 15));
       };
       label(y1, "The usual way", "export, rebuild, repeat");
       label(y2, "With Alpaca4d", "one model, all options");
@@ -595,12 +597,12 @@
           ctx.restore();
         }
         ctx.lineWidth = 2; ctx.strokeStyle = ink; box(xa + 1, y1, Math.max(0, xb - xa - 2), laneH, 6); ctx.stroke();
-        ctx.font = font(800, narrow ? 10 : 13);
-        const tw = ctx.measureText(name).width;
-        if (xb - xa - 12 > tw) { ctx.fillStyle = colour === red || colour === purple || colour === blue ? "#fff" : ink; ctx.fillText(name, xa + 8, y1 + laneH / 2 + 1); }
+        // The step's name, as large as its box takes; smaller in a short box, and none in a box too short even so.
+        const fits = (narrow ? [10] : big ? [16, 13] : [13]).some((px) => { ctx.font = font(800, px); return xb - xa - 12 > ctx.measureText(name).width; });
+        if (fits) { ctx.fillStyle = colour === red || colour === purple || colour === blue ? "#fff" : ink; ctx.fillText(name, xa + 8, y1 + laneH / 2 + 1); }
       });
       // Its options, over the lane.
-      ctx.font = font(700, narrow ? 10 : 12, true); ctx.fillStyle = ink2; ctx.textBaseline = "alphabetic";
+      ctx.font = font(700, fs(10, 12, 16), true); ctx.fillStyle = ink2; ctx.textBaseline = "alphabetic";
       if (p > 0) ctx.fillText("Option A", X(0) + 2, y1 - 8);
       if (p > optionA) ctx.fillText("Option B ...", X(optionA) + 4, y1 - 8);
       // Alpaca4d: the model once, then an option every tick, each green if it passes, orange if not.
@@ -608,7 +610,7 @@
         const xb = X(Math.min(once, p));
         box(X(0) + 1, y2, Math.max(0, xb - X(0) - 2), laneH, 6); ctx.fillStyle = blue; ctx.fill();
         ctx.lineWidth = 2; ctx.strokeStyle = ink; ctx.stroke();
-        ctx.font = font(800, narrow ? 10 : 13); ctx.textBaseline = "middle";
+        ctx.font = font(800, fs(10, 13, 16)); ctx.textBaseline = "middle";
         if (xb - X(0) - 12 > ctx.measureText("Model once").width) { ctx.fillStyle = "#fff"; ctx.fillText("Model once", X(0) + 8, y2 + laneH / 2 + 1); }
       }
       const tick = Math.max(2, lw * every * 0.62);
@@ -624,24 +626,25 @@
         ctx.beginPath(); ctx.moveTo(x, y1 - 2); ctx.lineTo(x, y2 + laneH + 6); ctx.stroke(); ctx.setLineDash([]);
         const by = Math.floor((optionA - once) / every) + 1;
         const text = `${by} options by now`;
-        ctx.font = font(800, narrow ? 11 : 14); ctx.textBaseline = "middle";
+        ctx.font = font(800, fs(11, 14, 18)); ctx.textBaseline = "middle";
         const tw = ctx.measureText(text).width, bx = Math.min(x - tw / 2 - 10, x1 - tw - 20), byy = y1 + laneH + 15;
-        box(bx, byy - 12, tw + 20, 24, 12); ctx.fillStyle = ink; ctx.fill();
+        const bh = big ? 30 : 24;
+        box(bx, byy - bh / 2, tw + 20, bh, bh / 2); ctx.fillStyle = ink; ctx.fill();
         ctx.fillStyle = "#fff"; ctx.fillText(text, bx + 10, byy + 1);
       }
       // The counts, on the right.
       const counter = (y, n, colour) => {
         ctx.textBaseline = "alphabetic"; ctx.fillStyle = colour;
         ctx.font = font(900, narrow ? 22 : 32); ctx.fillText(String(n), x1 + 14, y + laneH / 2 + 6);
-        ctx.fillStyle = ink3; ctx.font = font(600, narrow ? 10 : 12, true);
-        ctx.fillText(n === 1 ? "option" : "options", x1 + 14, y + laneH / 2 + 22);
+        ctx.fillStyle = ink3; ctx.font = font(600, fs(10, 12, 16), true);
+        ctx.fillText(n === 1 ? "option" : "options", x1 + 14, y + laneH / 2 + (big ? 26 : 22));
       };
       counter(y1, p >= optionA ? 1 : 0, ink);
       counter(y2, count, okInk);
       // The time axis.
       ctx.strokeStyle = ink3; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, axis); ctx.lineTo(x1, axis); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x1, axis); ctx.lineTo(x1 - 9, axis - 5); ctx.moveTo(x1, axis); ctx.lineTo(x1 - 9, axis + 5); ctx.stroke();
-      ctx.fillStyle = ink3; ctx.font = font(600, narrow ? 10 : 12, true); ctx.textBaseline = "middle"; ctx.fillText("time", x1 + 14, axis);
+      ctx.fillStyle = ink3; ctx.font = font(600, fs(10, 12, 16), true); ctx.textBaseline = "middle"; ctx.fillText("time", x1 + 14, axis);
       // The best three so far, lightest first: to the client once the time is up.
       const passing = options.slice(0, count).filter((o) => o.passes).sort((a, b) => a.steel - b.steel).slice(0, 3);
       label(cardsTop + 4, done ? "To the client" : "Best three", done ? "options A, B, C" : "so far", done ? okInk : ink);
@@ -655,7 +658,7 @@
         const fresh = Math.max(0, 1 - (now - (shown.get("t" + i) || 0)) / 500);
         ctx.lineWidth = 2 + 2 * fresh; ctx.strokeStyle = fresh > 0 ? green : ink; ctx.stroke();
         truss(cx + 10, cardsTop + 8, cw - 20, ch - 34, o, ink);
-        ctx.fillStyle = ink2; ctx.font = font(700, narrow ? 10 : 13, true); ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = ink2; ctx.font = font(700, fs(10, 13, 16), true); ctx.textBaseline = "alphabetic";
         ctx.fillText(`#${o.n} · ${o.steel.toFixed(1)} t`, cx + 12, cardsTop + ch - 9);
         ctx.fillStyle = okInk; ctx.textAlign = "right"; ctx.fillText("✓ passes", cx + cw - 12, cardsTop + ch - 9); ctx.textAlign = "left";
         if (done) {

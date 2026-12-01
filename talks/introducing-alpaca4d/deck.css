@@ -325,11 +325,12 @@ html.laser-on, html.laser-on * { cursor: none !important; }
 .price-card { background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 12px 10px; text-align: center; }
 .price-card b { display: block; font-size: 28px; font-weight: 900; letter-spacing: -0.03em; }
 .price-card span { font-size: 13px; color: var(--ink-2); }
+.price-note { font-size: 13px; margin: 8px 0 0; }
 .qr { margin-top: 16px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px; display: flex; gap: 16px; align-items: center; color: var(--ink); }
 .qr #qr { width: 132px; height: 132px; flex: none; }
 .qr #qr img, .qr #qr canvas { width: 132px !important; height: 132px !important; }
 .qr p { margin: 0; font-size: 15px; }
-.qr code { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+.qr code { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
 @media (max-width: 860px) { .start { grid-template-columns: 1fr; } }
 
 .thanks-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
@@ -445,6 +446,41 @@ html.laser-on, html.laser-on * { cursor: none !important; }
   .canvases .arrow { transform: rotate(90deg); justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .js .build.reveal li { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Sizes for presenting ----------
+   The talk is online: a slide shared into a call is shown at about two thirds of its size. On a screen the deck is
+   presented from (1200 px wide and more), nothing the audience reads is under 18 px, and no label in capitals under
+   16 px (capitals read larger). Kept as they were: the presenter's own (the HUD, the slide number, the notes), the
+   Grasshopper pins on "It reads like any Grasshopper definition", copied from the canvas, and smaller screens, where
+   the deck is read rather than presented. */
+@media (min-width: 1200px) {
+  .slide .eyebrow, .live-badge, .build-row > span, .career .when { font-size: 16px; }
+  .title-slide .who span { font-size: 18px; opacity: 0.9; }
+  .agenda .seg b { font-size: clamp(16px, 1.25vw, 18px); }
+  .agenda .seg span, .agenda .seg.live::after { font-size: 16px; }
+  .agenda .seg.live b { padding-right: 70px; }
+  .chips span { font-size: 18px; }
+  .career b { font-size: 18px; }
+  .career small { font-size: 18px; }
+  .shot figcaption, .car-card figcaption span, .slide .node-cap, .slide .moment p, .slide .moment .year { font-size: 18px; }
+  .cap b { font-size: 18px; }
+  .why-pill b { font-size: 20px; }
+  .why-pill span, .why-pills.four .why-pill span { font-size: 18px; }
+  .gh-get small { font-size: 18px; }
+  .build li b { font-size: 18px; }
+  .build li em { font-size: 16px; }
+  .steps-live li::before { font-size: 16px; }
+  .steps-live li span, .tile-num > span { font-size: 18px; }
+  .check-head b, .check-head .verdict, .check-foot { font-size: 18px; }
+  .formula { font-size: clamp(16px, 1.4vw, 21px); }
+  .gene { font-size: 18px; }
+  .player-tag, .player-status { font-size: 18px; }
+  .player-dots button { min-width: 34px; width: auto; height: 34px; padding: 0 6px; font-size: 16px; }
+  .gal figcaption { font-size: 18px; }
+  .gal figcaption b { font-size: 20px; }
+  .start li span, .price-card span, .price-note, .qr p { font-size: 18px; }
+  .qr code { font-size: 16px; }
+}
 
 /* ---------- Speaker notes ---------- */
 
