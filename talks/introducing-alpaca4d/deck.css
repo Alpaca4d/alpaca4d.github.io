@@ -291,17 +291,6 @@ html.laser-on, html.laser-on * { cursor: none !important; }
 .player-status { font-family: var(--mono); font-size: 13px; font-weight: 700; }
 @media (max-width: 900px) { .player { grid-template-columns: 1fr; } }
 
-.versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin-top: 30px; }
-.versus .arrow { font-size: 40px; font-weight: 900; }
-.versus-card { background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 6px 0 var(--ink); }
-.versus-card h3 { font-size: 18px; letter-spacing: -0.01em; }
-.versus-card .row { display: flex; justify-content: space-between; border-top: 1.5px solid var(--line); padding: 8px 0 6px; font-size: 16px; }
-.versus-card .row:first-of-type { margin-top: 10px; }
-.versus-card .row b { font-variant-numeric: tabular-nums; }
-.versus-card .ok { color: #3c6e00; }
-.versus-card .no { color: #c40000; }
-@media (max-width: 760px) { .versus { grid-template-columns: 1fr; } .versus .arrow { transform: rotate(90deg); justify-self: center; } }
-
 /* ---------- Galleries ---------- */
 
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }

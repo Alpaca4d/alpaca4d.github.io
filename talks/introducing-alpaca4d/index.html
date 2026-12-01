@@ -34,7 +34,7 @@
   <div class="deck-hud">
     <button type="button" id="deck-notes-button" title="Speaker notes (N)">notes</button>
     <button type="button" id="deck-timer">start 00:00 / 45:00</button>
-    <button type="button" id="deck-number" title="Next slide (arrow keys, space)">01 / 23</button>
+    <button type="button" id="deck-number" title="Next slide (arrow keys, space)">01 / 22</button>
     <button type="button" class="keys" title="Arrows or space: next and back · L: laser pointer (hold, or tap to keep it on) · T: timer · N: notes · F: full screen · Home / End">keys</button>
   </div>
   <div class="deck-notes" id="deck-notes" hidden></div>
@@ -450,36 +450,6 @@
       ]
       </script>
       <aside class="notes"><ul><li>These were solved in Rhino before the talk, with the same definition. Galapagos is running live behind it: switch back to show where it has got to.</li><li>Notice: deep bridges are not the answer (design 4 buckles at 4.9 t); the first passing ones are heavy (7.4 t); then it finds lighter ones that still pass.</li></ul></aside>
-    </section>
-
-    <!-- ============ 16 · Result ============ -->
-    <section class="slide" data-bg="green" data-at="34" data-gh="pony-truss-footbridge.gh" data-gh-name="PonyTrussFootbridge.gh">
-      <div class="wrap">
-        <span class="eyebrow reveal">Live · 5 · The lightest bridge that passes</span>
-        <h2 class="h2 reveal" style="--d: .06s">Shallow in the middle, where it matters<span class="dot">.</span></h2>
-        <div class="versus">
-          <div class="versus-card reveal">
-            <h3>Sized for strength only</h3>
-            <div class="row"><span>Steel</span><b>3.01 t</b></div>
-            <div class="row"><span>α<sub>cr</sub> (at least 3)</span><b class="no">0.89 &#10007;</b></div>
-            <div class="row"><span>First frequency (at least 2.5 Hz)</span><b class="ok">3.05 Hz &#10003;</b></div>
-            <div class="row"><span>Shape</span><b>10 panels · 1.6 / 2.4 m</b></div>
-          </div>
-          <div class="arrow reveal" style="--d: .1s" aria-hidden="true">&rarr;</div>
-          <div class="versus-card reveal" style="--d: .2s">
-            <h3>Shaped by Galapagos</h3>
-            <div class="row"><span>Steel</span><b><span data-num="4.31" data-decimals="2" data-from="3.01">4.31</span> t</b></div>
-            <div class="row"><span>α<sub>cr</sub> (at least 3)</span><b class="ok"><span data-num="3.07" data-decimals="2" data-from="0.89">3.07</span> &#10003;</b></div>
-            <div class="row"><span>First frequency (at least 2.5 Hz)</span><b class="ok"><span data-num="3.60" data-decimals="2" data-from="3.05">3.60</span> Hz &#10003;</b></div>
-            <div class="row"><span>Shape</span><b>10 panels · 1.9 / 1.4 m</b></div>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top: 26px">
-          <figure class="shot reveal"><img src="img/bridge-design-08.png" alt="The lightest bridge that passes: deeper at the ends than in the middle, with stiffer posts and cross beams" loading="lazy"><figcaption>Short posts at midspan: stiff U-frames.</figcaption></figure>
-          <figure class="shot reveal" style="--d: .08s"><img src="img/bridge-best-buckling.gif" alt="The lightest passing bridge's first buckling mode" loading="lazy"><figcaption>Its first buckling mode, at α<sub>cr</sub> 3.07.</figcaption></figure>
-        </div>
-      </div>
-      <aside class="notes"><ul><li>43% more steel buys a bridge that stands. Galapagos made the middle shallower than the ends: the posts are shortest where the top chord is most compressed, and a short post makes a stiff U-frame.</li><li>Its first mode is now vertical, at 3.6 Hz: under 5 Hz, EN 1990 A2 asks for a vertical comfort check - Footfall Analysis, in Alpaca4d, does it.</li><li>Back in Rhino: Galapagos' best so far; reinstate it.</li><li>Takeaway for students: strength, stability and comfort are different questions; the tools answer each, in one model.</li></ul></aside>
     </section>
 
     <!-- ============ What else: meshing ============ -->
