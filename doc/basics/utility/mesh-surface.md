@@ -87,3 +87,5 @@ Mesh Surface runs every time an input changes, however many elements it is asked
 
 - The [Slab with Openings](https://alpaca4d.github.io/examples/slab-with-openings/) meshes a flat
   slab with a node on each column, finer round the columns and along a stair opening and a shaft.
+- The [Free-form Canopy](https://alpaca4d.github.io/examples/free-form-canopy/) meshes a doubly
+  curved NURBS surface with two holes, a node on each column and a line of nodes along two curves.

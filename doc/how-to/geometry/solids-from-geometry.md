@@ -68,5 +68,7 @@ Then wire the elements into **Elements** of Assemble.
 - [Mesh Loft - Mesh Series to Bricks](https://alpaca4d.github.io/examples/meshloft-meshbrick/) —
   volumes of bricks from lofts and moved meshes
 - [Mesh Solid](../../basics/utility/mesh-solid.md) — tetrahedra from closed Breps and meshes
+- [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/) — six Breps meshed as one, held and
+  loaded through Face Nodes
 - [Spot the Cow](../../basics/elements/ten-node-tetrahedron.md#spot-the-cow) — tetrahedra from a
   mesher, held on the ground

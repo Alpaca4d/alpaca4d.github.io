@@ -30,7 +30,9 @@ what a component actually produced, and what properties an object carries.
 slabs and putting a node at each support and load. [Mesh Surface](mesh-surface.md) and
 [Mesh Solid](mesh-solid.md) mesh surfaces and solids with gmsh, with smaller elements where a
 [Mesh Refinement](mesh-refinement.md) asks: the
-[Slab with Openings](https://alpaca4d.github.io/examples/slab-with-openings/) example shows how.
+[Slab with Openings](https://alpaca4d.github.io/examples/slab-with-openings/) and
+[Free-form Canopy](https://alpaca4d.github.io/examples/free-form-canopy/) examples show how for
+surfaces, the [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/) for solids made of Breps.
 [Mesh Loft](mesh-loft.md) and
 [Mesh Series to Brick](mesh-series-to-brick.md) exist because hexahedral meshing is the hard
 part of using [SSP Brick](../elements/brick.md).

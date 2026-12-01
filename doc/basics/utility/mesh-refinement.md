@@ -49,4 +49,8 @@ them, and a remark says so. Leave it empty for a smooth grading.
 
 - The [Slab with Openings](https://alpaca4d.github.io/examples/slab-with-openings/) refines round
   its columns and along its openings' edges.
+- The [Free-form Canopy](https://alpaca4d.github.io/examples/free-form-canopy/) refines along the
+  edges of the holes cut through a curved surface.
+- The [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/) refines round a column's foot and
+  the piles' tops, where the stress gathers.
 - The [Femur](../elements/ten-node-tetrahedron.md#femur) refines along the bone's neck.

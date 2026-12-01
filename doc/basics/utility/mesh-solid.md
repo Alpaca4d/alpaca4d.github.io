@@ -87,5 +87,7 @@ typed in metres on a model in millimetres asks for billions. Press **Escape** to
 
 ## 💡 Examples
 
+- The [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/) fills six Breps that touch, a
+  column, a cap and four piles, as one mesh, and holds and loads them through **Face Nodes**.
 - The [Femur](../elements/ten-node-tetrahedron.md#femur) fills a bone's closed surface with
   tetrahedra, finer along its neck.
