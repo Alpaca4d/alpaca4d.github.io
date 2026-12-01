@@ -701,7 +701,7 @@
       stage.appendChild(img);
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = i + 1;
+      b.textContent = d.best ? `${i + 1} ★` : i + 1;
       b.title = `Design ${i + 1}: ${d.steel.toFixed(2)} t, ${passes(d) ? "passes" : "fails"}`;
       if (passes(d)) b.classList.add("ok");
       b.addEventListener("click", () => { stop(); show(i); });
@@ -714,17 +714,24 @@
       const d = designs[i];
       images.forEach((img, k) => img.classList.toggle("on", k === i));
       [...dots.children].forEach((b, k) => b.classList.toggle("on", k === i));
-      tag.textContent = `Design ${i + 1} of ${designs.length} · ${d.panels} panels · ${d.end.toFixed(1)} / ${d.mid.toFixed(1)} m deep`;
+      const shape = `${d.panels} panels · ${d.end.toFixed(1)} / ${d.mid.toFixed(1)} m deep`;
+      tag.textContent = d.best ? `★ Galapagos' pick · ${shape}` : `Design ${i + 1} of ${designs.length} · ${shape}`;
       steel.textContent = d.steel.toFixed(2);
       const values = { alpha: d.alpha, f1: d.f1, utilisation: d.utilisation };
       checks.forEach((c) => { fillCheck(c, values[c.dataset.key]); c.classList.add("in"); });
       const ok = passes(d);
-      status.textContent = ok ? "✓ passes every check" : "✗ misses a check: Galapagos weighs it heavier";
-      status.style.color = ok ? "#3c6e00" : "#c40000";
+      // The pick is the demo's ending: what it costs against the first design, and what that buys.
+      const first = designs[0], more = Math.round((d.steel / first.steel - 1) * 100);
+      player.classList.toggle("best", !!d.best);
+      status.textContent = d.best
+        ? `★ The lightest that passes: ${more}% more steel than design 1 takes α ${first.alpha.toFixed(2)} to ${d.alpha.toFixed(2)}`
+        : ok ? "✓ passes every check" : "✗ misses a check: Galapagos weighs it heavier";
+      status.style.color = d.best ? "" : ok ? "#3c6e00" : "#c40000";
     };
+    // Played once through, it stops on the pick; Play starts it again from the first design.
     const play = () => {
       if (timer || reduceMotion) return;
-      timer = setInterval(() => show((shown + 1) % designs.length), 2200);
+      timer = setInterval(() => { show((shown + 1) % designs.length); if (designs[shown].best) stop(); }, 2200);
     };
     const stop = () => { clearInterval(timer); timer = null; };
     player.querySelector("[data-play]").addEventListener("click", () => { if (timer) stop(); else play(); });

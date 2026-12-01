@@ -446,10 +446,10 @@
         {"img": 5, "panels": 9, "end": 2.2, "mid": 3.18, "steel": 7.38, "utilisation": 0.91, "f1": 4.00, "alpha": 3.46},
         {"img": 6, "panels": 8, "end": 2.54, "mid": 1.91, "steel": 6.15, "utilisation": 0.89, "f1": 4.18, "alpha": 4.04},
         {"img": 7, "panels": 8, "end": 2.68, "mid": 1.82, "steel": 4.50, "utilisation": 0.97, "f1": 4.11, "alpha": 3.04},
-        {"img": 8, "panels": 10, "end": 1.91, "mid": 1.4, "steel": 4.31, "utilisation": 0.93, "f1": 3.60, "alpha": 3.07}
+        {"img": 8, "panels": 10, "end": 1.91, "mid": 1.4, "steel": 4.31, "utilisation": 0.93, "f1": 3.60, "alpha": 3.07, "best": true}
       ]
       </script>
-      <aside class="notes"><ul><li>These were solved in Rhino before the talk, with the same definition. Galapagos is running live behind it: switch back to show where it has got to.</li><li>Notice: deep bridges are not the answer (design 4 buckles at 4.9 t); the first passing ones are heavy (7.4 t); then it finds lighter ones that still pass.</li></ul></aside>
+      <aside class="notes"><ul><li>These were solved in Rhino before the talk, with the same definition. Galapagos is running live behind it. The run plays once and stops on Galapagos' pick; Play runs it again.</li><li>Notice: deep bridges are not the answer (design 4 buckles at 4.9 t); the first passing ones are heavy (7.4 t); then it finds lighter ones that still pass.</li><li>Design 8, the pick: 43% more steel than design 1 buys a bridge that stands, α<sub>cr</sub> 0.89 to 3.07. Galapagos made the middle shallower than the ends: the posts are shortest where the top chord is most compressed, and a short post makes a stiff U-frame.</li><li>Its first mode is now vertical, at 3.6 Hz: under 5 Hz, EN 1990 A2 asks for a vertical comfort check - Footfall Analysis, in Alpaca4d, does it.</li><li>Back in Rhino: Galapagos' best so far; reinstate it.</li><li>Takeaway for students: strength, stability and comfort are different questions; the tools answer each, in one model.</li></ul></aside>
     </section>
 
     <!-- ============ What else: meshing ============ -->

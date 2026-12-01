@@ -289,6 +289,9 @@ html.laser-on, html.laser-on * { cursor: none !important; }
 .player-dots button.ok { box-shadow: inset 0 -5px 0 var(--green); }
 .player-dots button.ok.on { box-shadow: inset 0 -5px 0 var(--green); }
 .player-status { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+/* Galapagos' pick, where the run stops: the demo's ending, called out. */
+.player.best .player-tag { background: var(--green); color: var(--ink); border: 2px solid var(--ink); }
+.player.best .player-status { color: var(--ink); background: #eef6cf; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; line-height: 1.35; }
 @media (max-width: 900px) { .player { grid-template-columns: 1fr; } }
 
 /* ---------- Galleries ---------- */
