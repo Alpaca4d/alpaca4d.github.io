@@ -1,12 +1,13 @@
 # Send a model to FEM-Design
 
 Write an Alpaca4d model to a `.struxml` file that StruSoft's FEM-Design opens, to design it
-there: its bars, plates and walls, supports, load cases and masses.
+there: its bars, plates and walls, supports, load cases, load combinations and masses.
 
 ## You need
 
-- An assembled model from [Assemble](../../basics/assemble.md), or an analysed one from
-  [Run Analysis](../../basics/analysis/run-analysis.md).
+- An assembled model from [Assemble](../../basics/assemble.md) or
+  [Load Combination](../../basics/loads/load-combination.md), or an analysed one from
+  [Run Analysis](../../basics/analysis/run-analysis.md), which goes out as it was assembled.
 
 ## Steps
 
@@ -20,8 +21,8 @@ there: its bars, plates and walls, supports, load cases and masses.
 4. Give **FilePath**, or leave it empty to write the file next to the Grasshopper definition,
    with its name. That needs the definition saved.
 5. Set **Save** to `true`.
-6. Open the file in FEM-Design. Set the load cases' types and durations, and the combinations
-   you need, there.
+6. Open the file in FEM-Design. Set the load cases' types there (imposed, snow, wind...), and the
+   durations of those whose load pattern had no **Duration**.
 
 ## Check
 
@@ -29,8 +30,10 @@ there: its bars, plates and walls, supports, load cases and masses.
   FEM-Design's schema, and anything that fails is an error.
 - **LoadCases** lists FEM-Design's load cases: one per load pattern with loads, in order, then
   the self-weight.
-- In FEM-Design, a linear analysis of the combination `Alpaca`, which adds every load case with
-  its factor, is the analysis Alpaca4d runs. Compare the two.
+- Each of the model's combinations is a FEM-Design combination of the same name and type. A
+  model without combinations gets one, `Alpaca`, which adds every load case with its factor. A
+  linear analysis of a combination in FEM-Design is the analysis Alpaca4d runs of it. Compare
+  the two.
 
 ## Good to know
 

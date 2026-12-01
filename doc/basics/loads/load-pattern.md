@@ -32,7 +32,7 @@ Below the component, folded away: only the timber check reads it.
 
 | Menu | Default | Description |
 | --- | --- | --- |
-| Duration | `Not set` | How long the pattern's loads act — the load-duration class of EN 1995-1-1 (2.3.1.2, Table 2.1): `Permanent`, `Long-term`, `Medium-term`, `Short-term` or `Instantaneous`. [Utilisation](../results/utilisation.md) sets timber's $$k_{mod}$$ from the shortest duration among the patterns of each combination (3.1.3(2)). `Not set` counts as permanent, the lowest $$k_{mod}$$, and Utilisation names the patterns left so. Steel, and the analysis, never read it. |
+| Duration | `Not set` | How long the pattern's loads act — the load-duration class of EN 1995-1-1 (2.3.1.2, Table 2.1): `Permanent`, `Long-term`, `Medium-term`, `Short-term` or `Instantaneous`. [Utilisation](../results/utilisation.md) sets timber's $$k_{mod}$$ from the shortest duration among the patterns of each combination (3.1.3(2)). `Not set` counts as permanent, the lowest $$k_{mod}$$, and Utilisation names the patterns left so. The [export to FEM-Design](../utility/alpaca4d-to-femdesign.md) gives its load case this duration class. Steel, and the analysis, never read it. |
 
 Typical classes, as Table 2.2 gives them: self-weight **permanent**; storage **long-term**; imposed
 floor load **medium-term**; snow **short-term** or medium-term, as the National Annex says; wind and

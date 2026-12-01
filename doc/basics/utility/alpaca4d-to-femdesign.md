@@ -1,8 +1,8 @@
 # Alpaca4D to FEM-Design
 
 Writes an assembled model to a `.struxml` file that StruSoft's [FEM-Design](https://strusoft.com)
-opens: its bars, plates and walls, supports and connections, one load case per load pattern, a
-load combination and the masses. Materials and profiles from Alpaca4d's libraries become
+opens: its bars, plates and walls, supports and connections, one load case per load pattern, the
+load combinations and the masses. Materials and profiles from Alpaca4d's libraries become
 FEM-Design's own, so FEM-Design can design with them.
 
 ## 🔧 Grasshopper component
@@ -15,7 +15,7 @@ FEM-Design's own, so FEM-Design can design with them.
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| AlpacaModel | `AlpacaModel` | Model | — | The model, from [Assemble](../assemble.md), or an analysed one. |
+| AlpacaModel | `AlpacaModel` | Model | — | The model, from [Assemble](../assemble.md) or [Load Combination](../loads/load-combination.md). An analysed one is exported as it was before its analysis, with every load pattern and combination, and the sections a Section Optimiser gave it. |
 | FilePath | `FilePath` | Text | *(empty)* | Where to write the file. Left empty it is written next to the Grasshopper definition, with its name. `.struxml` is added when the path has no extension. |
 | Country | `Country` | Text | `common` | FEM-Design's national annex, whose material library Alpaca's materials are looked up in: `common` (the Eurocode's recommended values), `S`, `N`, `DK`, `FIN`, `H` or `LV`. The countries' names work too: `Sweden`, `Norway`... |
 | Save | `Save` | Boolean | `false` | Write the file. Until then the model is converted, and the report shown, but nothing is written. |
@@ -105,23 +105,27 @@ go on.
 
 | Alpaca4d | FEM-Design |
 | --- | --- |
-| [Load Pattern](../loads/load-pattern.md) | A static load case named as the pattern's **Name** input has it, or `LP1`, `LP2`... for a pattern without one |
+| [Load Pattern](../loads/load-pattern.md) | A static load case named as the pattern's **Name** input has it, or `LP1`, `LP2`... for a pattern without one, of the pattern's **Duration** class, permanent when it has none |
+| [Load Combination](../loads/load-combination.md) | A load combination of its type: ULS is ultimate ordinary, Accidental and Seismic ultimate accidental and seismic, the three SLS types the serviceability ones. Its factors are the combination's times the patterns' own. |
 | [Gravity](../loads/gravity.md) | The dead-load case `Self-weight`, in which FEM-Design works out the self-weight from its materials |
 | [Point load](../loads/point-load.md) | Point loads, for the force and for the moment |
 | [Beam load](../loads/beam-load.md) | A uniform line load along the bar |
 | [Shell load](../loads/shell-load.md) | Surface loads over the parts of each plate that carry the same pressure |
 | [Mass Point](../loads/mass-point.md) | A point mass, the same in every direction |
+| [Mass from Loads](../loads/mass-from-loads.md) | Not exported: a warning names the load cases and the factor to put in FEM-Design's mass conversion table |
 | A Uniform Excitation pattern | Not exported |
 
-Alpaca4d applies every load pattern of a model at once. The combination **`Alpaca`** does the
-same in FEM-Design: it adds every load case with its pattern's factor, times its time series'
-factor, and the self-weight with its gravity factor. A linear analysis of it is the analysis
-Alpaca4d runs.
+Each combination of the model becomes a FEM-Design combination of the same name: its factor on a
+pattern times the pattern's own factor and its time series', and on the self-weight case the
+sum over the patterns with gravity. A model without combinations applies every load pattern at
+once. It gets the combination **`Alpaca`**, ultimate ordinary, which does the same: every load
+case with its pattern's factor, and the self-weight with its gravity factor. A linear analysis
+of either is the analysis Alpaca4d runs.
 
 {% hint style="info" %}
-FEM-Design's design checks depend on what each load case is, and Alpaca4d does not know. Load
-cases come in as static and permanent, and the combination as ultimate, ordinary. Set their
-types, durations and the combinations you need in FEM-Design.
+FEM-Design's design checks depend on what each load case is. Load cases come in as static, with
+their pattern's duration class. Set the types of load (imposed, snow, wind...) in FEM-Design, and
+the durations of patterns that had none, since they come in as permanent.
 {% endhint %}
 
 ## 📋 The report
