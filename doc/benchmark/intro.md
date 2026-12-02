@@ -11,6 +11,8 @@ By using benchmarks to evaluate the performance of a structural engineering API,
 | | Cantilevered plate, natural vibration (NAFEMS FV16) | First six frequencies against NAFEMS and converged plate theory | −1.90% against NAFEMS, −1.42% against converged plate theory |
 | [🍌 Simple Brick](simple-brick.md) | Cantilever of bricks | Tip deflection under an end load against Timoshenko | −1.39% |
 | | Solid plate, natural vibration (NAFEMS FV52) | Ten modes, three of them rigid-body, against NAFEMS | −0.11% |
+| [🍋 Embodied Carbon](embodied-carbon.md) | LUSAS worked example, five storeys, RC and steel-composite | Every volume, mass and A1-A3 total against LUSAS's calculator | 0.00% |
+| | IStructE worked example, pavilion | Quantities and A1-A3 against the guide's | −0.13%, the guide's rounding |
 
 Most of the tests come from the verification ASDEA publishes for STKO and OpenSees, and from the
 NAFEMS standard benchmarks it draws on — the same tests other finite element programs are checked

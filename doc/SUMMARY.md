@@ -56,6 +56,7 @@
   * [Simple Beam](benchmark/simple-beam.md)
   * [Simple Shell](benchmark/simple-shell.md)
   * [Simple Brick](benchmark/simple-brick.md)
+  * [Embodied Carbon](benchmark/embodied-carbon.md)
 
 ## Reference
 
