@@ -122,6 +122,7 @@
   * [Beam Forces](basics/results/beam-forces.md)
   * [Beam Stresses](basics/results/beam-stresses.md)
   * [Utilisation](basics/results/utilisation.md)
+  * [Embodied Carbon](basics/results/embodied-carbon.md)
   * [Shell Forces](basics/results/shell-forces.md)
   * [Shell Stresses](basics/results/shell-stresses.md)
   * [Brick Stresses](basics/results/brick-stresses.md)

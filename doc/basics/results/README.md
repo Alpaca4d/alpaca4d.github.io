@@ -21,6 +21,7 @@ document. An
 | [Beam Forces](beam-forces.md) | `Beam Forces` | N, Vy, Vz, Mx, My, Mz along every beam. |
 | [Beam Stresses](beam-stresses.md) | `Beam Stresses` | Axial, bending, shear, torsion and Von Mises stresses along every beam. |
 | [Utilisation](utilisation.md) | `Utilisation` | How much of its resistance every steel beam uses, to EN 1993-1-1. |
+| [Embodied Carbon](embodied-carbon.md) | `Carbon` | The model's embodied carbon in kgCO₂e, from Boverket's climate database; needs no analysis. |
 | [Shell Forces](shell-forces.md) | `Shell Forces` | Membrane, bending and shear resultants on every shell. |
 | [Shell Stresses](shell-stresses.md) | `Shell Stresses` | The stresses and Von Mises at the top, middle and bottom of every shell. |
 | [Brick Stresses](brick-stresses.md) | `Brick Stresses` | The six stress components and Von Mises on every solid. |
@@ -75,6 +76,13 @@ check per beam, 1 at the limit, with a **Report** of every number worked out on 
 
 The steel grade comes from the beam's material. Torsional and torsional-flexural buckling are not
 checked yet.
+
+### [Embodied Carbon](embodied-carbon.md)
+
+Weighs every element and matches its material to a product of Boverket's climate database - steel,
+ready-mix concrete of its class, rebar, sawn timber, glulam, CLT - for its embodied carbon in kgCO₂e:
+A1-A3, and with A1-A5 also transport to site and the material wasted on site. Timber's stored CO₂ is
+reported apart. It needs no analysis, so it reads an assembled model too.
 
 ### [Shell Forces](shell-forces.md)
 
