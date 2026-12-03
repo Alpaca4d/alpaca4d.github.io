@@ -21,13 +21,15 @@ volume weighed at that product's density. It needs no analysis: an assembled mod
 
 ### Menu
 
+Each dropdown has its name above it, and says what it does when you hover over it.
+
 | Menu | Choices | What it does |
 | --- | --- | --- |
 | Value | **Conservative**, Typical | Boverket gives a typical A1-A3 for the Swedish market and a conservative one, 1.25 times higher. A Swedish climate declaration with generic data takes the conservative one. |
-| Modules | **A1-A3**, A1-A5 | What **Total** and **Carbon** count: the product stage alone, or with transport to site (A4) and the material wasted on site (A5). |
-| Steel | **80 % primary**, Scrap-based | Which of Boverket's structural steels: mostly from iron ore, or from scrap in an electric arc furnace. |
-| Concrete | **Standard**, Climate-improved, Precast, Precast, climate-improved | Ready-mix concrete of each element's class, standard or climate-improved; or precast elements of each element's kind, their reinforcement included. |
-| Group by | **Material**, Section, Product, Element | What the rows sum over. Every choice sums to the same total. |
+| Modules | **A1-A3**, A1-A5 | What **Total**, **Carbon** and **ElementCarbon** add up: the product stage alone, or with transport to site (A4) and the material wasted on site (A5). The **A1-A3**, **A4** and **A5** outputs give each module apart whichever you pick; this picks the one number to optimise or colour by. |
+| Steel | **80 % primary**, Scrap-based | Which of Boverket's structural steels: mostly from iron ore, or from scrap in an electric arc furnace. Rebar is always scrap-based. |
+| Concrete | **Standard**, Climate-improved, Precast, Precast, climate-improved | Ready-mix concrete of each element's class, standard or climate-improved; or precast elements of each element's kind, their reinforcement included, so no **Rebar** is added. |
+| Group by | **Material**, Section, Product, Element | What each row of **Groups**, **Mass**, **A1-A3**, **A4**, **A5**, **Biogenic** and **Carbon** adds up: a material each (`S355`, `C30_37`, `Rebar allowance 100 kg/m³`), a bill of materials; a section each, its concrete, steel layers and rebar together, to compare sections; a Boverket product each, as a climate declaration lists them; or an element each. Every choice gives the same **Total**. |
 
 ### Outputs
 
