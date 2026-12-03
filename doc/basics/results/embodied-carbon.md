@@ -8,7 +8,7 @@ volume weighed at that product's density. It needs no analysis: an assembled mod
 
 `Embodied Carbon (Alpaca4d)` — **Alpaca4d ▸ 08_NumericalOutput**
 
-<figure><img src="../../.gitbook/assets/components/embodied-carbon.png" alt="Embodied Carbon component" width="528"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/embodied-carbon.png" alt="Carbon component" width="498"><figcaption></figcaption></figure>
 
 ### Inputs
 
