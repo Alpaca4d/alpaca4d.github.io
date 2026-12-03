@@ -14,9 +14,25 @@ export default {
       const viewer = ["", "assets", "site", "try-it.js?v=1"].join("/");
       import(/* @vite-ignore */ viewer).catch((error) => console.error(error));
     }, 0);
+    // A component's right-click Help in Grasshopper comes here through component.html with the type
+    // its switcher is set to, ?type=Elastic: its card opens on that type's tab. The tab named so, or
+    // one whose name begins the type or is begun by it (a drop-down may shorten one: CentralDiff).
+    const openType = () => setTimeout(() => {
+      const type = new URLSearchParams(window.location.search).get("type");
+      if (!type) return;
+      const t = type.toLowerCase();
+      document.querySelectorAll(".gh-group").forEach((group) => {
+        const tabs = [...group.querySelectorAll("[data-gh-tab]")];
+        const label = (b) => b.textContent.trim().toLowerCase();
+        const tab = tabs.find((b) => label(b) === t) || tabs.find((b) => label(b).startsWith(t) || t.startsWith(label(b)));
+        if (tab && !tab.classList.contains("is-active")) tab.click();
+      });
+    }, 0);
+
     const before = router.onAfterRouteChanged;
-    router.onAfterRouteChanged = (to) => { before?.(to); startTry(); };
+    router.onAfterRouteChanged = (to) => { before?.(to); startTry(); openType(); };
     startTry();
+    openType();
 
     // Component cards: a switcher's tabs, each with its type's picture, and the picture with its
     // menus as placed or all open (a type drawn only one way keeps that one).
