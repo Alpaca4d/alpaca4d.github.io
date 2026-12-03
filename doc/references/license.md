@@ -38,7 +38,7 @@ After payment you receive a product key by email, which activates Alpaca4d on th
 
 There are two licenses, and they unlock the same components:
 
-* **Student**, for study and research only, not for commercial work. It needs a valid student ID.
+* **Academic**, for students, PhD students and university staff who teach or do research: study, teaching and research only, not for commercial work. It needs a valid student or staff ID.
 * **Professional**, for any work, commercial work included.
 
 A license runs for **one year**, with email support. When it ends, Alpaca4d goes back to the limits below until you renew; your files and models are not affected.
