@@ -25,7 +25,7 @@
 * [💣 Loading](how-to/loading/README.md)
   * [Load elements by name](how-to/loading/load-by-name.md)
   * [Put wind on a building](how-to/loading/wind.md)
-  * [Combine loads for ULS and SLS](how-to/loading/combine-loads.md)
+  * [Define load combinations from load patterns](how-to/loading/combine-loads.md)
 * [🧊 Geometry](how-to/geometry/README.md)
   * [Turn geometry into solid elements](how-to/geometry/solids-from-geometry.md)
 * [📉 Analysis](how-to/analysis/README.md)
