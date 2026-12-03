@@ -13,7 +13,7 @@ model with the results attached.
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| AlpacaModel | `AlpacaModel` | Model | — | The assembled model, from [Assemble](../assemble.md), or from [Load Combination](../loads/load-combination.md) with its combinations. |
+| AlpacaModel | `AlpacaModel` | Model | — | The assembled model, from [Assemble](../assemble.md), or from [Load Combination](../loads/load-combination.md) with its combinations. An analysed model — from another Run Analysis, [Section Optimiser](../optimisation/section-optimiser.md), Natural Vibration, Linear Buckling or Pushover — is solved again from the model it was analysed from, at rest, with these settings: it does not go on from where the first analysis ended. |
 | Settings | `Settings` | Settings | — | How to solve, from [Analysis Settings](analysis-settings.md): solver, algorithm, integrator and steps. It can be left empty only with **Do not use settings** ticked in the right-click menu. |
 
 ### Outputs

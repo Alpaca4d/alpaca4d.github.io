@@ -30,7 +30,7 @@ is static, in one step. Press **Escape** to stop after the iteration under way.
 
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| AlpacaModel | `AlpacaModel` | Model | — | The assembled model, from [Assemble](../assemble.md), or from [Load Combination](../loads/load-combination.md) to size over its ULS combinations — see **Load combinations** below. Its beams start from the sections they have. |
+| AlpacaModel | `AlpacaModel` | Model | — | The assembled model, from [Assemble](../assemble.md), or from [Load Combination](../loads/load-combination.md) to size over its ULS combinations — see **Load combinations** below. Its beams start from the sections they have. An analysed model — from [Run Analysis](../analysis/run-analysis.md), another Section Optimiser, Natural Vibration or Linear Buckling — is sized from the model it was analysed from, so a second optimiser goes on from the first one's last design. |
 | DesignGroups | `DesignGroups` | DesignGroup (list) | *(empty)* | Which beams to size from which sections: one [Design Group](design-group.md) per list. Left empty, every beam is sized within its family in Steel Section Library. |
 | ElementId | `ElementId` | Text (list) | *(empty)* = every beam | Optimise only some of the beams: an ElementId (`MyBeam_3`), a wildcard (`MyBeam*`, `Col_?`), an element tag (`47`) or a regular expression (`regex:^Col`), mixed freely. The beams it leaves out keep their sections, whatever group they are in, but are still analysed and checked. |
 | MaxUtilisation | `MaxUtilisation` | Number | `1` | The utilisation each beam taking part should end up at or below: `1` is exactly at the limit, `0.8` keeps a fifth in hand. |
