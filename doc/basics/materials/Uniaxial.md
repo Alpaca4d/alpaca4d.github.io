@@ -9,7 +9,7 @@ cross-section, a fibre or a hinge is made of — anywhere only one stress compon
 
 <figure><img src="../../.gitbook/assets/components/uniaxial.png" alt="Uniaxial component" width="363"><figcaption></figcaption></figure>
 
-A switcher component: pick the unit in the drop-down under it, or right-click it ▸ **Units**:
+A switcher component: pick the unit in the drop-down under it:
 
 - **UniaxialElastic** — linear elastic, described below.
 - **ElasticPerfectlyPlastic** — *not yet implemented*. It shows its inputs — Material Name, `E`,

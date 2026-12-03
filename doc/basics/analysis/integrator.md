@@ -9,7 +9,7 @@ load to add in a static analysis, or how to march through time in a transient on
 
 <figure><img src="../../.gitbook/assets/components/integrator.png" alt="Integrator component" width="423"><figcaption></figcaption></figure>
 
-A switcher component: pick the unit in the drop-down under it, or right-click it ▸ **Units**. The drop-down shows **CentralDifference** as `CentralDiff`.
+A switcher component: pick the unit in the drop-down under it. The drop-down shows **CentralDifference** as `CentralDiff`.
 
 ### Inputs — LoadControl
 

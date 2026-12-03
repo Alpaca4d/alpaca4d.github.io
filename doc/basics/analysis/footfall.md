@@ -16,7 +16,7 @@ New Approach* (Smith, Hicks and Devine, revised 2009), with its Fourier coeffici
 <figure><img src="../../.gitbook/assets/components/footfall-analysis-open.png" alt="Footfall component with every menu open" width="693"><figcaption><p>With every menu open</p></figcaption></figure>
 
 A switcher component: pick **Self excitation** or **Full excitation** in the **Excitation**
-drop-down under it, or right-click it ▸ **Units**. The body holds what changes from one check to the
+drop-down under it. The body holds what changes from one check to the
 next: the model, where people walk and, in full excitation, where it is felt, the footsteps, the
 walker and the weighting, and the response factor. The activity, the paces, the cut-off and the
 damping are in the **Frequency data** menu below it, and the steady-state and transient responses

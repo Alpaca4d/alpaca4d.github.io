@@ -9,7 +9,7 @@ The **convergence test** decides when an iteration within a step is close enough
 <figure><img src="../../.gitbook/assets/components/test.png" alt="Test component" width="258"><figcaption></figcaption></figure>
 
 A switcher component with ten units, one per OpenSees test: pick the unit in the drop-down under
-it, or right-click it ▸ **Units**. It starts on `EnergyIncr`.
+it. It starts on `EnergyIncr`.
 
 ### Inputs — tests on one tolerance
 
