@@ -81,6 +81,9 @@ programs: "Finishes" at 1, "Imposed" at 0.1. [Model View](../visualisation/model
 the loads of one pattern when its **LoadPattern** input is given the name. The name is matched
 whatever its case, and two patterns may share one. A file saved before patterns had a name opens with Name empty.
 
+To combine named patterns into ULS and SLS combinations, step by step, see
+[Define load combinations from load patterns](../../how-to/loading/combine-loads.md).
+
 ## 🔗 Relation to OpenSees
 
 ```tcl

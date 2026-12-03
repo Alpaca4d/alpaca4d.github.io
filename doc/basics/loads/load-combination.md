@@ -11,6 +11,9 @@ each have a **Combination** input for it. Left empty, the Results components rea
 combination, a branch each, with the combination's place first: `{combination}`, or
 `{combination; element}` where each element has a branch.
 
+Step by step, from the load patterns to the results of each combination:
+[Define load combinations from load patterns](../../how-to/loading/combine-loads.md).
+
 ## 🔧 Grasshopper component
 
 `Load Combination (Alpaca4d)` — **Alpaca4d ▸ 05_Load**
