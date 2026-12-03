@@ -10,7 +10,7 @@ excitation in place of Karamba's loads, add the combinations with
 
 `Karamba3DToAlpaca4D` — **Alpaca4d ▸ 06_Assemble**, nickname `K3D_A4D`
 
-<figure><img src="../../.gitbook/assets/components/karamba3dtoalpaca4d.png" alt="K3D_A4D component" width="498"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/karamba3dtoalpaca4d.png" alt="K3D_A4D component" width="543"><figcaption></figcaption></figure>
 
 Karamba3D 3.1 must be installed and loaded. Alpaca4d ships none of its files.
 
