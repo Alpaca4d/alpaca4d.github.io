@@ -8,6 +8,8 @@
 // - A page's front-matter description is shown under its title, as GitBook does.
 // - SUMMARY.md becomes the sidebar, in .vitepress/sidebar.generated.mjs.
 // - A component's picture and its Inputs and Outputs tables become one card (cards.mjs).
+// - component.html, which a component's right-click Help in Grasshopper opens, sends the reader to
+//   the page with the component's title line (component-links.mjs).
 // - GitBook's inline formulas, $$x$$ within a line, become MathJax's $x$; a formula on lines of
 //   its own stays $$...$$, shown on its own.
 
@@ -16,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { initCards, componentCards } from "./cards.mjs";
 import { inlineMath } from "./math.mjs";
+import { writeComponentLinks } from "./component-links.mjs";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOC = path.resolve(site, "../doc");
@@ -184,8 +187,10 @@ walk(DOC);
 // The theme's own pictures.
 fs.cpSync(path.join(site, "brand"), PUBLIC, { recursive: true });
 
+const components = writeComponentLinks(DOC, PUBLIC, BASE);
+
 const sidebar = sidebarFrom(fs.readFileSync(path.join(DOC, "SUMMARY.md"), "utf8"));
 fs.writeFileSync(path.join(site, ".vitepress", "sidebar.generated.mjs"), "export default " + JSON.stringify(sidebar, null, 2) + ";\n");
 
-console.log(`sync: ${pages} pages, ${files} files from ${path.relative(process.cwd(), DOC) || DOC}`);
+console.log(`sync: ${pages} pages, ${files} files from ${path.relative(process.cwd(), DOC) || DOC}, ${components} components' pages in component.html`);
 if (missing.length) console.log(`sync: ${missing.length} links to files that do not exist:\n  ` + missing.join("\n  "));

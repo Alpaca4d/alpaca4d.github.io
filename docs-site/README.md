@@ -16,6 +16,10 @@ Every push to main publishes the website and these docs together, built by
 `{% hint %}` and `{% file %}` become VitePress boxes and download cards, pictures and files go to
 `src/public`, and SUMMARY.md becomes the sidebar. A component's picture and its Inputs and
 Outputs tables become one card (`scripts/cards.mjs`), and "Relation to OpenSees" folds away.
+`component.html`, at /docs/component.html, is where a component's right-click Help in
+Grasshopper goes, with the component's name and its switcher's type: it sends the reader to the page
+whose title line names the component, on that type's tab (`scripts/component-links.mjs`). The
+plugin knows only that address, so its links keep working when pages move.
 Formulas are MathJax (`markdown-it-mathjax3`): GitBook's `$$...$$` on lines of its own is shown
 on its own, and `$$x$$` within a line becomes `$x$`, inline (`scripts/math.mjs`, which the
 examples use too). Write every formula and symbol that way, never as plain text. (`tslib` is listed only because npm
