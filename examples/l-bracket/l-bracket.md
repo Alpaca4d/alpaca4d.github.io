@@ -29,17 +29,18 @@ so it needs one.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The domain | The two legs' sides meshed in unit squares with **Mesh Plane**, a copy moved 1 along $$y$$, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), one leg a branch. |
-| 2 - Unit values | The material, $$E = 1$$ and Poisson's ratio 0.3; and a softer one, $$E = 0.5$$, for Multi-Material. |
-| 3 - Held and loaded | A [Support](../../docs/basics/elements/support.md) on every node of the top of the upright leg; a [Point Load](../../docs/basics/loads/point-load.md) of 1 down at the middle of the end of the lower leg, half on each face. |
-| 4 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and the load. |
-| 5 - Three ways | Three Topology Optimisation components: on SIMP with **Run SIMP**, on BESO with **Run BESO**, on Multi-Material with **Run Multi-Material**, 60% of the volume in the stiff material and 40% in the soft. **VolumeFraction** and **Iterations** are shared. A panel beside each shows its compliance. |
-| 6 - Side by side | SIMP's design on the left, BESO's on the right; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
+| 1 - Unit values | The material, $$E = 1$$ and Poisson's ratio 0.3; and a softer one, $$E = 0.5$$, for Multi-Material. |
+| 2 - The domain | The two legs' sides meshed in unit squares with **Mesh Plane**, a copy moved 1 along $$y$$, and [SSP Bricks](../../docs/basics/elements/brick.md) between the two by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), one leg a branch. |
+| 3 - Supports | A [Support](../../docs/basics/elements/support.md) on every node of the top of the upright leg. |
+| 4 - Loads | A [Point Load](../../docs/basics/loads/point-load.md) of 1 down at the middle of the end of the lower leg, half on each face. |
+| 5 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and the load. |
+| 6 - Three ways | Three Topology Optimisation components: on SIMP with **Run SIMP**, on BESO with **Run BESO**, on Multi-Material with **Run Multi-Material**, 60% of the volume in the stiff material and 40% in the soft. **VolumeFraction** and **Iterations** are shared. A panel beside each shows its compliance. |
+| 7 - The designs side by side | SIMP's design on the left, BESO's on the right; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
 
 ## Running it
 
 1. Set **Run SIMP**, **Run BESO** and **Run Multi-Material** to `true`, together or one after the
-   other. Each component runs on its own thread, and its design draws in group 6 as it goes.
+   other. Each component runs on its own thread, and its design draws in group 7 as it goes.
    Run together on an M2 Pro, all three finish in about 40 s.
 2. **Compliance**, the work of the load, is in unit values.
 

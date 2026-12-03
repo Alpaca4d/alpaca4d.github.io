@@ -35,16 +35,17 @@ metre this one has 3 456, so it needs one; at 1 brick per metre, 128 bricks, it 
 | 1 - How fine | **Bricks per metre**, the same every way. The Expressions turn it into the bricks along and across, the height of a layer and the number of levels. |
 | 2 - The design domain and the deck | The plan, a 16 x 2 m rectangle, meshed once with **Mesh Plane**, copied up level by level and made into bricks between each pair of levels by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md). The domain runs from the bottom to the deck's underside; the deck is the one layer above. |
 | 3 - Steel and concrete, and the bricks | Two [nD](../../docs/basics/materials/ND.md) materials: steel, $$E = 210\ \text{GPa}$$ and $$\nu = 0.3$$, and concrete C30/37, $$E = 33\ \text{GPa}$$ and $$\nu = 0.2$$, for Multi-Material. The bricks, steel, are two sets of [SSP Bricks](../../docs/basics/elements/brick.md), named **Domain** and **Deck** through their ElementId. |
-| 4 - Pinned ends, and the deck load | The nodes along the bottom of both ends, held in X, Y and Z by a [Support](../../docs/basics/elements/support.md) and free to rotate. The deck load, 10 kN/m² over 32 m², shared equally among the nodes of the deck's top as [Point Loads](../../docs/basics/loads/point-load.md), in a [Load Pattern](../../docs/basics/loads/load-pattern.md). |
-| 5 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the domain, the supports and the loads. |
-| 6 - Three ways | Three Topology Optimisation components on the same model, **Keep** naming the Deck for all three. **SIMP**: **VolumeFraction** 0.2, **Iterations** 100. **BESO**: the same VolumeFraction, Iterations 200. **Multi-Material**: **Materials** the steel and the concrete, **VolumeFractions** the **Steel share**, 0.05, and the **Concrete share**, 0.15, Iterations 300. Each has its own **Run** and **Step**, and panels showing its compliance and whether it converged. |
-| 7 - The designs one above the other | SIMP's design at the top and BESO's under it, moved up with **Move**; Multi-Material draws its own where the model is, each material in its colour, steel blue and concrete orange. Each is named with a **Text Tag 3D**. |
-| 8 - Each design, analysed | For each method, [Run Analysis](../../docs/basics/analysis/run-analysis.md) on its **AlpacaModel**, the design as a model of its own, and a [Model View](../../docs/basics/visualisation/model-view.md) colouring it by Von Mises stress, with a Legend. They are disabled: enable one method's Run Analysis and Legend once its run has stopped. |
+| 4 - Supports | The nodes along the bottom of both ends, held in X, Y and Z by a [Support](../../docs/basics/elements/support.md) and free to rotate. |
+| 5 - Loads | The deck load, 10 kN/m² over 32 m², shared equally among the nodes of the deck's top as [Point Loads](../../docs/basics/loads/point-load.md), in a [Load Pattern](../../docs/basics/loads/load-pattern.md). |
+| 6 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the domain, the supports and the loads. |
+| 7 - Three ways | Three Topology Optimisation components on the same model, **Keep** naming the Deck for all three. **SIMP**: **VolumeFraction** 0.2, **Iterations** 100. **BESO**: the same VolumeFraction, Iterations 200. **Multi-Material**: **Materials** the steel and the concrete, **VolumeFractions** the **Steel share**, 0.05, and the **Concrete share**, 0.15, Iterations 300. Each has its own **Run** and **Step**, and panels showing its compliance and whether it converged. |
+| 8 - The three designs one above the other | SIMP's design at the top and BESO's under it, moved up with **Move**; Multi-Material draws its own where the model is, each material in its colour, steel blue and concrete orange. Each is named with a **Text Tag 3D**. |
+| 9 - Each design analysed | For each method, [Run Analysis](../../docs/basics/analysis/run-analysis.md) on its **AlpacaModel**, the design as a model of its own, and a [Model View](../../docs/basics/visualisation/model-view.md) colouring it by Von Mises stress, with a Legend. They are disabled: enable one method's Run Analysis and Legend once its run has stopped. |
 
 ## Running it
 
 1. Set **Run SIMP**, **Run BESO** and **Run Multi-Material** to `true`, together or one after the
-   other. Each run goes on its own thread, so Rhino stays free, and its design draws in group 7
+   other. Each run goes on its own thread, so Rhino stays free, and its design draws in group 8
    as it goes. Run together at 3 bricks per metre on an Apple M2 Pro, SIMP converges after 77
    iterations in 15 seconds, BESO after 105 in 19 seconds, and Multi-Material after 265 in about
    80 seconds.
@@ -52,7 +53,7 @@ metre this one has 3 456, so it needs one; at 1 brick per metre, 128 bricks, it 
    as **VolumeFraction**, the shares or **Bricks per metre**, starts the runs again.
 3. Drag a **Step** slider back to watch that run design by design: every iteration is kept. BESO's
    steps are bridges of their own, from the whole block down to a fifth of it.
-4. Once a run has stopped, select its **Run Analysis** and **Legend** in group 8 and enable them.
+4. Once a run has stopped, select its **Run Analysis** and **Legend** in group 9 and enable them.
    The design is analysed as it would be built, and Model View colours it by Von Mises stress where
    the model is, so enable one method at a time. Disable Run Analysis again before dragging its
    **Step**, or every design shown is analysed.

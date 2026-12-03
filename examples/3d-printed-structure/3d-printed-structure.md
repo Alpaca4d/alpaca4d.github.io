@@ -34,9 +34,9 @@ printed at 5 m/min. The mortar is TU/e's (Wolfs, Bos and Salet, *Cement and Conc
 | Group | What it does |
 | --- | --- |
 | 1 - The shape | The shell, a surface in metres with its foot on the print bed, kept in the definition. Put your own in its place. |
-| 2 - Printing | **Printed Layers**, a GhPython component: the shape cut every **Height** - flat, or square to a **Path** - a filament **Width** × **Height** laid along each section, its sides round, cut 1 brick across, 2 up and about 4 cm along, printed at **Speed**. **Time** says how far the print has got; each brick comes with its age and a colour by age. |
+| 2 - Printing | **Printed Layers**, a GhPython component: the shape cut every **Height** - flat, or square to a **Path** - a filament **Width** × **Height** laid along each section, its sides round, cut 1 brick across, 2 up and about 4 cm along, printed at **Speed**; with **Joint** above 0, a band that thick at the bottom of each layer. **Time** says how far the print has got; each brick comes with its age and a colour by age. |
 | 3 - Fresh concrete | **Fresh Concrete**, a GhPython component: each brick's age into its stiffness, Wolfs' mortar. |
-| 4 - The joint and the bricks | With **Joint** above 0, a band that thick at the bottom of each layer, which **Surface Connection**, a GhPython component, gives a stiffness per area **Ks**; at 0 the layers are bonded, as wet on wet. Then the [SSP Bricks](../../docs/basics/elements/brick.md), coloured by age. |
+| 4 - The joint and the bricks | **Surface Connection**, a GhPython component, gives the joint band a stiffness per area **Ks**; with Joint at 0 the layers are bonded, as wet on wet. Then the [SSP Bricks](../../docs/basics/elements/brick.md), coloured by age. |
 | 5 - The print bed | A [Support](../../docs/basics/elements/support.md) holding the first layer where it rests. |
 | 6 - Self-weight | [Gravity Load](../../docs/basics/loads/gravity.md): the only load while printing. |
 | 7 - Assemble | [Assemble](../../docs/basics/assemble.md), with a tolerance of 0.5 mm, below the distance between two rows of nodes. |

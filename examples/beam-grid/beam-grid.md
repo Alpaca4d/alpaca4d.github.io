@@ -26,12 +26,11 @@ section to HEA300 to see it.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The grid | **Size**, **Bays**, the starting section (RHS 300x200x10) and grade (S355), the node load (7.5 kN), and **Supports, corner to centre**: the things to try. |
-| 2 - Geometry | A line along X and one along Y at every grid line, each cut at every crossing, so that the beams meet at the nodes. |
-| 3 - Beams | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md), [Steel Section Library](../../docs/basics/sections/library.md) and the beams. |
-| 4 - Supports | Four pinned supports on the diagonals: at the corners to begin with, walked one bay at a time towards the centre by the slider. |
-| 5 - Loads | A point load at every node and the self-weight, in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
-| 6 - Every element on its own, within its family | [Assemble](../../docs/basics/assemble.md), the Section Optimiser with **MaxUtilisation** and **Iterations** (40: sized element by element, a grid takes a few dozen to settle), then two [Model Views](../../docs/basics/visualisation/model-view.md): the sized grid, a colour for each section, and its displacement with a [Legend](../../docs/basics/visualisation/legend.md). |
+| 1 - Geometry | **Size** and **Bays**: a line along X and one along Y at every grid line, each cut at every crossing, so that the beams meet at the nodes. |
+| 2 - Beams | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) for the **Grade** (S355), [Steel Section Library](../../docs/basics/sections/library.md) for the **Starting section** (RHS 300x200x10), and the beams. |
+| 3 - Supports | Four pinned supports on the diagonals: at the corners to begin with, walked one bay at a time towards the centre by **Supports, corner to centre**. |
+| 4 - Loads | A point load at every node, the **Node load** (7.5 kN), and the self-weight, in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
+| 5 - Every element on its own, within its family | [Assemble](../../docs/basics/assemble.md), the Section Optimiser with **MaxUtilisation** and **Iterations** (40: sized element by element, a grid takes a few dozen to settle), then two [Model Views](../../docs/basics/visualisation/model-view.md): the sized grid, a colour for each section, and its displacement with a [Legend](../../docs/basics/visualisation/legend.md). |
 
 ## What it shows
 

@@ -24,12 +24,13 @@ lateral-torsional buckling.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The cantilever | **Length**, **Tip load**, **Section** and **Grade**: the four things to try. |
-| 2 - Geometry | A line along X, from the root at the origin to the tip. |
-| 3 - Member | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) makes S355, and stamps the grade on the material: that is how Utilisation knows the beam is steel, and its $$f_y$$. [Steel Section Library](../../docs/basics/sections/library.md) gives the HEA 200. The [Force Beam Column](../../docs/basics/elements/force-beam-column.md) has no ZAxis, so its local $$y$$ points up: the depth of the I is vertical, and the tip load bends it about its major axis. |
-| 4 - Support and loads | Built in at the root, all six restrained. A [Point Load](../../docs/basics/loads/point-load.md) at the tip and [Gravity](../../docs/basics/loads/gravity.md), in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
-| 5 - Analysis | [Run Analysis](../../docs/basics/analysis/run-analysis.md) with the default settings: one step, to the full load. |
-| 6 - Utilisation | The check, and panels for what it gives. |
+| 1 - Geometry | A line along X, from the root at the origin to the tip, **Length** long. |
+| 2 - Member | [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) makes the **Grade**, S355, and stamps it on the material: that is how Utilisation knows the beam is steel, and its $$f_y$$. [Steel Section Library](../../docs/basics/sections/library.md) gives the **Section**, the HEA 200. The [Force Beam Column](../../docs/basics/elements/force-beam-column.md) has no ZAxis, so its local $$y$$ points up: the depth of the I is vertical, and the tip load bends it about its major axis. |
+| 3 - Support | Built in at the root, all six restrained. |
+| 4 - Loads | A [Point Load](../../docs/basics/loads/point-load.md) of **Tip load** at the tip and [Gravity](../../docs/basics/loads/gravity.md), in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
+| 5 - Assemble | The beam, its support and its loads into one model. |
+| 6 - Analysis | [Run Analysis](../../docs/basics/analysis/run-analysis.md) with the default settings: one step, to the full load. |
+| 7 - Utilisation | The check, and panels for what it gives. |
 
 ## Using Utilisation
 

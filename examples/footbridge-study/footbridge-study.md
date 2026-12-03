@@ -40,9 +40,9 @@ recorded with its mass, largest deflection, highest utilisation and frequency, a
 5. Right-click Explorer Record ▸ **Open the Alpaca4d Explorer**, and drop the study folder on the
    page.
 
-The groups on the canvas follow the data: the design inputs, the trusses drawn with Grasshopper's
-own components, the members, the bearings and loads, the analysis, the results, and what each
-design is saved with.
+The groups on the canvas follow the data: the design inputs with Explorer Inputs, the trusses drawn
+with Grasshopper's own components, the members, the supports, the loads, the analysis, the results,
+and what each design is saved with.
 
 ::: info
 The picture above is the [Alpaca4d Explorer](https://alpaca4d.github.io/explorer/) open on its

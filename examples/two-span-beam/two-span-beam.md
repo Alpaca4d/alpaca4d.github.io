@@ -22,10 +22,10 @@ list of HEAs.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The beam | The curve's points, where the middle support is, and where the two loads are and what they are worth: the things to try. |
-| 2 - Geometry | The curve, split at the middle support, each span divided into elements of about 25 cm, so that each span ends on a node. |
-| 3 - Member | HEA300 in S235, from [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) and [Steel Section Library](../../docs/basics/sections/library.md), every element with the ElementId `Beam`. |
-| 4 - Supports and loads | Built in at both ends, pinned between the spans; the two point loads, each at the node closest to its slider, and ten times the self-weight, in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
+| 1 - Geometry | The curve's points, scaled by **Span** and **Rise**. The curve, split at the middle support, which **Middle support at** places, each span divided into elements of about **Element length**, 25 cm, so that each span ends on a node. |
+| 2 - Member | HEA300 in S235, the **Starting section** and **Grade**, from [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) and [Steel Section Library](../../docs/basics/sections/library.md), every element with the ElementId `Beam`. |
+| 3 - Supports | Built in at both ends, pinned between the spans. |
+| 4 - Loads | The two point loads, **First load** and **Second load**, each at the node closest to where **First load at** or **Second load at** puts it, and ten times the self-weight, the **Gravity factor**, in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
 | 5 - Model | [Assemble](../../docs/basics/assemble.md). |
 | 6 - Section Optimiser, one design group over the whole beam | The HEAs in the order to try them, and **Uniform**: off, as it opens, each element takes the first that it can have; on, the whole beam takes the first that every element can have. |
 | 7 - The HEA named where it changes | Text tags along the beam, wherever the section changes. |

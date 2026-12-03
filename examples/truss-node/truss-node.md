@@ -39,25 +39,26 @@ Without a license, Topology Optimisation runs on models of up to 500 elements. A
 | Group | What it does |
 | --- | --- |
 | 1 - How fine | **Bricks per 10 cm**, 1 to 3, the same every way, so that every member's edges fall on the grid: 1 000, 8 000 or 27 000 bricks in the cube. |
-| 2 - The node | The cube, 1 m a side: its plan meshed once with **Mesh Plane**, copied up level by level and made into bricks by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), as [SSP Bricks](../../docs/basics/elements/brick.md) named **Node**. |
-| 3 - The members | The nine stubs, each a box of bricks, all through one chain of components, each in a branch of its own: their sizes in the panels, their plans in **Rectangle 3Pt**. The bricks are named **Member**. |
-| Materials | Steel, $$E = 210\ \text{GPa}$$, for every brick, and aluminium, $$E = 70\ \text{GPa}$$, for Multi-Material to choose. |
-| 4 - Supports and loads | The ends of the members, each meshed with **Mesh Plane** to find its nodes: the diagonals' feet held by a [Support](../../docs/basics/elements/support.md); each loaded end's force divided among its nodes as [Point Loads](../../docs/basics/loads/point-load.md). |
-| 5 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and loads. |
-| 6 - Three ways | Three Topology Optimisation components on the same model, one on each method. **Keep** names the members. SIMP and BESO keep 12% of the cube (**VolumeFraction**); Multi-Material up to 4% in steel and 8% in aluminium. Each has its **Run**, **Iterations** and **Step**, and a panel of its compliance. |
-| 7 - Side by side | SIMP's design moved 4 m to the left and BESO's 2 m; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
-| 8 - Each design analysed | For each method, [Run Analysis](../../docs/basics/analysis/run-analysis.md) on its **AlpacaModel** and a [Model View](../../docs/basics/visualisation/model-view.md) in Von Mises stress, with a Legend; locked to start with. |
+| 2 - Steel, and aluminium for Multi-Material | Steel, $$E = 210\ \text{GPa}$$, for every brick, and aluminium, $$E = 70\ \text{GPa}$$, for Multi-Material to choose. |
+| 3 - The node | The cube, 1 m a side: its plan meshed once with **Mesh Plane**, copied up level by level and made into bricks by [Mesh Series to Brick](../../docs/basics/utility/mesh-series-to-brick.md), as [SSP Bricks](../../docs/basics/elements/brick.md) named **Node**. |
+| 4 - The members | The nine stubs, each a box of bricks, all through one chain of components, each in a branch of its own: their sizes in the panels, their plans in **Rectangle 3Pt**. The bricks are named **Member**. |
+| 5 - Supports | The diagonals' feet, each meshed with **Mesh Plane** to find its nodes, held by a [Support](../../docs/basics/elements/support.md). |
+| 6 - Loads | The loaded ends of the chords and the post, each meshed with **Mesh Plane** to find its nodes, each end's force divided among them as [Point Loads](../../docs/basics/loads/point-load.md). |
+| 7 - Assemble Model | [Assemble](../../docs/basics/assemble.md). [Model View](../../docs/basics/visualisation/model-view.md) is disabled: enable it to see the supports and loads. |
+| 8 - Three ways | Three Topology Optimisation components on the same model, one on each method. **Keep** names the members. SIMP and BESO keep 12% of the cube (**VolumeFraction**); Multi-Material up to 4% in steel and 8% in aluminium. Each has its **Run**, **Iterations** and **Step**, and a panel of its compliance. |
+| 9 - The three designs side by side | SIMP's design moved 4 m to the left and BESO's 2 m; Multi-Material draws its own, in its materials' colours, where the model is. Each is named with a **Text Tag 3D**. |
+| 10 - Each design analysed | For each method, [Run Analysis](../../docs/basics/analysis/run-analysis.md) on its **AlpacaModel** and a [Model View](../../docs/basics/visualisation/model-view.md) in Von Mises stress, with a Legend; locked to start with. |
 
 ## Running it
 
 1. Set **Run SIMP**, **Run BESO** and **Run Multi-Material** to `true`, together or one after the
-   other. Each run goes on its own thread and its design draws in its place in group 7. Run together
+   other. Each run goes on its own thread and its design draws in its place in group 9. Run together
    at 2 bricks per 10 cm on an Apple M2 Pro, BESO ends in about a minute, SIMP in about two - it
    runs to its 200 iterations, its densities still moving a little - and Multi-Material in three to
    four.
 2. Drag a **Step** slider back to watch that run again; BESO's goes through the node at every
    volume, from the whole cube down.
-3. Once a run has stopped, enable its **Run Analysis** and **Legend** in group 8 to see its design
+3. Once a run has stopped, enable its **Run Analysis** and **Legend** in group 10 to see its design
    in Von Mises stress, where the model is. Lock them again before enabling another's.
 
 ::: warning

@@ -30,9 +30,9 @@ stiffens with age, $$E = 0.078 + 0.0012\,t$$ MPa with $$t$$ in minutes, and weig
 | Group | What it does |
 | --- | --- |
 | 1 - The print path | A circle of radius 250 mm on the print bed: the heart line of the wall. |
-| 2 - Printing | **Printed Layers**, a GhPython component: 60 layers of 40 × 10 mm on that path, their sides round, cut 1 brick across, 2 up and 4 cm along, printed at 5 m/min. **Time** says how far the print has got; each brick comes with its age and a colour by age. |
+| 2 - Printing | **Printed Layers**, a GhPython component: 60 layers of 40 × 10 mm on that path, their sides round, cut 1 brick across, 2 up and 4 cm along, printed at 5 m/min; with **Joint** above 0, a band that thick at the bottom of each layer. **Time** says how far the print has got; each brick comes with its age and a colour by age. |
 | 3 - Fresh concrete | **Fresh Concrete**, a GhPython component: each brick's age into its stiffness, Wolfs' mortar. |
-| 4 - The joint and the bricks | With **Joint** above 0, a band that thick at the bottom of each layer, which **Surface Connection**, a GhPython component, gives a stiffness per area **Ks**; at 0 the layers are bonded, as wet on wet. Then the [SSP Bricks](../../docs/basics/elements/brick.md), coloured by age. |
+| 4 - The joint and the bricks | **Surface Connection**, a GhPython component, gives the joint band a stiffness per area **Ks**; with Joint at 0 the layers are bonded, as wet on wet. Then the [SSP Bricks](../../docs/basics/elements/brick.md), coloured by age. |
 | 5 - The print bed | A [Support](../../docs/basics/elements/support.md) holding the first layer where it rests. |
 | 6 - Self-weight | [Gravity Load](../../docs/basics/loads/gravity.md): the only load while printing. |
 | 7 - Assemble | [Assemble](../../docs/basics/assemble.md), with a tolerance of 0.5 mm, below the distance between two rows of nodes. |

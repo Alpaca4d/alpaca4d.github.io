@@ -21,10 +21,10 @@ model: one element by element, one as a single section for the whole beam.
 
 | Group | What it does |
 | --- | --- |
-| 1 - The beam | **Length**, **Rise**, **Number of elements**, the starting section and grade, where the second and third supports are, and where the load is and what it is worth: the things to try. |
-| 2 - Geometry | A curve through five points, divided into the elements. |
-| 3 - Member | IPE300 in S355 to begin with, from [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) and [Steel Section Library](../../docs/basics/sections/library.md), every element with the ElementId `Beam`. |
-| 4 - Supports and loads | Built in at the start, held up at two more nodes; the point load and the self-weight in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
+| 1 - Geometry | **Length**, **Rise** and **Number of elements**: a curve through five points, divided into the elements. |
+| 2 - Member | IPE300 in S355 to begin with, the **Starting section** and **Grade**, from [Material Library Elastic](../../docs/basics/materials/MaterialDatabase.md) and [Steel Section Library](../../docs/basics/sections/library.md), every element with the ElementId `Beam`. |
+| 3 - Supports | Built in at the start, held up at two more nodes: the nodes nearest **Second support at** and **Third support at**, fractions of the way along. |
+| 4 - Loads | The point load, **Load**, at the node nearest **Load at**, and the self-weight, in one [Load Pattern](../../docs/basics/loads/load-pattern.md). |
 | 5 - Model | [Assemble](../../docs/basics/assemble.md). |
 | 6 - Each element on its own, within its family | A Section Optimiser with no design group: each element takes the smallest IPE that works for it. **MaxUtilisation** and the distance between lateral restraints are sliders. [Model View](../../docs/basics/visualisation/model-view.md) draws the result, a colour for each section. |
 | 7 - One section for the whole beam | A [Design Group](../../docs/basics/optimisation/design-group.md) over every element, from a list of IPEs in the order to try them: the whole beam takes the first that every element can have. |
