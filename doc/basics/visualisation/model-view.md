@@ -57,7 +57,7 @@ under each result, its own controls, while it is ticked.
 | Arrows show | Selected component | Selected component, Resultant or All three. | Under *Reactions*, drawn as Arrows |
 | Dot and arrow scale | `1`, from 0 to 20 | Sizes the reaction dots or stretches the arrows. At 1, the largest arrow stands as far off the model as the largest diagram, and the largest dot is 0.6 of that across. | Under *Reactions* |
 | Iso-surfaces | off | Colours in bands — one flat colour per range of values — instead of a smooth gradient. See [Iso-surfaces](#iso-surfaces). | With any result but *Beam forces* ticked |
-| Show values | off | Writes values on the model, in the unit picked, to four significant figures: each beam's largest, at the tip of its diagram for beam forces; each shell or solid element's at its centre; each reaction over its dot, or at its arrow. | With any result ticked |
+| Show values | off | Writes values on the model, in the unit picked, to four significant figures: for beam forces, each beam's largest at the tip of its diagram, and the force at every other section OpenSees gives (the integration points) where there is room for it on the screen; each shell or solid element's at its centre; each reaction over its dot, or at its arrow. | With any result ticked |
 | Max and min | off | A dot where each result is largest and where it is smallest, with `max` and `min` and the value written over it, in the unit picked: on the model, at the tip of a beam force diagram, over a reaction dot or at the head of its arrow. The numbers the legend's gradient only spans, read off the whole of what is drawn - every station of every beam, every corner of every face - not only each element's largest. | With any result ticked |
 | Plastic hinges | off | On beams with a [Fiber Section](../moment-curvature/fiber-section.md): a ball at every integration point that has yielded by the step drawn, coloured by the ductility it has reached - yellow from 1, orange from 2, red from 4, dark red from 8 - and purple where concrete has crushed or a bar reached its ultimate strain; faded once it has unloaded. With any result or none, over the model. See [Plastic hinges](#plastic-hinges). | Always |
 | Hinge size | `1`, from 0.1 to 5 | How big the balls are: at 1, a little under half the section's larger side. | With **Plastic hinges** on |
@@ -292,8 +292,12 @@ be told apart. **Moments are drawn on the tension side** — on a beam with loca
 hangs below it; the other forces are drawn towards the positive axis. One scale per force serves
 the whole model, so the heights compare from one beam to the next, and every force's largest
 stands as far off the model as the others'; **Diagram scale** stretches them all. With **Show
-values** on, each beam's largest value of each force is written at the tip of its diagram. **Info**
-has a line per force ticked. The signs of the numbers are those of
+values** on, each beam's largest value of each force is written at the tip of its diagram, and the
+value at every other section OpenSees gives the force at - the beam's integration points, its ends
+among them on a force-based beam - at the diagram's tip there. Those are written only where there is
+room on the screen, the largest first: where they would cover a value already written they are left
+out, and a smaller **Text size** leaves room for more. A section carrying nothing is not written.
+**Info** has a line per force ticked. The signs of the numbers are those of
 [Beam Forces](../results/beam-forces.md).
 
 <figure><img src="model-view/beam-forces.png" alt="Model View with Beam forces ticked, My and Mz picked in its row" width="468"><figcaption><p><em>Beam forces</em> ticked, with My and Mz picked: a diagram each</p></figcaption></figure>
