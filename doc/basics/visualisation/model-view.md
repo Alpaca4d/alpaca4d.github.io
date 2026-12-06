@@ -124,8 +124,10 @@ With both **Element IDs** and **Section Names** on, a beam's id is written above
 | --- | --- |
 | LoadPattern | The **LoadPattern** input, drawn in the menu: one pattern's loads only, by its name or Id. |
 | Show Loads | Draws every load of the model, each kind to fit it — see [How the loads are drawn](#how-the-loads-are-drawn). |
-| Show Values | Writes what each load is worth just beyond the tail of its arrow, in the load's colour: `kN` for a point load and `kN·m` beside its moment, `kN/m` once along each run of beams with the same line load, `kN/m²` once over each patch of shells with the same surface load, for the self-weight `kN/m` once a run of beams and `kN` on each node, and `kg` under a mass. Works with or without **Show Loads**; its size is **Text size**, under **Elements**. |
+| Show Values | Writes what each load is worth just beyond the tail of its arrow, in the load's colour: `kN` for a point load and `kN·m` beside its moment, `kN/m` once along each run of beams with the same line load, `kN/m²` once over each patch of shells with the same surface load, for the self-weight `kN/m` once a run of beams and `kN` on each node, and, with **Show Masses**, `kg` beside each mass. Works with or without **Show Loads**; its size is **Text size**, under **Elements**. |
 | Load Scale | `1`, from 0.1 to 10. How long the arrows are, as a share of the length they are fitted to: at `1` the largest point load's arrow is 15% of the model's size. |
+| Show Masses | Draws every mass of the model as a sphere of square patches on its node: the [Mass Points](../loads/mass-point.md) and what [Mass from Loads](../loads/mass-from-loads.md) lumps onto the nodes, added up where they share one — see [How the masses are drawn](#how-the-masses-are-drawn). |
+| Mass Scale | `1`, from 0.1 to 10. How big the spheres are, as a share of the size they are fitted to. |
 
 #### How the loads are drawn
 
@@ -144,10 +146,27 @@ A frame 8 m across and a bridge 80 m long both get arrows that can be read.
 | [Linear Load](../loads/beam-load.md) | Arrows spread evenly along the beams it is on, ending on them, and a line joining their tails. Beams given one by one with the same load, as a list into **Beam\|Id** gives them, are one run where they meet, and written once. |
 | [Mesh Load](../loads/shell-load.md) | A see-through sheet over the shells, on the side the load comes from, and arrows from it onto them. Shells given one by one with the same load are one patch, written once. |
 | [Gravity Load](../loads/gravity.md) | The loads OpenSees is given for it, times the factor, in a colour of its own. Along each beam, its weight per metre, drawn as a Linear Load is. On the nodes of a shell, a solid or a truss, an arrow down on each node with the weight of every element meeting there. Its arrows are half as long as the largest point and line loads', so that a load on the same node or beam stands out of them. |
-| [Mass Point](../loads/mass-point.md) | A dot on the node, with its mass under it. Drawn whatever **LoadPattern** says: a mass belongs to no pattern. |
 
 A definition saved before the loads were drawn to fit opens with **Load Scale** at `1`: it was
 metres of arrow per kN then, and an old value would now shrink or stretch the fit.
+
+#### How the masses are drawn
+
+With **Show Masses** on, each node that carries a mass gets a sphere of square patches, as
+Grasshopper's *Mesh Sphere Ex* makes one, in the masses' colour. A node with a
+[Mass Point](../loads/mass-point.md) and a mass lumped by [Mass from Loads](../loads/mass-from-loads.md)
+gets one sphere, for the two together. The sphere's volume goes with the mass: at **Mass Scale** `1` the
+largest is 1.5% of the model's size across its radius, or a third of how far apart the masses
+usually are when they are closer than that, so that a slab lumped node by node shows a sphere on
+each node rather than one blob. The others are drawn in proportion, down to a third of the
+largest radius. **Show Values** writes beside each what it weighs, in `kg`, or its three
+directions when they differ. Masses are drawn whatever **LoadPattern** says: a mass belongs to no
+pattern. On the deformed shape, each rides on its node. The spheres are drawn over the
+elements, as the reactions' dots are, so that one on a node inside a slab or a thick beam
+still shows.
+
+A definition saved before **Show Masses**, which drew a mass as a dot with the loads, opens with
+**Show Masses** on when it had **Show Loads** on.
 
 ### Supports menu
 

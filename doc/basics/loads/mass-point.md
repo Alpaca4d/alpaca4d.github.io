@@ -24,8 +24,8 @@ roof, a façade, the participating fraction of an imposed load.
 | --- | --- | --- | --- |
 | Load | `Load` | Load | Mass load. Connect it **directly** to Assemble's `LoadPatterns` input — it does not need a [Load Pattern](load-pattern.md). |
 
-[Model View](../visualisation/model-view.md#how-the-loads-are-drawn), with **Show Loads** on, draws
-each mass as a dot on its node, with its mass under it when **Show Values** is on.
+[Model View](../visualisation/model-view.md#how-the-masses-are-drawn), with **Show Masses** on, draws
+each mass as a sphere on its node, with its mass beside it when **Show Values** is on.
 
 {% hint style="info" %}
 The input is in **kg**, and is converted to the solver's mass unit when the deck is written —

@@ -77,6 +77,9 @@ applies them, so the same patterns serve the static check and make the mass.
 - **A beam's share goes to its ends**, as the beam's own mass does. A beam of one element between two
   supports therefore has none of it free to move. Split a beam into several elements if you want
   its own modes.
+- **See it on the model**: [Model View](../visualisation/model-view.md#how-the-masses-are-drawn)'s
+  **Show Masses** draws a sphere on each node it lumps a mass onto, with what it weighs under
+  **Show Values**.
 - **Assemble's Mass counts it**, so check it against a hand calculation:
   $$\text{self-weight} + \sum \text{factor} \cdot \text{load} / g$$.
 - **Assemble says what it cannot find.** A name that no pattern given to it has is a warning that
