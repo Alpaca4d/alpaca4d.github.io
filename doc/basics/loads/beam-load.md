@@ -13,7 +13,8 @@ A uniform **line load** along the length of a beam element.
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | Beam\|Id | `Beam\|Id` | Element or text | *all beams* | The beam to load, or text naming the beams by ElementId: `Beam_3`, a wildcard `Beam*`, an element tag `47`, or `regex:^Col`. **If left empty the load is applied to every beam element in the model.** |
-| Force | `Force` | Vector | — | Load intensity `qx, qy, qz` in **global** axes, in `kN/m`. |
+| Force | `Force` | Vector | — | Load intensity `qx, qy, qz` in `kN/m`, in **global** axes, or in each beam's own with **Axes** `Local`. |
+| Axes | `Axes` | Text | `Global` | `Global` or `Local`: the axes **Force** is in. Local is each beam's own: *x* along it from its start to its end, then its *y* and *z*, as **Local Axes** in [Model View](../visualisation/model-view.md) draws them. Wire a **Value List**: it fills with the two. `0` and `1` work too. |
 
 ### Outputs
 
@@ -21,9 +22,15 @@ A uniform **line load** along the length of a beam element.
 | --- | --- | --- | --- |
 | Load | `Load` | Load | Line load, for a [Load Pattern](load-pattern.md). |
 
-The global vector is resolved into the element's **local** axes before it is written, so a
-vertical load on an inclined member is decomposed into its local transverse and axial parts
-automatically.
+With **Axes** `Global`, the vector is resolved into the element's **local** axes before it is
+written, so a vertical load on an inclined member is decomposed into its local transverse and
+axial parts automatically.
+
+With **Axes** `Local`, the vector is written as given, on every beam it goes on, each in its own
+axes: `0, -2, 0` pushes each beam 2 kN/m against its local *y*. One Linear Load then stays square
+to every member of an arch, or pushes across both the posts and the rafters of a frame.
+On a floor beam with no **Local Z** given, local *y* points up, so a downward load is `0, -q, 0`;
+on a column, local *y* is global X.
 
 ## 📈 When to use it
 
@@ -62,5 +69,8 @@ Inside the enclosing pattern:
 eleLoad -ele $eleTag -type -beamUniform $Wy $Wz $Wx
 ```
 
-`Wy`, `Wz` and `Wx` are the **local** components, obtained from the global **Force** vector
-through the element's geometric transformation.
+`Wy`, `Wz` and `Wx` are the **local** components: **Force** itself with **Axes** `Local`, or
+obtained from the global vector through the element's geometric transformation with `Global`.
+[Model View](../visualisation/model-view.md), [Mass from Loads](mass-from-loads.md), the
+[Report](../report/README.md) and the FEM-Design export turn a local load into global axes beam by
+beam.

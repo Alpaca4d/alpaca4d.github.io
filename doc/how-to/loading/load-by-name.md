@@ -20,7 +20,8 @@ wire from the element component. The same name pulls the group's results out lat
    [Mesh Load](../../basics/loads/shell-load.md) for shells.
 3. Type the name into its first input, **Beam|Id** or **Shell|Id**, from a Panel. It also takes a
    wildcard (`Col*`), an element tag (`47`) or a regular expression (`regex:^Col`).
-4. Give the **Force**, in global axes: `kN/m` on a Linear Load, `kN/m²` on a Mesh Load.
+4. Give the **Force**, in global axes: `kN/m` on a Linear Load, `kN/m²` on a Mesh Load. Set
+   **Axes** to `Local` to give it in each element's own axes instead.
 5. Wire the load into **Loads** of the Load Pattern, and the pattern into **LoadPatterns** of
    Assemble.
 

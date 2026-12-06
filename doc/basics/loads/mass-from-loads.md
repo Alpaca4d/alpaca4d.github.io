@@ -67,7 +67,8 @@ applies them, so the same patterns serve the static check and make the mass.
 ## How the mass is made
 
 - **Only the downward part of a load weighs.** A load pushing up gives no mass, and the sideways
-  part of a slanted one is left out, with a remark. Loads in local axes are left out, with a warning.
+  part of a slanted one is left out, with a remark. A load in local axes weighs, on each element,
+  what points down of it there.
 - **It is mass along every axis.** A mass shakes sideways as readily as it falls, so the weight over
   $$g$$ goes on X, Y and Z alike.
 - **It lands where the load does.** A point load at its node, half of a beam load at each end of

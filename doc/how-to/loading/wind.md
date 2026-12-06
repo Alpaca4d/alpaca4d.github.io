@@ -38,9 +38,10 @@ load case of their own.
 
 ## Good to know
 
-- The pressure is uniform over each Mesh Load and **not** along each face's normal: it acts in the
-  global direction you give. A sloping roof or a curved wall needs its faces grouped by direction,
-  with a Mesh Load each.
+- With **Axes** `Global`, the pressure is uniform over each Mesh Load and **not** along each face's
+  normal: it acts in the global direction you give. For a sloping roof or a curved wall, set
+  **Axes** to `Local` and give `0, 0, -q` (or `0, 0, q` for suction): each face is pushed along its
+  own normal. Check which way the normals point with **Local Axes** in Model View.
 - A name that matches no shell or beam loads nothing, and Assemble warns about it. Two names that
   match the same element load it twice.
 - Every pattern wired into Assemble acts in the same analysis. To see the wind alone, assemble a

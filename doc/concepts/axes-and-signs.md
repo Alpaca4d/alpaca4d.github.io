@@ -9,7 +9,7 @@ way the element's axes run.
 
 | Quantity | Axes |
 | --- | --- |
-| [Point](../basics/loads/point-load.md), [beam](../basics/loads/beam-load.md) and [shell](../basics/loads/shell-load.md) loads | Global. A beam load is resolved onto the beam's local axes before it is written. |
+| [Point](../basics/loads/point-load.md), [beam](../basics/loads/beam-load.md) and [shell](../basics/loads/shell-load.md) loads | Global, or each element's own for a beam or shell load with **Axes** `Local`. A beam load is written in the beam's local axes either way. |
 | [Gravity](../basics/loads/gravity.md) | Global −Z |
 | [Nodal Displacements](../basics/results/nodal-displacements.md) | Global |
 | [Beam Forces](../basics/results/beam-forces.md), [Beam Stresses](../basics/results/beam-stresses.md) | The beam's local *x*, *y*, *z* |
