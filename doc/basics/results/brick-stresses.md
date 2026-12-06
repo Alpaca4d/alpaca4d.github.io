@@ -50,6 +50,12 @@ element's own axes instead — axes 1, 2 and 3 of **Local Axes** in
 With **History** on, each of them becomes a tree with one branch per step, `{step}`, holding
 that step's value per element.
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — kPa (= kN/m²), MPa (= N/mm²) or kN/cm². The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**

@@ -34,6 +34,12 @@ branch, the values are at the element's integration points, ordered from the I e
 | Mz | `Mz` | Number (tree) | Bending about the local *z* axis, in `kN·m`. Positive puts the +*y* side in compression. |
 | Element | `Element` | Element (list) | The beams read, in the order of the branches. Deconstruct them for the tag and the geometry. |
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — forces in N, kN or MN, moments in N·mm, N·m, kN·cm, kN·m or MN·m. The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**

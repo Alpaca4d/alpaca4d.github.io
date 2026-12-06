@@ -31,6 +31,12 @@ reported **in the support's own axes**.
 The four lists are parallel: item *i* of each belongs to the same support. A point in **PointPos**
 that no support is at is named in a warning, rather than read as a support carrying nothing.
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — forces in N, kN or MN, moments in N·mm, N·m, kN·cm, kN·m or MN·m. The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 💡 Why the support's own axes
 
 For a support placed on a **Point** the plane is world-aligned, so the reactions are the

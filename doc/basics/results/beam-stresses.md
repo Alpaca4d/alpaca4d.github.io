@@ -45,6 +45,12 @@ the model's `kN/m²`, which would read a thousand times larger.
 | VonMises | `VonMises` | Number (tree) | $$\sqrt{\sigma^2 + 3\tau^2}$$, $$\sigma$$ the larger of $$\sigma_{max}$$ and $$\sigma_{min}$$ in size and $$\tau = \tau_V + \tau_T$$. |
 | Element | `Element` | Element (list) | The beams read, in the order of the branches. |
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — kPa (= kN/m²), MPa (= N/mm²) or kN/cm². The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 💡 How the stresses are worked out
 
 **Direct stress.** $$\sigma = N/A - M_z y / I_z + M_y z / I_y$$, with $$y$$ and $$z$$ measured from the

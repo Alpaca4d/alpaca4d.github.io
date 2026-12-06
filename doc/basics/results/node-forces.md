@@ -40,6 +40,12 @@ meeting at the node, in the same order in every output.
 | Element | `Element` | Element (tree) | The members meeting at the node. Deconstruct them for the tag, the ElementId and the curve. |
 | Position | `Position` | Point (tree) | Where the node is, once per branch: the point to draw **Force** and **Moment** at. |
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — forces in N, kN or MN, moments in N·mm, N·m, kN·cm, kN·m or MN·m, for the six forces and the Force and Moment vectors alike. The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**

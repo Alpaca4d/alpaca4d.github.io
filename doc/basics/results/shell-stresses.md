@@ -39,6 +39,12 @@ bottom. Each branch holds one value per integration point of the element.
 | Layer | `Layer` | Text (list) | The name of each layer: `Top`, `Middle`, `Bottom`, in the order of the branches. Top is the face on the side local *z* points to. |
 | Element | `Element` | Element (list) | The shells read, in the order of the branches. Deconstruct them for the tag and the geometry. |
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — kPa (= kN/m²), MPa (= N/mm²) or kN/cm². The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**

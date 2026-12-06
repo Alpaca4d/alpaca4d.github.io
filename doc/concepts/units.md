@@ -87,8 +87,28 @@ the model, the **Info** and **Values** outputs, and the **Range**, which is type
 [Legend](../basics/visualisation/legend.md) fed from **Values** therefore reads in it too. Each
 result keeps its own choice, so beam stresses can be in MPa while shell stresses are in kPa.
 
-The menu changes only what Model View displays. The result components always give out the units
-in the tables above.
+The menu changes only what Model View displays.
+
+## Units of the result components
+
+The result components — [Nodal Displacements](../basics/results/nodal-displacements.md),
+[Reaction Forces](../basics/results/reaction-forces.md), [Beam Forces](../basics/results/beam-forces.md),
+[Beam Stresses](../basics/results/beam-stresses.md), [Node Forces](../basics/results/node-forces.md),
+[Shell Forces](../basics/results/shell-forces.md), [Shell Stresses](../basics/results/shell-stresses.md)
+and [Brick Stresses](../basics/results/brick-stresses.md) — give out the units in the tables above
+until you pick others. Right-click the component ▸ **Units**: there is one entry for each kind of
+quantity it gives out, captioned with the unit it is in now, and the same lists as Model View's,
+plus rotations in rad, mrad or °.
+
+The numbers are converted as they come out, so whatever reads them gets them in the unit picked.
+Each output's tooltip says which unit it is in. Velocities and accelerations follow the length
+unit (`mm/s`, `mm/s²`), angular ones the angle unit. Positions, planes, tags and elements are not
+numbers in a unit and stay as they are, and so do the mode shapes of a modal analysis, which are
+scaled to 1 and have no unit. The choice is saved with the definition; a definition saved before
+there was a choice opens in the units above.
+
+[Embodied Carbon](../basics/results/embodied-carbon.md) and the
+[Utilisation](../basics/results/utilisation.md) components have no Units menu.
 
 ## See also
 

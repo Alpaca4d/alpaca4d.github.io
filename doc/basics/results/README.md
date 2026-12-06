@@ -146,7 +146,8 @@ How many steps there are to read is set by **NumIncr** on
 
 ## Reading the numbers
 
-- Forces are in `kN`, moments in `kN·m`, lengths in `m`, rotations in `rad`.
+- Forces are in `kN`, moments in `kN·m`, lengths in `m`, rotations in `rad` — until you pick other
+  units: right-click a result component ▸ **Units**. See [Units](../../concepts/units.md#units-of-the-result-components).
 - Beam and shell results come back as a **data tree**, one branch per element; brick
   stresses are a flat list, one value per element.
 - Beam and shell results are in **local** axes; nodal results are in global axes; reactions

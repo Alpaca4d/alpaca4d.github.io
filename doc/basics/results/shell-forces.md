@@ -35,6 +35,12 @@ One branch per shell element, values at the element's integration points.
 | vyz | `vyz` | Number (tree) | Transverse shear on the *y* face, in `kN/m`. |
 | Element | `Element` | Element (list) | The shells read, in the order of the branches. Deconstruct them for the tag and the geometry. |
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — forces per length in N/m, kN/m or MN/m, moments per length in N·m/m, kN·m/m or MN·m/m. The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**

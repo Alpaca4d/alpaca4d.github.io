@@ -35,6 +35,12 @@ The lists are ordered by node tag, which is the order [Assemble](../assemble.md)
 nodes in — not the order you drew anything. Read with **NodeTag**, they hold the nodes asked
 for, still in tag order.
 
+{% hint style="info" %}
+**Units.** The table gives the units a new component starts in. Right-click it ▸ **Units** to pick
+others — lengths in mm, cm or m, which velocity and acceleration follow, and rotations in rad, mrad or °. A mode shape is scaled so that its largest translation is 1 and is not converted. The numbers are converted as they come out, each output's tooltip says its unit,
+and the choice is saved with the definition. See [Units](../../concepts/units.md#units-of-the-result-components).
+{% endhint %}
+
 ## 📈 When to use it
 
 **Use it when**
