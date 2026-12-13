@@ -16,7 +16,7 @@ and the new input is empty. Save the definition again and the message goes. A co
 wires.
 {% endhint %}
 
-## 0.12.0 — 9 December 2026
+## 0.12.0 — 13 December 2026
 
 The stable 0.12.0: everything the six betas below brought, now offered without **Include
 pre-releases**, and since beta.6 reinforced concrete, embodied carbon, and fixes that change results.
@@ -48,6 +48,11 @@ pre-releases**, and since beta.6 reinforced concrete, embodied carbon, and fixes
   and load durations, and the FEM-Design export writes them.
 - **[Rigid Diaphragm](../basics/constraints/diaphragm.md)** takes its direction from the plane of its
   points when Direction is left empty.
+- **[Topology Optimisation](../basics/optimisation/topology-optimisation.md)** stops at Iterations:
+  a run that reached them could start again from iteration 1. Raise Iterations and it goes on from
+  where it stopped. Under the method it shows `Iteration 57 of 200`, while it runs and once it has
+  ended, with Converged, Paused or Failed when it ended short of Iterations.
+- **Rhino 9.** The Package Manager offers Alpaca4d on Rhino 9, as on Rhino 7 and 8.
 - Examples: the [Free-form Canopy](https://alpaca4d.github.io/examples/free-form-canopy/), a shell on
   six columns, and the [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/), six touching Breps
   meshed as one.
@@ -71,7 +76,8 @@ version where these apply:
 **Opening a definition made with 0.11.0.** Model View, Support and Utilisation are drawn as **OLD**:
 Grasshopper's **Upgrade Components…** swaps them for the new ones, with their wires. The result
 components, Linear Load and Mesh Load open with the *IO generated n messages* window, for the inputs
-they have gained: save the definition again and it goes. Utilisation's Max can be higher than 0.11.0
+they have gained: save the definition again and it goes. A definition made with beta.6 shows the
+same window for Linear Load, Mesh Load and Section Optimiser. Utilisation's Max can be higher than 0.11.0
 gave, as it now checks lateral-torsional buckling and members in bending and compression (6.3.3).
 
 ## 0.12.0-beta.6 — 20 November 2026
