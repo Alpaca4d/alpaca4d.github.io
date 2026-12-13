@@ -1,7 +1,7 @@
 # Material Database
 
-The **material database** turns a standard grade name into a consistent elastic material,
-so you do not have to type $$E$$, $$G$$, $$\nu$$ and $$\rho$$ by hand and get them to agree.
+The **material database** turns a standard grade name into an elastic material, so you do not
+have to type $$E$$, $$G$$, $$\nu$$ and $$\rho$$ by hand.
 
 ## 🔧 Grasshopper component
 
@@ -53,9 +53,15 @@ Built-in grades:
 Each database entry stores `E` and `G` in **MPa** and `rho` in **kg/m³**. The component:
 
 1. Converts `E` and `G` to `kN/m²` by ×1000.
-2. Derives Poisson's ratio from the pair, `ν = E/(2G) − 1`, clamped to `[0, 0.4999]`.
-3. Recomputes `G = E / (2(1+ν))` so the triple is internally consistent.
+2. Passes `G` through unchanged: the beams' shear and torsion stiffness use the database's own `G`.
+3. Derives Poisson's ratio from the pair, `ν = E/(2G) − 1`, when it falls between 0 and 0.5. Steel
+   and concrete do (0.3 and 0.2). Timber does not: its `E_mean/G_mean` is about 16, because timber
+   is not isotropic, so its `ν` is set to 0.35.
 4. Passes `rho` through unchanged.
+
+An nD material reaches OpenSees as `E` and `ν` only (`nDMaterial ElasticIsotropic`), so a shell or
+solid of timber is isotropic, with a shear modulus of $$E/2.7$$, much stiffer in shear than the
+grade's $$G_\text{mean}$$.
 
 The grade name becomes the material name.
 
@@ -125,7 +131,7 @@ file, all in N/mm² but the densities in kg/m³: `fm_k`, `ft_0_k`, `ft_90_k`, `f
 
 **Use it when**
 
-- You want a standard grade and want `E`, `G` and `ν` to agree with each other.
+- You want a standard grade, with its `E`, `G` and density from the standard, not typed by hand.
 - Your office has its own grades or a national standard not in the default set → point
   **DatabasePath** at a JSON file.
 
