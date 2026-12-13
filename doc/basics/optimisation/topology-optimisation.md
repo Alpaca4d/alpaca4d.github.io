@@ -204,8 +204,10 @@ codes do with several load cases. [Two load cases](#two-load-cases) below shows 
 
 The run goes on its own thread, so Rhino stays free. About once a second the component solves
 again with the design reached so far: **Surface** and the other outputs follow the run, and the
-component shows the iteration it is on. One OpenSees stays open for the whole run, so the model is
-built once, not once per iteration.
+component shows the iteration it is on, under the method: `Iteration 12 of 300`. The line stays once
+the run has ended, so you can tell a finished run from one still going. A run that ended before
+Iterations also says why, on a line below: `Converged`, `Paused` or `Failed`. One OpenSees stays
+open for the whole run, so the model is built once, not once per iteration.
 
 ### Pausing and going on
 
