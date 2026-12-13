@@ -112,7 +112,7 @@ function convert(text, rel) {
 // learn by doing, how-to guides for one task, the reference, and the concepts behind it.
 const welcomeCards = `
 <div class="doc-cards">
-  <a class="doc-card" style="--c: var(--green)" href="${BASE}installation.html"><strong>🧠 Install</strong><span>From Rhino's Package Manager, on Rhino 7 and 8.</span></a>
+  <a class="doc-card" style="--c: var(--green)" href="${BASE}installation.html"><strong>🧠 Install</strong><span>From Rhino's Package Manager, on Rhino 7, 8 and 9.</span></a>
   <a class="doc-card" style="--c: var(--blue)" href="${BASE}setup.html"><strong>⚙️ Set up OpenSees</strong><span>Point Alpaca4d at the solver, once.</span></a>
 </div>
 <div class="doc-cards four">
