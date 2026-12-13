@@ -4,8 +4,9 @@ description: What each version of Alpaca4d brings, newest first
 
 # 📝 Changelog
 
-What each version of Alpaca4d brings, newest first. Betas come through Rhino's Package Manager:
-search for **Alpaca4d** and tick **Include pre-releases** (see [Installation](../installation.md)).
+What each version of Alpaca4d brings, newest first. Every version comes through Rhino's Package
+Manager: search for **Alpaca4d** (see [Installation](../installation.md)); for a beta, tick
+**Include pre-releases**.
 
 {% hint style="info" %}
 **Opening a definition saved with an earlier version.** If Grasshopper says *IO generated n
@@ -14,6 +15,64 @@ and the new input is empty. Save the definition again and the message goes. A co
 **OLD** has been replaced: Grasshopper's **Upgrade Components…** swaps it for the new one, with its
 wires.
 {% endhint %}
+
+## 0.12.0 — 9 December 2026
+
+The stable 0.12.0: everything the six betas below brought, now offered without **Include
+pre-releases**, and since beta.6 reinforced concrete, embodied carbon, and fixes that change results.
+
+- **Reinforced concrete to EN 1992-1-1.** [Reinforced Concrete Section](../basics/sections/concrete-section.md)
+  is a rectangle, a circle or a T, its bars and stirrups written as callouts: `3Ø16`, `Ø8/200`.
+  [Utilisation](../basics/results/utilisation.md) checks it on its Concrete type: the N-My-Mz domain,
+  columns by nominal curvature, and shear, with the stirrups needed.
+  [Section Optimiser](../basics/optimisation/section-optimiser.md) sizes the bars, and
+  [Model View](../basics/visualisation/model-view.md) draws them. Material Library Elastic has the
+  reinforcing steels, and its concretes now have Table 3.1's $$E_{cm}$$ (C30/37: 33 GPa) and every
+  class of the table. Example: the [Concrete Frame](https://alpaca4d.github.io/examples/concrete-frame/).
+- **[Embodied Carbon](../basics/results/embodied-carbon.md)** of a model, in kgCO₂e: modules A1–A3,
+  A4 and A5 from Boverket's climate database, by material and section type, or from your own EPD
+  values. Free at any size.
+- **Units on the result components.** Right-click ▸ Units picks the unit of each quantity a result
+  component gives (see [Units](../concepts/units.md)).
+- **Loads in local axes.** [Linear Load](../basics/loads/beam-load.md) and
+  [Mesh Load](../basics/loads/shell-load.md) have an Axes input, Global or Local: a local load follows
+  the axes of each element it goes on, in Model View,
+  [Mass from Loads](../basics/loads/mass-from-loads.md), the Report and the FEM-Design export.
+- **Model View** draws the masses as spheres (Show Masses, Mass Scale), writes a beam's forces at
+  every section where there is room, and keeps node and element ids on screen as you zoom and turn.
+- **[Deconstruct](../basics/utility/deconstruct.md)** shows the members of a model, a support, an
+  element, a load or a material that are worth having; right-click ▸ Every member shows them all.
+- **Help…** on every component's right-click menu opens its page in these docs.
+- **Load combinations** take a minus, `1.35 G + 1.5 Q - 0.9 W`.
+  [Karamba3D to Alpaca4D](../basics/utility/karamba3d-to-alpaca4d.md) brings Karamba3D's combinations
+  and load durations, and the FEM-Design export writes them.
+- **[Rigid Diaphragm](../basics/constraints/diaphragm.md)** takes its direction from the plane of its
+  points when Direction is left empty.
+- Examples: the [Free-form Canopy](https://alpaca4d.github.io/examples/free-form-canopy/), a shell on
+  six columns, and the [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/), six touching Breps
+  meshed as one.
+
+**Fixes that change results.** Expect different numbers from a definition made with an earlier
+version where these apply:
+
+- **I-sections in torsion.** An [I section](../basics/sections/h-section.md) gave OpenSees
+  $$I_y + I_z$$ as its torsion constant, hundreds of times too stiff: it now gives
+  $$\sum b\,t^3/3$$ (IPE 300: 15.6 cm⁴, was 8 600). Grillages, curved and skew beams and edge
+  beams of I-sections now carry less torque and twist more.
+- **Timber in shear.** [Material Library Elastic](../basics/materials/MaterialDatabase.md) gave a
+  timber grade a shear modulus of about $$E/3$$ (C24: 3 667 N/mm²). Beams now get the grade's
+  $$G_\text{mean}$$ (C24: 690 N/mm²), so short and deep timber beams deflect more. Timber shells
+  and solids take $$\nu = 0.35$$, not 0.4999.
+- **Steel's shear modulus** is 80 769 N/mm², $$E/2(1+\nu)$$, not 90 760, in Uniaxial Elastic and
+  Plate Fiber Section.
+- Run Analysis, Section Optimiser and the FEM-Design export, given a model that was already
+  analysed, start from the model it was analysed from.
+
+**Opening a definition made with 0.11.0.** Model View, Support and Utilisation are drawn as **OLD**:
+Grasshopper's **Upgrade Components…** swaps them for the new ones, with their wires. The result
+components, Linear Load and Mesh Load open with the *IO generated n messages* window, for the inputs
+they have gained: save the definition again and it goes. Utilisation's Max can be higher than 0.11.0
+gave, as it now checks lateral-torsional buckling and members in bending and compression (6.3.3).
 
 ## 0.12.0-beta.6 — 20 November 2026
 
