@@ -137,7 +137,9 @@ out of the picture. It puts all of them back when it is done. Each picture is cu
 drawn, so the structure fills its figure.
 
 The report is written once the Grasshopper solution is over, and the component then solves again
-to hand out what it wrote. The PDF is written with Rhino's own PDF writer, on Windows and on a Mac.
+to hand out what it wrote. The PDF is written by Alpaca4d itself, on Windows and on a Mac, in Arial
+from your computer's fonts, embedded in the file. A character Arial has no letter for (Chinese, an
+emoji) is left out of the text, and **Log** says which.
 
 ## 📝 The template
 
