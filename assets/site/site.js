@@ -22,6 +22,7 @@
     { id: "tools", label: "Tools", items: [
       { id: "explorer", label: "Explorer", note: "Compare design studies in your browser", href: root + "explorer/", icon: "explorer", c: "purple" },
       { id: "playground", label: "Playground", note: "Ten lessons on an island, a structure in each", href: root + "playground.html", c: "white" },
+      { id: "api", label: "API reference", note: "Alpaca4d.Core for your own .NET programs", href: root + "api/", icon: "api", c: "green" },
     ] },
     { id: "about", label: "About us", href: root + "about/" },
   ];
@@ -122,6 +123,7 @@
               <li><a href="${root}buy.html">Buy a license</a></li>
               <li><a href="${root}explorer/">Explorer</a></li>
               <li><a href="${root}playground.html">Playground</a></li>
+              <li><a href="${root}api/">API reference</a></li>
             </ul>
           </div>
           <div>

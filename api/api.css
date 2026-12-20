@@ -1,0 +1,197 @@
+/* The API reference at /api/, drawn by api.js. The website's palette, type, borders and buttons
+   (assets/site/site.css); the sidebar as the docs draw theirs (docs-site/.vitepress/theme). Every
+   class here starts with api- or sits inside .api-main, so none meets one of site.css's. */
+
+.api { --bar-h: 66px; }
+html { scroll-padding-top: calc(var(--header-h) + 66px + 20px); }
+
+/* ---------- Hero: on the overview only ---------- */
+
+.api-hero[hidden] { display: none; }
+.api-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.api-hero .display { font-size: clamp(2.5rem, 5.4vw, 4.6rem); overflow-wrap: anywhere; }
+.api-hero .lead a { text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.api-hero .lead a:hover { text-decoration-color: currentColor; }
+
+.api-sample { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--night); box-shadow: 0 6px 0 var(--ink); overflow: hidden; }
+.api-sample[hidden] { display: none; }
+.api-sample figcaption { display: flex; align-items: center; gap: 7px; padding: 12px 16px 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.api-sample figcaption i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.api-sample figcaption span { margin-left: auto; font: 600 12px/1 var(--mono); letter-spacing: 0.14em; color: #a9aeb6; }
+.api-sample pre { margin: 0; padding: 18px 20px 22px; overflow-x: auto; font: 13px/1.7 var(--mono); color: #e6e8eb; white-space: pre; }
+
+/* ---------- The bar: search and the namespaces button ---------- */
+
+.api-bar { position: sticky; top: var(--header-h); z-index: 40; height: var(--bar-h); background: var(--white); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.api-bar-inner { height: 100%; display: flex; align-items: center; gap: 14px; padding: 0 clamp(14px, 2.4vw, 28px); }
+
+.api-menu { display: none; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font: 700 15px/1 var(--font); box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+.api-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.api-menu[aria-expanded="true"] { background: var(--ink); color: #fff; }
+
+.api-search { position: relative; flex: 1; max-width: 640px; }
+.api-search > svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.api-search input { width: 100%; height: 44px; padding: 2px 44px 0 44px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 16px/1 var(--font); box-shadow: 0 3px 0 var(--ink); -webkit-appearance: none; appearance: none; }
+.api-search input::placeholder { color: var(--ink-3); font-weight: 400; }
+.api-search input:focus { background: var(--white); }
+.api-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.api-search kbd { position: absolute; right: 14px; top: 50%; margin-top: -11px; padding: 2px 7px 0; border: 1.5px solid var(--line); border-radius: 6px; background: var(--white); font: 600 12px/18px var(--mono); color: var(--ink-3); pointer-events: none; }
+.api-search input:not(:placeholder-shown) ~ kbd { display: none; }
+
+.api-results { position: absolute; top: 54px; left: 0; right: 0; max-height: min(70vh, 560px); overflow: auto; padding: 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); }
+.api-results[hidden] { display: none; }
+.api-results a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--ink); font: 600 15px/1.3 var(--mono); text-decoration: none; }
+.api-results a:hover, .api-results a[aria-selected="true"] { background: rgba(42, 45, 49, 0.06); box-shadow: inset 3px 0 0 var(--green); }
+.api-results .api-where { margin-left: auto; font: 400 13px/1.3 var(--font); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42%; }
+.api-results p { margin: 10px; color: var(--ink-3); font-size: 15px; }
+
+.api-ver { margin-left: auto; padding: 7px 12px 5px; border: 1.5px solid var(--line); border-radius: 999px; font: 600 13px/1 var(--mono); color: var(--ink-2); white-space: nowrap; }
+
+/* ---------- Sidebar and page ---------- */
+
+.api-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); background: var(--white); }
+
+.api-side { position: sticky; top: calc(var(--header-h) + var(--bar-h)); height: calc(100vh - var(--header-h) - var(--bar-h)); height: calc(100dvh - var(--header-h) - var(--bar-h)); overflow: auto; overscroll-behavior: contain; padding: 18px 12px 56px; background: var(--paper); border-right: 1px solid var(--line); }
+.api-side h2 { margin: 24px 10px 8px; font: 600 12px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.api-side a, .api-side button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font: 600 14.5px/1.35 var(--font); text-align: left; text-decoration: none; cursor: pointer; }
+.api-side a:hover, .api-side button:hover { background: rgba(42, 45, 49, 0.06); color: var(--ink); }
+.api-side a.on { background: var(--white); color: var(--ink); font-weight: 800; box-shadow: inset 3px 0 0 var(--green); }
+.api-side button svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.api-side button[aria-expanded="true"] svg { transform: rotate(90deg); }
+.api-side .api-count { margin-left: auto; font: 600 12px/1 var(--mono); color: var(--ink-3); }
+.api-side ul { list-style: none; margin: 2px 0 8px; padding: 0 0 0 16px; }
+.api-side ul a { padding: 4px 10px; font-size: 14px; font-weight: 500; }
+.api-side .api-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.api-main { padding: clamp(28px, 3.6vw, 52px) clamp(16px, 4vw, 60px) 110px; max-width: 1140px; font-size: 16px; line-height: 1.6; outline: none; }
+.api-loading { color: var(--ink-3); }
+.api-main a { color: var(--navy); text-decoration: none; }
+.api-main a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.api-main h1 { margin: 0 0 16px; font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; overflow-wrap: anywhere; }
+.api-main h2 { margin: 52px 0 16px; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.api-main h3 { margin: 30px 0 10px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+/* The kind beside a title, as the docs mark their own name. */
+.api-kind { display: inline-block; margin-left: 12px; padding: 5px 8px 3px; border: 2px solid var(--ink); border-radius: 7px; font: 600 12px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; vertical-align: 0.45em; color: var(--ink); white-space: nowrap; }
+
+.api-crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font: 600 13px/1.4 var(--mono); color: var(--ink-3); }
+.api-main .api-crumbs a { color: var(--ink-3); }
+.api-main .api-crumbs a:hover { color: var(--ink); }
+.api-crumbs span::before { content: "/"; margin-right: 6px; color: var(--line); }
+
+.api-intro { max-width: 46em; margin: 0 0 22px; font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); }
+.api-doc { max-width: 48em; }
+.api-doc p { margin: 0 0 12px; }
+.api-doc ul, .api-doc ol { margin: 0 0 12px; padding-left: 22px; }
+.api-doc li { margin: 4px 0; }
+.api-main .api-doc a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: rgba(1, 30, 254, 0.25); }
+.api-main .api-doc a:hover { text-decoration-color: currentColor; }
+.api-main :not(pre) > code { padding: 2px 6px 1px; border-radius: 6px; background: rgba(42, 45, 49, 0.07); font: 0.86em var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.api-main a > code, .api-main a code { color: var(--navy); }
+.api-param { font: italic 0.9em var(--mono); }
+.api-none { color: var(--ink-3); font-style: italic; }
+.api-none::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--orange); vertical-align: 1px; }
+
+/* Pills: facts in a row */
+.api-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.api-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 3px; border: 2px solid var(--line); border-radius: 999px; background: var(--white); font: 600 13px/1.3 var(--mono); color: var(--ink-2); }
+.api-pill b { color: var(--ink); }
+.api-pill.api-warn { border-color: var(--orange); color: #a8411c; }
+
+/* Kind badges: the types in the logo's colours, members in white */
+.api-kb { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--white); color: var(--ink); font: 700 11px/1 var(--mono); }
+.api-kb.class, .api-kb.record { background: var(--blue); }
+.api-kb.struct { background: var(--purple); color: #fff; }
+.api-kb.interface { background: var(--green); }
+.api-kb.enum { background: var(--orange); }
+.api-kb.delegate { background: var(--paper); }
+
+/* Code */
+.api-code { position: relative; margin: 0 0 18px; }
+.api-code pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; font: 14px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-code pre.api-block { white-space: pre; overflow-wrap: normal; }
+.api-copy { position: absolute; top: 8px; right: 8px; min-height: 30px; padding: 2px 12px 0; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font: 700 13px/1 var(--font); box-shadow: 0 2px 0 var(--ink); cursor: pointer; opacity: 0; transition: opacity 0.15s; }
+.api-code:hover .api-copy, .api-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .api-copy { opacity: 1; } }
+
+/* A type's example: a dark card, as the hero's sample */
+.api-example { margin: 0 0 22px; max-width: 860px; }
+.api-example-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 8px; }
+.api-example-head b { font: 600 12px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.api-example-head small { font-size: 13.5px; color: var(--ink-3); }
+.api-example-head small code { font-size: 0.9em; }
+.api-example .api-doc { max-width: none; }
+.api-example .api-code pre { background: var(--night); color: #e6e8eb; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 0 5px 0 var(--ink); padding: 18px 20px 20px; font-size: 13.5px; line-height: 1.7; }
+.api-example .api-copy { border-color: #000; box-shadow: 0 2px 0 #000; }
+
+/* The facts under a type's title */
+.api-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 24px; margin: 18px 0 8px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; }
+.api-meta dt { font: 600 12px/1.9 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.api-meta dd { margin: 0; overflow-wrap: anywhere; }
+.api-chain { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.api-chain span + span::before { content: "→"; margin-right: 8px; color: var(--ink-3); }
+
+/* Tables */
+.api-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.api-main table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.api-main th { padding: 11px 14px 9px; background: var(--paper); border-bottom: 1px solid var(--line); text-align: left; font: 600 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.api-main td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.api-main tbody tr:last-child td { border-bottom: 0; }
+.api-main tbody tr:hover td { background: rgba(42, 45, 49, 0.025); }
+.api-main td.api-name { width: 34%; font: 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+.api-main td.api-name a { font-weight: 600; }
+.api-main td.api-name .api-kb { margin-right: 6px; vertical-align: -4px; }
+.api-args { display: block; margin-top: 2px; color: var(--ink-3); font-size: 12.5px; }
+.api-main td.api-comp { width: 22%; font-size: 14px; font-weight: 600; }
+.api-main td.api-comp small { display: block; font-weight: 400; color: var(--ink-3); }
+.api-flags { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 1px; }
+.api-flag { padding: 0 5px; border: 1.5px solid var(--line); border-radius: 5px; font: 600 11px/16px var(--mono); color: var(--ink-3); }
+.api-flag.api-ob { border-color: var(--orange); color: #a8411c; }
+
+/* The overview */
+.api-main h2.api-first { margin-top: 0; }
+.api-starts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.api-main .api-starts a { display: grid; align-content: start; gap: 8px; padding: 16px 18px 18px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); box-shadow: 0 4px 0 var(--ink); color: var(--ink); text-decoration: none; transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease); }
+.api-main .api-starts a:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--ink); }
+.api-starts b { display: flex; align-items: center; gap: 8px; font: 700 16px/1.2 var(--mono); }
+.api-starts a > span { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.api-note { margin: 18px 0 0; color: var(--ink-3); font-size: 14px; }
+
+/* The Alpaca functions: a pill per Grasshopper tab */
+.api-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.api-main .api-jump a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 4px; border: 2px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink-2); font: 700 14px/1.2 var(--font); text-decoration: none; }
+.api-main .api-jump a:hover { border-color: var(--ink); color: var(--ink); }
+.api-jump small { font: 600 12px/1 var(--mono); color: var(--ink-3); }
+
+/* A member: its overloads and parameters */
+.api-overload { margin: 0 0 8px; padding-top: 8px; }
+.api-overload + .api-overload { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.api-params { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--line); }
+.api-params li { display: grid; grid-template-columns: minmax(130px, 28%) minmax(0, 1fr); gap: 4px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.api-pn { font: 600 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+.api-pt { display: block; font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.api-pd { font-size: 15px; }
+.api-def { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--ink-3); }
+
+/* ---------- Narrow screens: the namespaces slide in ---------- */
+
+@media (max-width: 960px) {
+  .api-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .api-layout { grid-template-columns: minmax(0, 1fr); }
+  .api-menu { display: inline-flex; }
+  .api-side { position: fixed; z-index: 45; top: calc(var(--header-h) + var(--bar-h)); left: 0; bottom: 0; width: min(340px, 88vw); height: auto; border-right: 2px solid var(--ink); transform: translateX(-104%); transition: transform 0.22s var(--ease); }
+  .api-open .api-side { transform: none; box-shadow: 0 0 0 100vmax rgba(29, 31, 35, 0.35); }
+}
+@media (max-width: 640px) {
+  .api-menu span, .api-ver, .api-search kbd { display: none; }
+  .api-menu { padding: 0 11px; }
+  .api-main table { font-size: 14px; }
+  .api-main td.api-name { width: 44%; }
+  .api-params li { grid-template-columns: minmax(0, 1fr); }
+  .api-stack thead { display: none; }
+  .api-stack tr { display: grid; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .api-stack td { display: block; width: auto; padding: 2px 0; border: 0; }
+  .api-kind { margin-left: 0; margin-top: 8px; }
+  .api-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .api-meta dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .api-side, .api-main .api-starts a, .api-copy { transition: none; } }

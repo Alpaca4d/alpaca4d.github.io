@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference · Alpaca4d</title>
+  <meta name="description" content="The public API of Alpaca4d.Core, the .NET library under the Grasshopper plugin: every namespace, type and member, with its C# signature, parameters, defaults and summary.">
+  <meta name="author" content="Marco Pellegrino">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="API reference · Alpaca4d">
+  <meta property="og:description" content="Alpaca4d.Core for your own .NET programs: every type and member, and the Alpaca functions beside their components.">
+  <meta property="og:url" content="https://alpaca4d.github.io/api/">
+  <meta property="og:image" content="https://alpaca4d.github.io/assets/site/img/og.jpg">
+  <meta name="theme-color" content="#f4f4f4">
+  <link rel="icon" href="../assets/site/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/site/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/site/site.css?v=3">
+  <link rel="stylesheet" href="api.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<!-- The reference is drawn by api.js from api.json, which Alpaca4d's Tools/ApiDocs writes from the
+     code: write api.json again, and this page follows. Each type and member has an address after
+     the #, so a link to one keeps working. -->
+<body data-root="../" data-page="api" class="api">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+
+    <section class="page-hero canvas-grid api-hero" id="api-hero">
+      <div class="wrap api-hero-grid">
+        <div>
+          <span class="eyebrow">API reference</span>
+          <h1 class="display">Alpaca4d.Core<span class="dot">.</span></h1>
+          <p class="lead">The .NET library under the Grasshopper plugin, for your own programs and scripts. Every public namespace, type and member is here, with its C# signature and the summary written over it in the code. Core needs no Rhino: it runs on .NET Framework, Mono and .NET 8, and each Grasshopper component is a function of the <a href="#Alpaca4d-Alpaca">Alpaca</a> class, with the same inputs.</p>
+        </div>
+        <figure class="api-sample" id="api-sample" hidden>
+          <figcaption><i style="--c: var(--red)"></i><i style="--c: var(--orange)"></i><i style="--c: var(--green)"></i><span>C#</span></figcaption>
+          <pre></pre>
+        </figure>
+      </div>
+    </section>
+
+    <div class="api-bar">
+      <div class="api-bar-inner">
+        <button class="api-menu" id="api-menu" type="button" aria-expanded="false" aria-controls="api-side">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+          <span>Namespaces</span>
+        </button>
+        <div class="api-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+          <input id="api-q" type="search" placeholder="Search types, members and components" autocomplete="off" spellcheck="false" aria-label="Search types, members and components" aria-controls="api-results">
+          <kbd>/</kbd>
+          <div id="api-results" class="api-results" role="listbox" hidden></div>
+        </div>
+        <span class="api-ver" id="api-ver"></span>
+      </div>
+    </div>
+
+    <div class="api-layout">
+      <nav class="api-side" id="api-side" aria-label="Namespaces"></nav>
+      <div class="api-main" id="content" tabindex="-1">
+        <p class="api-loading" id="api-loading">Loading the reference…</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="../assets/site/site.js?v=2"></script>
+  <script src="api.js"></script>
+</body>
+</html>
