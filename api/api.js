@@ -9,8 +9,8 @@
   const KIND = { class: "class", record: "record", struct: "struct", interface: "interface", enum: "enum", delegate: "delegate", method: "method", ctor: "constructor", operator: "operator", property: "property", field: "field", value: "enum value", event: "event" };
   const SECTIONS = [["ctor", "Constructors"], ["property", "Properties"], ["method", "Methods"], ["operator", "Operators"], ["field", "Fields"], ["event", "Events"], ["value", "Values"]];
   const TYPE_GROUPS = [[["class", "record"], "Classes"], [["struct"], "Structs"], [["interface"], "Interfaces"], [["enum"], "Enums"], [["delegate"], "Delegates"]];
-  const FUNCTIONS = "T:Alpaca4d.Alpaca";
-  const STARTS = ["T:Alpaca4d.Alpaca", "T:Alpaca4d.Model", "T:Alpaca4d.Settings", "T:Alpaca4d.AlpacaException", "T:Alpaca4d.Geometry.Point3", "T:Alpaca4d.Geometry.Mesh3"];
+  const FUNCTIONS = "T:Alpaca4d.Components";
+  const STARTS = ["T:Alpaca4d.Components", "T:Alpaca4d.Model", "T:Alpaca4d.Settings", "T:Alpaca4d.AlpacaException", "T:Alpaca4d.Geometry.Point3", "T:Alpaca4d.Geometry.Mesh3"];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let meta = null, types = [];
@@ -131,14 +131,14 @@
   const kindLabel = (k) => `<span class="api-kind">${esc(KIND[k] || k)}</span>`;
 
   // A type's example, under its summary: what it is, in a few lines a program would write. Every
-  // example is written after using static Alpaca4d.Alpaca, and may take model and solved as given,
+  // example is written after using static Alpaca4d.Components, and may take model and solved as given,
   // as Alpaca4d.Test/DocExamples compiles and runs them.
   function example(nodes) {
     if (!nodes || !nodes.length) return "";
     const given = /\b(model|solved)\b/.test(text(nodes) + nodes.map((n) => n.pre || "").join(""))
       ? ", with <code>model</code>, an assembled model, and <code>solved</code>, the same model analysed" : "";
     return `<section class="api-example" aria-label="Example">
-        <div class="api-example-head"><b>Example</b><small>After <code>using static Alpaca4d.Alpaca;</code>${given}.</small></div>
+        <div class="api-example-head"><b>Example</b><small>After <code>using static Alpaca4d.Components;</code>${given}.</small></div>
         <div class="api-doc">${doc(nodes)}</div>
       </section>`;
   }
@@ -260,7 +260,7 @@
     return head + sections + (nested.length ? `<h2>Nested types</h2>${table(["Name", "Description"], typeRows(nested))}` : "") + inherited(t);
   }
 
-  // The Alpaca class: its functions by Grasshopper tab, in the order they are written, beside their components.
+  // The Components class: its functions by Grasshopper tab, in the order they are written, beside their components.
   function functionsTables(t) {
     const groups = meta.groups.map((title, i) => ({ title, id: "api-g" + i, list: t.members.filter((m) => m.group === i) }));
     const rest = t.members.filter((m) => m.group === undefined);
@@ -333,7 +333,7 @@
     if (ns) expanded.add(ns);
     const fn = byId.get(FUNCTIONS);
     let html = `<a href="#" class="${current ? "" : "on"}">Overview</a>`;
-    if (fn) html += `<a href="#${esc(fn.route)}" class="${current === fn.route ? "on" : ""}">${badge("class")}Functions (Alpaca)</a>`;
+    if (fn) html += `<a href="#${esc(fn.route)}" class="${current === fn.route ? "on" : ""}">${badge("class")}Components</a>`;
     html += "<h2>Namespaces</h2>";
     for (const n of meta.namespaces) {
       const list = typesIn(n.name), open = expanded.has(n.name);
@@ -452,7 +452,7 @@
     }
     buildIndex();
     $("api-ver").textContent = `Alpaca4d.Core ${meta.version}`;
-    // The hero's sample: the code in the Alpaca class's own summary.
+    // The hero's sample: the code in the Components class's own summary.
     const fn = byId.get(FUNCTIONS);
     const sample = fn && fn.doc && fn.doc.summary ? fn.doc.summary.find((n) => n.pre !== undefined) : null;
     if (sample) {
