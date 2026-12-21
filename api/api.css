@@ -113,6 +113,17 @@ html { scroll-padding-top: calc(var(--header-h) + 66px + 20px); }
 .api-code:hover .api-copy, .api-copy:focus-visible { opacity: 1; }
 @media (hover: none) { .api-copy { opacity: 1; } }
 
+/* C# colours: the site's palette, darkened on paper and lightened on the dark cards */
+.api-code pre { --cs-kw: #8a2cc4; --cs-ty: #1d5fcc; --cs-fn: #b2441a; --cs-st: #567000; --cs-nu: #c2141b; --cs-co: #666b74; --cs-pa: #3a46c8; }
+.api-sample pre, .api-example .api-code pre { --cs-kw: #c690f2; --cs-ty: #74aaff; --cs-fn: #f0915f; --cs-st: #afc930; --cs-nu: #ff7a7a; --cs-co: #858b94; --cs-pa: #a9b3ff; }
+.cs-kw { color: var(--cs-kw); }
+.cs-ty { color: var(--cs-ty); }
+.cs-fn { color: var(--cs-fn); }
+.cs-st { color: var(--cs-st); }
+.cs-nu { color: var(--cs-nu); }
+.cs-co { color: var(--cs-co); font-style: italic; }
+.cs-pa { color: var(--cs-pa); }
+
 /* A type's example: a dark card, as the hero's sample */
 .api-example { margin: 0 0 22px; max-width: 860px; }
 .api-example-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 8px; }

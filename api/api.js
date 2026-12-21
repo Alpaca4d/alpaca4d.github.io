@@ -27,6 +27,47 @@
   const text = (list) => (list || []).map((n) => (typeof n === "string" ? n : n.t || n.c || n.p || (n.b ? text(n.b) : ""))).join("");
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
   const none = '<span class="api-none">No summary</span>';
+  // C# coloured as an editor colours it: comments, strings, numbers, keywords, types, calls and named
+  // arguments. A word is a type after new, or when it names a type of the reference or of .NET and is
+  // not called; it is an argument's name when a colon follows it inside a call.
+  const KEYWORDS = new Set(("abstract as async await base bool break byte case catch char checked class const continue decimal default " +
+    "delegate do double dynamic else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int " +
+    "interface internal is lock long nameof namespace new null object operator out override params private protected public readonly record " +
+    "ref return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe " +
+    "ushort using var virtual void volatile when where while yield").split(" "));
+  const typeNames = new Set(["Action", "Array", "Console", "CultureInfo", "DateTime", "Dictionary", "Directory", "Enumerable", "Exception",
+    "File", "Func", "Guid", "HashSet", "ICollection", "IEnumerable", "IList", "IReadOnlyList", "List", "Math", "Path", "String",
+    "StringBuilder", "Task", "TimeSpan", "Tuple"]);
+  const CS = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@"(?:[^"]|"")*"|\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)+')|(\b0x[\da-fA-F_]+\b|\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[fFdDmMuUlL]?\b)|(@?[A-Za-z_]\w*)/g;
+  const CALLED = /\s*\(/y, NAMED = /\s*:(?!:)/y;
+  const span = (cls, html) => `<span class="cs-${cls}">${html}</span>`;
+  function cs(src) {
+    let out = "", at = 0, prev = "";
+    for (const m of src.matchAll(CS)) {
+      const gap = src.slice(at, m.index);
+      out += esc(gap);
+      if (/\S/.test(gap)) prev = "";
+      at = m.index + m[0].length;
+      const w = m[0];
+      if (m[1]) { out += span("co", esc(w)); continue; }
+      if (m[2]) { out += span("st", esc(w)); continue; }
+      if (m[3]) { out += span("nu", esc(w)); continue; }
+      CALLED.lastIndex = at;
+      const called = CALLED.test(src), member = /\.$/.test(gap);
+      NAMED.lastIndex = at;
+      if (KEYWORDS.has(w)) out += span("kw", w);
+      else if (/[(,]\s*$/.test(gap) && NAMED.test(src)) out += span("pa", w);
+      else if (prev === "new" || (!called && !member && typeNames.has(w))) out += span("ty", w);
+      else if (called) out += span("fn", w);
+      else out += w;
+      prev = w;
+    }
+    return out + esc(src.slice(at));
+  }
+  // A signature in a code block: its words coloured, its types linked.
+  const typeRef = (t) => link(t.r, span("ty", esc(t.t)));
+  const sigCode = (tokens) => (tokens || []).map((t) => (typeof t === "string" ? cs(t) : typeRef(t))).join("");
+
   // A block of several lines scrolls sideways; a one-line signature wraps.
   const codeBlock = (html, block) => `<div class="api-code"><pre${block || html.includes("\n") ? ' class="api-block"' : ""}>${html}</pre><button class="api-copy" type="button">Copy</button></div>`;
 
@@ -46,7 +87,7 @@
     const flush = () => { if (run.trim()) html += flat ? run : `<p>${run}</p>`; run = ""; };
     for (const n of list) {
       if (typeof n === "string") { run += esc(n); continue; }
-      if (n.pre !== undefined) { flush(); html += codeBlock(esc(n.pre), true); continue; }
+      if (n.pre !== undefined) { flush(); html += codeBlock(cs(n.pre), true); continue; }
       if (n.para) { flush(); html += flat ? " " + doc(n.para, true) : `<p>${doc(n.para, true)}</p>`; continue; }
       if (n.ul || n.ol) {
         flush();
@@ -62,10 +103,10 @@
 
   // A long signature with a parameter a line, as an IDE shows it.
   function pretty(tokens, kind) {
-    if (plain(tokens).length <= 84 || kind === "operator") return sig(tokens);
+    if (plain(tokens).length <= 84 || kind === "operator") return sigCode(tokens);
     let depth = 0, quoted = false, out = "";
     for (const t of tokens) {
-      if (typeof t !== "string") { out += link(t.r, esc(t.t)); continue; }
+      if (typeof t !== "string") { out += typeRef(t); continue; }
       let s = "";
       for (const ch of t) {
         if (quoted) { s += ch; if (ch === '"') quoted = false; continue; }
@@ -77,7 +118,7 @@
         if (ch === "," && depth === 1) { s += ",\n   "; continue; }
         s += ch;
       }
-      out += esc(s);
+      out += cs(s);
     }
     return out;
   }
@@ -178,7 +219,7 @@
       ${t.obsolete ? `<div class="api-pills"><span class="api-pill api-warn">Obsolete: ${esc(t.obsolete)}</span></div>` : ""}
       <div class="api-doc api-intro">${t.doc && t.doc.summary ? doc(t.doc.summary) : none}</div>
       ${example(t.doc && t.doc.example)}
-      ${codeBlock(sig(t.decl))}
+      ${codeBlock(sigCode(t.decl))}
       <dl class="api-meta">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       ${t.doc && t.doc.remarks ? `<h2>Remarks</h2><div class="api-doc">${doc(t.doc.remarks)}</div>` : ""}
 `;
@@ -369,6 +410,7 @@
     for (const t of types) {
       byRoute.set(t.route, { kind: "type", t });
       byId.set(t.id, t);
+      typeNames.add(t.name.split(".").pop());
       for (const m of t.members || []) {
         const hit = byRoute.get(m.route);
         if (hit && hit.kind === "member") hit.ms.push(m);
@@ -390,7 +432,7 @@
     const fn = byId.get(FUNCTIONS);
     const sample = fn && fn.doc && fn.doc.summary ? fn.doc.summary.find((n) => n.pre !== undefined) : null;
     if (sample) {
-      $("api-sample").querySelector("pre").textContent = sample.pre;
+      $("api-sample").querySelector("pre").innerHTML = cs(sample.pre);
       $("api-sample").hidden = false;
     }
   }
