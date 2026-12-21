@@ -133,7 +133,7 @@
   * [Principal Stress Lines](basics/visualisation/principal-stress-lines.md)
   * [Shell Section](basics/visualisation/shell-section.md)
   * [Legend](basics/visualisation/legend.md)
-  * [Colors](basics/visualisation/colors.md)
+  * [Colours](basics/visualisation/colours.md)
 * [📈 Moment Curvature](basics/moment-curvature/README.md)
   * [Concrete](basics/moment-curvature/concrete.md)
   * [Steel](basics/moment-curvature/steel.md)

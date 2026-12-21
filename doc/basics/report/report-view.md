@@ -47,7 +47,7 @@ What is drawn is picked from the **Model** menu, and in a frame under each, what
 | Name | Nick | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | Step | `Step` | Integer | *the last* | The recorded step to draw, from 0: left empty, the last, with the loads all on. |
-| Colours | `Colours` | Colour (list) | *Model View's* | The gradient, low to high: the [Colors](../visualisation/colors.md) component's, for one. |
+| Colours | `Colours` | Colour (list) | *Model View's* | The gradient, low to high: the [Colours](../visualisation/colours.md) component's, for one. |
 | Range | `Range` | Domain | *what is drawn* | The values the gradient spans, in the unit drawn. |
 | Caption | `Caption` | Text | *the result and the component* | Written under each picture: `{result}`, `{component}` and `{unit}` take what it draws. Left empty, `{result}: {component} [{unit}]`, as `Beam forces: Mz [kN·m]`. |
 

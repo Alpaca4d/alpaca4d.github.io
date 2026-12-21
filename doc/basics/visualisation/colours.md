@@ -1,12 +1,15 @@
-# Colors
+# Colours
 
 Eighteen ready-made colour gradients, for the contour components.
 
 ## 🔧 Grasshopper component
 
-`Colors (Alpaca4d)` — **Alpaca4d ▸ 09_Visualisation**
+`Colours (Alpaca4d)` — **Alpaca4d ▸ 09_Visualisation**
 
 <figure><img src="../../.gitbook/assets/components/colors.png" alt="Colors component" width="303"><figcaption></figcaption></figure>
+
+`Colors (Alpaca4d)` — **Alpaca4d ▸ 09_Visualisation** is its name up to 0.12, spelt as in American
+English. Definitions saved then open with this component, their wires kept.
 
 ### Inputs
 
@@ -30,7 +33,7 @@ Eighteen ready-made colour gradients, for the contour components.
 
 | Name | Nick | Type | Description |
 | --- | --- | --- | --- |
-| Colors | `Colors` | Colour (list) | The gradient, for the **Colors** input of any contour component or of [Legend](legend.md). |
+| Colours | `Colours` | Colour (list) | The gradient, as an ordered list of colours from its low end to its high, for the **Colours** input of [Model View](model-view.md) or of [Legend](legend.md). |
 
 ## 📈 When to use it
 
@@ -38,7 +41,7 @@ Eighteen ready-made colour gradients, for the contour components.
 [Model View](model-view.md) or [Legend](legend.md), and the default *Turbo* is not the right map for the
 data.
 
-**Do not use it when** the default is fine — leave **Colors** empty on those components and
+**Do not use it when** the default is fine — leave **Colours** empty on those components and
 they use *Turbo* on their own.
 
 ## 💡 Choosing one

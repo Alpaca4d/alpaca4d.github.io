@@ -12,7 +12,7 @@ make a figure for a report.
   [Natural Vibration](../../basics/analysis/natural-vibration.md) or
   [Linear Buckling](../../basics/analysis/linear-buckling.md).
 - [Model View](../../basics/visualisation/model-view.md) and [Legend](../../basics/visualisation/legend.md),
-  from **Alpaca4d ▸ 09_Visualisation**, and [Colors](../../basics/visualisation/colors.md) for a
+  from **Alpaca4d ▸ 09_Visualisation**, and [Colours](../../basics/visualisation/colours.md) for a
   gradient other than Turbo.
 
 ## Steps
@@ -55,4 +55,4 @@ min to that max.
 
 - [Model View](../../basics/visualisation/model-view.md#results-menu) — every result, its components and units
 - [Legend](../../basics/visualisation/legend.md) — position, scale and several legends
-- [Colors](../../basics/visualisation/colors.md) — the eighteen gradients, and which to choose
+- [Colours](../../basics/visualisation/colours.md) — the eighteen gradients, and which to choose

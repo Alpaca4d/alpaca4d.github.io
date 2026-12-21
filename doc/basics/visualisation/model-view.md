@@ -20,7 +20,7 @@ over either, so a model and its results are checked from one component.
 | AlpacaModel | `AlpacaModel` | Model | — | The model to draw: from [Assemble](../assemble.md) to see it on its own, or from [Run Analysis](../analysis/run-analysis.md), [Natural Vibration](../analysis/natural-vibration.md) or [Linear Buckling](../analysis/linear-buckling.md) to see its results as well. The results are read from the recorder file the analysed model points at. |
 | Step | `Step` | Integer | `0` | Which recorded step to draw, or which mode after a natural vibration or buckling analysis. |
 | ElementId | `ElementId` | Text (list) | *(empty)* | Only these elements: ElementIds (`MyBeam_3`), wildcards (`MyBeam*`, `Col_?`), tags (`47`) or `regex:^Col`, mixed freely. Empty draws them all. What is left out is greyed rather than hidden, so what you are looking at stays in the model around it. |
-| Colors | `Colors` | Colour (list) | Turbo | The gradient to colour the results with, from the low end to the high. Connect [Colors](colors.md) for a ready-made one. With **Iso-surfaces** on, each colour is one band of values. Beam force diagrams ignore it and use the colour that belongs to the force. |
+| Colors | `Colors` | Colour (list) | Turbo | The gradient to colour the results with, from the low end to the high. Connect [Colours](colours.md) for a ready-made one. With **Iso-surfaces** on, each colour is one band of values. Beam force diagrams ignore it and use the colour that belongs to the force. |
 | Range | `Range` | Domain (list) | *(empty)* | The range each gradient is stretched over, in the unit picked for its result: one per result ticked, in the order of the **Results** menu, *Beam forces* left out as it has no gradient. A result given none fits what is drawn, which makes two steps impossible to compare: set it to compare them. |
 | LoadPattern | `LP` | Text / Integer / LoadPattern | *all* | Draw the loads of one pattern only: its **Name** (`Dead`), its Id, or the [Load Pattern](../loads/load-pattern.md) itself. Leave empty to draw all of them. A name is matched whatever its case, and before an Id, so a pattern named `2` is found by its name; patterns that share a name are drawn together. A name or Id that no pattern has draws no loads, with a warning listing the patterns there are. It sits in the **Loads** menu. |
 | Combination | `Combination` | Text | *the first* | For a model that holds [load combinations](../loads/load-combination.md), from Run Analysis: which to draw, by its name, `ULS 2`, or its place from 0. A Number Slider works for the place. Left empty, the first combination that solved, and a remark says so. Its loads are drawn as it applies them, each pattern scaled. |
@@ -426,7 +426,7 @@ bands meet in a sharp edge across the elements rather than blending into each ot
 like a contour map: which parts are over a value, and where the boundary runs, is plain at a
 glance.
 
-- **The number of bands is the number of colours.** [Colors](colors.md) gives ten; give
+- **The number of bands is the number of colours.** [Colours](colours.md) gives ten; give
   **Colors** a list of your own for more or fewer.
 - **Range** sets the bands as it sets the gradient: give it `0 to 10` with ten colours and each
   band is one unit wide.
