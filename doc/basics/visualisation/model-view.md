@@ -20,7 +20,7 @@ over either, so a model and its results are checked from one component.
 | AlpacaModel | `AlpacaModel` | Model | — | The model to draw: from [Assemble](../assemble.md) to see it on its own, or from [Run Analysis](../analysis/run-analysis.md), [Natural Vibration](../analysis/natural-vibration.md) or [Linear Buckling](../analysis/linear-buckling.md) to see its results as well. The results are read from the recorder file the analysed model points at. |
 | Step | `Step` | Integer | `0` | Which recorded step to draw, or which mode after a natural vibration or buckling analysis. |
 | ElementId | `ElementId` | Text (list) | *(empty)* | Only these elements: ElementIds (`MyBeam_3`), wildcards (`MyBeam*`, `Col_?`), tags (`47`) or `regex:^Col`, mixed freely. Empty draws them all. What is left out is greyed rather than hidden, so what you are looking at stays in the model around it. |
-| Colors | `Colors` | Colour (list) | Turbo | The gradient to colour the results with, from the low end to the high. Connect [Colours](colours.md) for a ready-made one. With **Iso-surfaces** on, each colour is one band of values. Beam force diagrams ignore it and use the colour that belongs to the force. |
+| Colours | `Colours` | Colour (list) | Turbo | The gradient to colour the results with, from the low end to the high. Connect [Colours](colours.md) for a ready-made one. With **Iso-surfaces** on, each colour is one band of values. Beam force diagrams ignore it and use the colour that belongs to the force. |
 | Range | `Range` | Domain (list) | *(empty)* | The range each gradient is stretched over, in the unit picked for its result: one per result ticked, in the order of the **Results** menu, *Beam forces* left out as it has no gradient. A result given none fits what is drawn, which makes two steps impossible to compare: set it to compare them. |
 | LoadPattern | `LP` | Text / Integer / LoadPattern | *all* | Draw the loads of one pattern only: its **Name** (`Dead`), its Id, or the [Load Pattern](../loads/load-pattern.md) itself. Leave empty to draw all of them. A name is matched whatever its case, and before an Id, so a pattern named `2` is found by its name; patterns that share a name are drawn together. A name or Id that no pattern has draws no loads, with a warning listing the patterns there are. It sits in the **Loads** menu. |
 | Combination | `Combination` | Text | *the first* | For a model that holds [load combinations](../loads/load-combination.md), from Run Analysis: which to draw, by its name, `ULS 2`, or its place from 0. A Number Slider works for the place. Left empty, the first combination that solved, and a remark says so. Its loads are drawn as it applies them, each pattern scaled. |
@@ -32,8 +32,8 @@ over either, so a model and its results are checked from one component.
 | AlpacaModel | `AlpacaModel` | Model | The model, passed through so the component can sit inline. |
 | Geometry | `Geometry` | Geometry (list) | What is drawn, as geometry: the elements and the results on them as coloured meshes, beams drawn as lines as lines, force diagrams, and reaction dots, as balls, or arrows. See [A copy beside the model](#a-copy-beside-the-model). |
 | Info | `Info` | Text (list) | What is drawn, a line per result, with the unit it is in and the range it spans — `Displacement - Uz [mm], step 0, min -12.3, max 0` — or `Model - coloured by Section` with no result ticked, or the buckling length drawn. |
-| Values | `Values` | Number (tree) | The value each colour stands for, one per colour of **Colors**, from the low end to the high — over **Range** when it is set — in the unit picked for the result. A branch per result ticked, in the order of the **Results** menu, *Beam forces* left out. With **Iso-surfaces** on, the edges of the bands instead, one more than there are colours. Feed it to the **Values** input of [Legend](legend.md). Empty with no result, unless the buckling lengths colour the model. |
-| Colors | `Colors` | Colour (tree) | The gradient used, a branch for each branch of **Values**. Feed it to the **Colors** input of Legend, so the legends and the model agree. |
+| Values | `Values` | Number (tree) | The value each colour stands for, one per colour of **Colours**, from the low end to the high — over **Range** when it is set — in the unit picked for the result. A branch per result ticked, in the order of the **Results** menu, *Beam forces* left out. With **Iso-surfaces** on, the edges of the bands instead, one more than there are colours. Feed it to the **Values** input of [Legend](legend.md). Empty with no result, unless the buckling lengths colour the model. |
+| Colours | `Colours` | Colour (tree) | The gradient used, a branch for each branch of **Values**. Feed it to the **Colours** input of Legend, so the legends and the model agree. |
 
 ### Results menu
 
@@ -182,7 +182,7 @@ out from the model where you give none, drawn on it. They need no analysis.
 
 | Control | Effect |
 | --- | --- |
-| Buckling lengths | Off by default. Colours each beam by its length on the **Colors** gradient, with **Values** and **Colors** for a [Legend](legend.md) and **Info** saying which. Marks each point a member is held at: orange where the structure holds it, purple where a beam it sits on carries it. Writes each piece's length at its middle, `4 = 2 × 2` for a cantilever or a swaying storey. With a result ticked, the result colours the model and the marks and lengths go over it. |
+| Buckling lengths | Off by default. Colours each beam by its length on the **Colours** gradient, with **Values** and **Colours** for a [Legend](legend.md) and **Info** saying which. Marks each point a member is held at: orange where the structure holds it, purple where a beam it sits on carries it. Writes each piece's length at its middle, `4 = 2 × 2` for a cantilever or a swaying storey. With a result ticked, the result colours the model and the marks and lengths go over it. |
 | Length | `About y`, `About z` or `Lateral-torsional`: which length to draw. About *y* is held by restraints along local *z*, about *z* by those along local *y*. |
 
 Ticking **Show values**, or anything in the **Elements**, **Loads** and **Supports** menus but
@@ -275,7 +275,7 @@ Connect the analysed model from [Run Analysis](../analysis/run-analysis.md) or
 **Results** menu on the component body. After a natural vibration analysis, **Step** selects
 the mode.
 
-Feed its **Values** and **Colors** outputs to [Legend](legend.md), so the scale matches what is
+Feed its **Values** and **Colours** outputs to [Legend](legend.md), so the scale matches what is
 drawn. **Values** follows **Range**, so the legend matches with or without one.
 
 *Beam stresses* colours each beam along its length by any output of
@@ -320,7 +320,7 @@ their stress, with the reactions at the supports, from one component.
   whatever does.
 - Each result has a gradient of its own, fitted to the elements it colours, in its own unit.
 - **Info** has a line per result, in the order of the menu, and one per force ticked under *Beam forces*.
-- **Values** and **Colors** have a branch per result coloured by the gradient — every one but
+- **Values** and **Colours** have a branch per result coloured by the gradient — every one but
   *Beam forces* — in the order of the menu. Wire both into one [Legend](legend.md) and it draws a
   legend per branch, side by side; give its **Title** a title per result, in the same order.
 - **Range** takes an interval per result coloured by the gradient, in the same order. A result
@@ -420,14 +420,14 @@ own colour at the other end of the legend.
 ### Iso-surfaces
 
 With **Iso-surfaces** ticked, the range is cut into as many equal bands as there are colours in
-**Colors**, and everything in a band is drawn in that band's colour, flat. Where the value
+**Colours**, and everything in a band is drawn in that band's colour, flat. Where the value
 crosses from one band into the next, the element is cut along the line where it does, so the
 bands meet in a sharp edge across the elements rather than blending into each other. It reads
 like a contour map: which parts are over a value, and where the boundary runs, is plain at a
 glance.
 
 - **The number of bands is the number of colours.** [Colours](colours.md) gives ten; give
-  **Colors** a list of your own for more or fewer.
+  **Colours** a list of your own for more or fewer.
 - **Range** sets the bands as it sets the gradient: give it `0 to 10` with ten colours and each
   band is one unit wide.
 - Anything below the range is in the first band, and anything above it in the last.
@@ -449,7 +449,7 @@ settings and wires:
 | You used | It becomes |
 | --- | --- |
 | Model View, before it drew results | No result ticked, with every toggle, size and **Colour by** as they were, but **Load Scale**, which was metres of arrow per kN and starts again at `1`. **LP** goes to **LoadPattern** and **ElemIds** to **ElementId**, which takes an element tag as before — but the elements it leaves out are now greyed rather than hidden. **Show Constraints**, which drew nothing, is gone. |
-| View Results_WIP | The result it drew, ticked alone, with the component, unit, layer and display settings it had; its diagram scale sizes both the diagrams and the arrows. **End Releases** is off. Its five inputs are the new one's first five, and **Info**, **Values** and **Colors** keep their wires. |
+| View Results_WIP | The result it drew, ticked alone, with the component, unit, layer and display settings it had; its diagram scale sizes both the diagrams and the arrows. **End Releases** is off. Its five inputs are the new one's first five, and **Info**, **Values** and **Colours** keep their wires. |
 
 The separate view components before those are hidden too:
 

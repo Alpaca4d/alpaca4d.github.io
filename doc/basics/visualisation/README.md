@@ -28,7 +28,7 @@ read the answer.
 
 [Model View](model-view.md) has two inputs for this:
 
-- **Colors** — a list of colours forming the gradient. Leave it empty for the default
+- **Colours** — a list of colours forming the gradient. Leave it empty for the default
   (*Turbo*), or feed it from [Colours](colours.md).
 - **Range** — a domain fixing the values the gradient spans. Leave it empty and each
   view scales to its own min and max, which means **two views of the same model are not

@@ -22,9 +22,9 @@ make a figure for a report.
 2. In the **Results** menu, tick the result to draw, such as *Displacement*. Under it, pick its
    **Component**, such as `Uz`, and its **Unit**, such as `mm`. Tick **Deformed shape** to draw it on
    the deformed model.
-3. Wire the **Values** output of Model View into the **Values** input of Legend, and **Colors** into
-   **Colors**. Type the quantity and its unit into **Title**: `Uz [mm]`.
-4. For another gradient, wire Colors into the **Colors** input of Model View and set its
+3. Wire the **Values** output of Model View into the **Values** input of Legend, and **Colours** into
+   **Colours**. Type the quantity and its unit into **Title**: `Uz [mm]`.
+4. For another gradient, wire [Colours](../../basics/visualisation/colours.md) into the **Colours** input of Model View and set its
    **GradientIndex**:
    `1`, Viridis, for a quantity running from nothing to a maximum, `7`, Coolwarm, for one that
    changes sign. The legend follows through the wires of step 3.
@@ -41,14 +41,14 @@ min to that max.
 
 ## Good to know
 
-- Tick several results and they are drawn together. **Values** and **Colors** then have a branch per
+- Tick several results and they are drawn together. **Values** and **Colours** then have a branch per
   result, and one Legend draws a legend for each, side by side. Give **Title** a title per result,
   in the order of the Results menu.
-- *Beam forces* has no gradient: its diagrams have colours of their own, it ignores **Colors**, and
+- *Beam forces* has no gradient: its diagrams have colours of their own, it ignores **Colours**, and
   it has no branch in **Values** and no interval in **Range**.
 - **Iso-surfaces** colours in bands, one per colour. The legend then writes the band edges between
   its swatches.
-- Legend does not read Model View. Fed from anywhere else, give it the same **Colors**, and the two
+- Legend does not read Model View. Fed from anywhere else, give it the same **Colours**, and the two
   ends of the **Range** as its **Values**.
 
 ## See also
