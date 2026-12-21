@@ -143,6 +143,29 @@
       </section>`;
   }
 
+  // A function's call with every input named: those it needs as the reader's own variables (myLoads),
+  // the optional ones at their defaults. What it gives back is named after the function, or model.
+  // An input whose type tells one overload from another is the reader's too: null would not choose.
+  // An input named as a keyword is written with @ (@checked); contextual keywords need none.
+  const CONTEXTUAL = new Set("async await dynamic get init nameof record set var when where yield".split(" "));
+  const argName = (n) => (KEYWORDS.has(n) && !CONTEXTUAL.has(n) ? "@" + n : n);
+  const camel = (s) => s.replace(/^[A-Z]+(?=[A-Z][a-z])|^[A-Z]+(?![a-z])|^[A-Z]/, (x) => x.toLowerCase());
+  function callOf(m, overloads) {
+    const returns = plain(m.returns);
+    const head = (returns && returns !== "void" ? `var ${returns === "Model" ? "model" : camel(m.name)} = ` : "") + m.name + "(";
+    const ps = m.params || [];
+    const chooses = (p) => (overloads || []).some((o) => o !== m && (o.params || []).some((q) => q.name === p.name && plain(q.type) !== plain(p.type)));
+    const arg = (p) => (p.default !== undefined && !chooses(p) ? p.default : "my" + p.name[0].toUpperCase() + p.name.slice(1));
+    const one = head + ps.map((p) => `${argName(p.name)}: ${arg(p)}`).join(", ") + ");";
+    if (ps.length <= 1 && one.length <= 72) return one;
+    const width = Math.max(...ps.map((p) => argName(p.name).length)) + 1;
+    return head + "\n" + ps.map((p) => `    ${(argName(p.name) + ":").padEnd(width)} ${arg(p)}`).join(",\n") + ");";
+  }
+  const call = (m, overloads) => `<section class="api-example api-call" aria-label="Call">
+        <div class="api-example-head"><b>Call</b><small>Every input by name: yours where it needs one, the default where it has one.</small></div>
+        ${codeBlock(cs(callOf(m, overloads)), true)}
+      </section>`;
+
   function flags(t, m) {
     const list = [];
     if (m.static && !t.static && m.kind !== "operator" && m.kind !== "value") list.push('<span class="api-flag" title="static">static</span>');
@@ -288,6 +311,7 @@
           ${m.obsolete ? `<div class="api-pills"><span class="api-pill api-warn">Obsolete: ${esc(m.obsolete)}</span></div>` : ""}
           <div class="api-doc">${d.summary ? doc(d.summary) : none}</div>
           ${codeBlock(pretty(m.sig, m.kind))}
+          ${t.id === FUNCTIONS && m.kind === "method" ? call(m, ms) : ""}
           ${params}${returns}${exceptions}
           ${d.remarks ? `<h3>Remarks</h3><div class="api-doc">${doc(d.remarks)}</div>` : ""}
           ${d.example ? `<h3>Example</h3><div class="api-doc">${doc(d.example)}</div>` : ""}
