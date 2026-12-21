@@ -34,6 +34,7 @@ a [Pushover Analysis](../analysis/pushover.md). See [On a beam](fiber-section.md
 | [Layer Fiber](layer.md) | `Layer Fiber` | A row of equally spaced fibres along a curve. |
 | [Patch](patch.md) | `Patch` | An area filled with fibres, one per mesh face. |
 | [Fiber Section](fiber-section.md) | `FiberSection` | Collects points, layers and patches into a section. |
+| [Fiber Section from Concrete](fiber-section-from-concrete.md) | `FiberFromConcrete` | Turns a Reinforced Concrete Section into a fibre section, with EN 1992-1-1's laws. |
 
 **Analysis**
 
@@ -88,3 +89,13 @@ ReinforcingSteel ──► Layer Fiber ─┘                            └─�
 4. Push it with [Moment Curvature](moment-curvature.md).
 5. Or sweep its [Interaction Domain](interaction-domain.md), check design forces against it with
    [Domain Check](domain-check.md), and draw it with the [views](domain-views.md).
+
+A reinforced concrete rectangle, circle or T needs none of the first three steps:
+
+```
+Reinforced Concrete Section ──► Fiber Section from Concrete ──► Moment Curvature
+```
+
+[Fiber Section from Concrete](fiber-section-from-concrete.md) cuts the
+[section](../sections/concrete-section.md)'s concrete into fibres, makes each bar one, and gives
+them EN 1992-1-1's laws: at design strengths for its domain, at mean ones for its moment-curvature.

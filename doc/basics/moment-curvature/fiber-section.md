@@ -97,6 +97,9 @@ along its length: it cracks, yields and softens where they do. That is the beam 
 
 - The beam stays elastic → an [elastic section](../sections/README.md) is quicker to solve and
   gives Beam Stresses its shape.
+- The section is a reinforced concrete rectangle, circle or T →
+  [Fiber Section from Concrete](fiber-section-from-concrete.md) makes it from a
+  [Reinforced Concrete Section](../sections/concrete-section.md), its laws and all.
 
 {% hint style="info" %}
 **GJ is a fixed elastic number.** A fibre section integrates axial and bending response from

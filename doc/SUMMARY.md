@@ -142,6 +142,7 @@
   * [Layer Fiber](basics/moment-curvature/layer.md)
   * [Patch](basics/moment-curvature/patch.md)
   * [Fiber Section](basics/moment-curvature/fiber-section.md)
+  * [Fiber Section from Concrete](basics/moment-curvature/fiber-section-from-concrete.md)
   * [Moment Curvature](basics/moment-curvature/moment-curvature.md)
   * [Moment Curvature Diagram](basics/moment-curvature/moment-curvature-diagram.md)
   * [Fiber Stress Strain](basics/moment-curvature/fiber-stress-strain.md)

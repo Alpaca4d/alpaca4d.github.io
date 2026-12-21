@@ -104,7 +104,8 @@ its column check: the buckling length, the end moments, where along the member e
 **Do not use it when**
 
 - The section should crack and yield in the analysis — Pushover, Moment Curvature, Interaction
-  Domain → [Fiber Section](../moment-curvature/fiber-section.md).
+  Domain → turn it into a fibre section with
+  [Fiber Section from Concrete](../moment-curvature/fiber-section-from-concrete.md).
 - The member is a slab or a wall → a [shell section](README.md).
 
 ## Example
