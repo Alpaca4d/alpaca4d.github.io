@@ -47,7 +47,7 @@ component for to a model built with it.
   Run Analysis warns if there are any.
 - Custom Code does not show in [Model View](../../basics/visualisation/model-view.md). To see an
   OpenSees model in Grasshopper, read its deck with
-  [Deserialise](../../basics/utility/deserialise.md), which skips what Alpaca4d does not model.
+  [Deserialize](../../basics/utility/deserialize.md), which skips what Alpaca4d does not model.
 
 ## See also
 

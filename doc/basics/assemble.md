@@ -39,7 +39,7 @@ resolved **geometrically**.
 through Assemble exactly once; there is no other route to an `AlpacaModel`.
 
 **Do not use it when** the model already exists as an OpenSees deck →
-[Deserialise](utility/deserialise.md) assembles one directly from a `.tcl` file.
+[Deserialize](utility/deserialize.md) assembles one directly from a `.tcl` file.
 
 ## 💡 Tolerance is the setting that matters
 

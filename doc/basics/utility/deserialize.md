@@ -1,4 +1,4 @@
-# Deserialise
+# Deserialize
 
 Reads an OpenSees `.tcl` deck back into an Alpaca4d model — the reverse of
 [Serialize](serialize.md). The result behaves like a model from
@@ -6,9 +6,12 @@ Reads an OpenSees `.tcl` deck back into an Alpaca4d model — the reverse of
 
 ## 🔧 Grasshopper component
 
-`Deserialise (Alpaca4d)` — **Alpaca4d ▸ 10_Utility**
+`Deserialize (Alpaca4d)` — **Alpaca4d ▸ 10_Utility**
 
 <figure><img src="../../.gitbook/assets/components/deserialise.png" alt="Deserialize component" width="438"><figcaption></figcaption></figure>
+
+`Deserialise (Alpaca4d)` — **Alpaca4d ▸ 10_Utility** is its name up to 0.12, spelt with an s.
+Definitions saved then open with this component, their wires kept.
 
 ### Inputs
 

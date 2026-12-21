@@ -79,7 +79,7 @@ It also leaves the choice of OpenSees to you:
 The `.tcl` deck is plain text in OpenSees's own documented format. You can read it to see exactly
 what was solved, keep it with the project, or run it with any OpenSees build, without Alpaca4d.
 [Serialize](../basics/utility/serialize.md) writes the model part of the deck without running it,
-and [Deserialise](../basics/utility/deserialise.md) reads one back into a model. When a result
+and [Deserialize](../basics/utility/deserialize.md) reads one back into a model. When a result
 looks wrong, reading the deck and the **log** is the quickest way to find out why.
 
 How closely the answers match textbook and NAFEMS results is shown in the

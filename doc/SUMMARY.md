@@ -151,7 +151,7 @@
 * [🧰 Utility](basics/utility/README.md)
   * [Deconstruct](basics/utility/deconstruct.md)
   * [Serialize](basics/utility/serialize.md)
-  * [Deserialise](basics/utility/deserialise.md)
+  * [Deserialize](basics/utility/deserialize.md)
   * [Alpaca4D to FEM-Design](basics/utility/alpaca4d-to-femdesign.md)
   * [Karamba3D to Alpaca4D](basics/utility/karamba3d-to-alpaca4d.md)
   * [Custom Code](basics/utility/custom-code.md)

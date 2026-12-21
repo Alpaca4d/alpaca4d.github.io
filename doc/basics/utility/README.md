@@ -9,7 +9,7 @@ debug, exchange and extend a model.
 | --- | --- | --- |
 | [Deconstruct](deconstruct.md) | `Deconstruct` | Explodes any Alpaca4d object into its fields. |
 | [Serialize](serialize.md) | `Serialize` | Writes the model out as an OpenSees `.tcl` deck. |
-| [Deserialise](deserialise.md) | `Deserialise` | Reads a `.tcl` deck back into an Alpaca4d model. |
+| [Deserialize](deserialize.md) | `Deserialize` | Reads a `.tcl` deck back into an Alpaca4d model. |
 | [Alpaca4D to FEM-Design](alpaca4d-to-femdesign.md) | `A4D_FD` | Writes the model as a FEM-Design `.struxml` file. |
 | [Karamba3D to Alpaca4D](karamba3d-to-alpaca4d.md) | `K3D_A4D` | Turns a Karamba3D model into elements, supports and load patterns. |
 | [Custom Code](custom-code.md) | `Custom Code` | Appends raw OpenSees commands to the deck. |
@@ -38,7 +38,7 @@ surfaces, the [Pile Cap](https://alpaca4d.github.io/examples/pile-cap/) for soli
 part of using [SSP Brick](../elements/brick.md).
 
 **Getting the model in and out.** [Serialize](serialize.md) and
-[Deserialise](deserialise.md) are a round trip between Grasshopper and plain OpenSees — hand
+[Deserialize](deserialize.md) are a round trip between Grasshopper and plain OpenSees — hand
 a deck to a collaborator who does not use Rhino, or bring an existing model in.
 [Alpaca4D to FEM-Design](alpaca4d-to-femdesign.md) takes the model on to FEM-Design, to be
 designed there, and [Karamba3D to Alpaca4D](karamba3d-to-alpaca4d.md) brings a Karamba3D model

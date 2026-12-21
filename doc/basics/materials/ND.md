@@ -157,7 +157,7 @@ version: OpenSees' own plate form of J2Plasticity stops converging on triangular
 after yield. In that plate form the transverse shear stays elastic.
 
 The material line has no density, so Alpaca4d writes it as a comment, `# alpaca:density`, for
-[Deserialise](../utility/deserialise.md) to read back.
+[Deserialize](../utility/deserialize.md) to read back.
 
 ASD Shells on a section of J2Plasticity are written with `-noeas -drillingNL` (a triangle with
 `-drillingNL`): no enhanced assumed strains, and the drilling stiffness from the material's current

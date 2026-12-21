@@ -65,7 +65,7 @@ A ground-motion record in $$g$$ is not converted for you. Multiply it by 9.81, i
 {% endhint %}
 
 A deck you write or edit by hand for [Custom Code](../basics/utility/custom-code.md) or
-[Deserialise](../basics/utility/deserialise.md) has to keep to the same units, since OpenSees
+[Deserialize](../basics/utility/deserialize.md) has to keep to the same units, since OpenSees
 cannot tell.
 
 ## Units in Model View
