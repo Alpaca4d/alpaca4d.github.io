@@ -3,6 +3,7 @@
 * [👋 Welcome](README.md)
 * [🧠 Installation](installation.md)
 * [⚙️ Setup](setup.md)
+* [🤖 AI assistants](ai-assistants.md)
 
 ## Learn
 
