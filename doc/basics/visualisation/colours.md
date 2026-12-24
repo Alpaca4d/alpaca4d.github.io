@@ -6,7 +6,7 @@ Eighteen ready-made colour gradients, for the contour components.
 
 `Colours (Alpaca4d)` — **Alpaca4d ▸ 09_Visualisation**
 
-<figure><img src="../../.gitbook/assets/components/colors.png" alt="Colors component" width="303"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/colours.png" alt="Colours component" width="318"><figcaption></figcaption></figure>
 
 `Colors (Alpaca4d)` — **Alpaca4d ▸ 09_Visualisation** is its name up to 0.12, spelt as in American
 English. Definitions saved then open with this component, their wires kept.

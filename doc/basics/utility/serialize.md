@@ -7,7 +7,7 @@ keeps the model's results.
 
 `Serialize (Alpaca4d)` — **Alpaca4d ▸ 10_Utility**
 
-<figure><img src="../../.gitbook/assets/components/serialize.png" alt="Serialize component" width="348"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/serialize.png" alt="Serialize component" width="363"><figcaption></figcaption></figure>
 
 Up to 0.12 its output was **Tcl**, and a `.tcl` all it wrote. A wire from that output in a
 definition saved then stays, on **Text**.

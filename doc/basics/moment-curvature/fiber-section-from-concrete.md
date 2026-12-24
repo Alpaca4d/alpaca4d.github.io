@@ -9,6 +9,8 @@ gives for a check or for how the section behaves.
 
 `Fiber Section from Concrete (Alpaca4d)` — **Alpaca4d ▸ MomentCurvature_βeta**, nickname `FiberFromConcrete`
 
+<figure><img src="../../.gitbook/assets/components/fiber-section-from-concrete.png" alt="FiberFromConcrete component" width="543"><figcaption></figcaption></figure>
+
 ### Inputs
 
 | Name | Nick | Type | Default | Description |

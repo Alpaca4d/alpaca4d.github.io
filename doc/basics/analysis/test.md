@@ -6,7 +6,7 @@ The **convergence test** decides when an iteration within a step is close enough
 
 `Test (Alpaca4d)` — **Alpaca4d ▸ 07_Analysis**
 
-<figure><img src="../../.gitbook/assets/components/test.png" alt="Test component" width="258"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/test.png" alt="Test component" width="259"><figcaption></figcaption></figure>
 
 A switcher component with ten units, one per OpenSees test: pick the unit in the drop-down under
 it. It starts on `EnergyIncr`.

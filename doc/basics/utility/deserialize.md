@@ -8,7 +8,7 @@ model from [Assemble](../assemble.md): preview it, analyse it, read results off 
 
 `Deserialize (Alpaca4d)` — **Alpaca4d ▸ 10_Utility**
 
-<figure><img src="../../.gitbook/assets/components/deserialise.png" alt="Deserialize component" width="438"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/components/deserialize.png" alt="Deserialize component" width="438"><figcaption></figcaption></figure>
 
 `Deserialise (Alpaca4d)` — **Alpaca4d ▸ 10_Utility** is its name up to 0.12, spelt with an s.
 Definitions saved then open with this component, their wires kept.
