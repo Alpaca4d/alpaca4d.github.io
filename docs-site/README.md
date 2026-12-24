@@ -14,7 +14,11 @@ Every push to main publishes the website and these docs together, built by
 
 `npm run sync` (run by both) rebuilds `src/` from `../doc`: README.md becomes index.md,
 `{% hint %}` and `{% file %}` become VitePress boxes and download cards, pictures and files go to
-`src/public`, and SUMMARY.md becomes the sidebar. A component's picture and its Inputs and
+`src/public`, and SUMMARY.md becomes the sidebar. GitBook's `{% tabs %}` becomes a card with pills,
+for steps that differ by computer: name a tab `Mac, Apple chip`, `Mac, Intel`, `Mac` (either one) or
+`Windows`, and the card opens on the reader's computer. A title split at ` · ` gets a row of pills for
+each part (`Windows · Without Rhino`). What a reader picks in one card, every card shows, on every
+page, until they pick again (`.vitepress/theme/index.js`). A component's picture and its Inputs and
 Outputs tables become one card (`scripts/cards.mjs`), and "Relation to OpenSees" folds away.
 `component.html`, at /docs/component.html, is where a component's right-click Help in
 Grasshopper goes, with the component's name and its switcher's type: it sends the reader to the page

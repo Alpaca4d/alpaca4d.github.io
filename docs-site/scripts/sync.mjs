@@ -2,7 +2,8 @@
 // back: ../doc stays exactly as GitBook syncs it.
 //
 // - README.md becomes index.md, and links to README.md follow.
-// - {% hint style="…" %} becomes a VitePress container, {% file src="…" %} a download card.
+// - {% hint style="…" %} becomes a VitePress container, {% file src="…" %} a download card, and
+//   {% tabs %} a card with pills, which opens on the reader's own computer (tabsCard).
 // - Every picture and file is copied into src/public and linked by absolute path, so a missing
 //   picture shows as a broken image instead of failing the build.
 // - A page's front-matter description is shown under its title, as GitBook does.
@@ -68,6 +69,40 @@ function tryIt(ghUrl) {
 
 const hintKind = { info: "info", success: "tip", warning: "warning", danger: "danger" };
 
+// GitBook's {% tabs %}, made a card: a tab's title is split at " · " into parts, and each part has
+// its row of pills, "Mac, Intel · Without Rhino" one pill in each of two rows. A part that names a
+// computer is keyed as the theme keys it (.vitepress/theme/index.js): the theme opens the reader's
+// own computer, and what they pick in one card every card shows. A tab for "Mac" is for either
+// Mac, and is not given a pill of its own beside an "Apple chip" and an "Intel" one.
+const computer = (label) =>
+  /windows/i.test(label) ? "windows" : /intel/i.test(label) ? "mac-intel" : /apple/i.test(label) ? "mac-arm"
+    : /\bmac(os)?\b/i.test(label) ? "mac" : /linux/i.test(label) ? "linux" : null;
+const tabKey = (label) => computer(label) || label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function tabsCard(inner) {
+  const tabs = [...inner.matchAll(/\{%\s*tab\s+title="([^"]*)"\s*%\}([\s\S]*?)\{%\s*endtab\s*%\}/g)]
+    .map(([, title, body]) => ({ parts: title.split(" · ").map((s) => s.trim()), body: body.replace(/^\n+|\s+$/g, "") }));
+  if (!tabs.length) return inner;
+  const rows = [];
+  for (const t of tabs) t.parts.forEach((p, i) => { rows[i] ??= []; if (!rows[i].includes(p)) rows[i].push(p); });
+  // Under the pills, when a card tells an Intel Mac from one with an Apple chip: how to know which.
+  let hint = "";
+  const heads = rows.map((labels) => {
+    const os = labels.some(computer);
+    const specific = labels.some((l) => /^mac-/.test(computer(l) || ""));
+    const shown = labels.filter((l) => !(specific && computer(l) === "mac"));
+    const family = os ? "os" : labels.map(tabKey).sort().join("+");
+    const first = tabs[0].parts[rows.indexOf(labels)];
+    const pills = shown.map((l) => `<button type="button" role="tab"${l === first ? ' class="is-active"' : ""} data-tab-key="${tabKey(l)}">${escapeHtml(l)}</button>`).join("");
+    if (os && shown.some((l) => computer(l) === "mac-arm") && shown.some((l) => computer(l) === "mac-intel"))
+      hint = `<span class="tab-hint">Which Mac? Apple menu → About This Mac shows the chip.</span>`;
+    return `<div class="tab-pills" role="tablist" data-tab-row data-family="${family}">${pills}</div>`;
+  });
+  const panels = tabs.map((t, i) =>
+    `<div class="tab-panel${i ? "" : " is-active"}" data-keys="${rows.map((_, r) => tabKey(t.parts[r] || "")).join("|")}">\n\n${t.body}\n\n</div>`);
+  return `\n<div class="tab-card">\n<div class="tab-card-head">${heads.join("")}${hint}</div>\n${panels.join("\n")}\n</div>\n`;
+}
+
 function convert(text, rel) {
   const dir = path.posix.dirname(rel.split(path.sep).join("/"));
   let front = "";
@@ -82,6 +117,7 @@ function convert(text, rel) {
   }
 
   body = componentCards(inlineMath(body), rel)
+    .replace(/\{%\s*tabs\s*%\}([\s\S]*?)\{%\s*endtabs\s*%\}/g, (_, inner) => tabsCard(inner))
     .replace(/\{%\s*hint\s+style="(\w+)"\s*%\}/g, (_, s) => `\n::: ${hintKind[s] || "info"}\n`)
     .replace(/\{%\s*endhint\s*%\}/g, "\n:::\n")
     .replace(/\{%\s*file\s+src="([^"]+)"\s*%\}(?:[\s\S]*?\{%\s*endfile\s*%\})?/g, (_, src) => fileCard(assetUrl(dir, src, true), src))

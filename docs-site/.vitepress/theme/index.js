@@ -29,10 +29,62 @@ export default {
       });
     }, 0);
 
+    // GitBook's tabs, as cards (scripts/sync.mjs): a row of pills for each part of the tabs' titles.
+    // A card opens on the reader's computer, and what they pick in one card - an Intel Mac, Without
+    // Rhino - every card shows, on this page and the next ones, until they pick again. A tab for
+    // "Mac" is for either Mac. Each row's choice is kept under its family: "os" for the computer,
+    // the keys of its pills for any other.
+    const STORE = "alpaca4d-tabs";
+    let chosen = {};
+    try { chosen = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { /* none kept */ }
+    const fits = (a, b) => a === b || (a === "mac" && b.startsWith("mac-")) || (b === "mac" && a.startsWith("mac-"));
+    const platform = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+    // Safari says nothing of the chip, and most Macs now have an Apple one; Chrome and Edge say.
+    let ownComputer = platform.includes("win") ? "windows" : platform.includes("mac") ? "mac-arm" : platform.includes("linux") ? "linux" : null;
+    const wanted = (family) => chosen[family] ?? (family === "os" ? ownComputer : undefined);
+    const showTabs = () => document.querySelectorAll(".tab-card").forEach((card) => {
+      const rows = [...card.querySelectorAll("[data-tab-row]")];
+      const want = rows.map((r) => wanted(r.dataset.family));
+      // The row picked last counts for more than the others together, so a pick always shows.
+      const weight = rows.map((r) => (r.dataset.family === chosen.last ? rows.length : 1));
+      const score = (panel) => panel.dataset.keys.split("|").reduce((s, k, i) => s + (want[i] && fits(k, want[i]) ? weight[i] : 0), 0);
+      const panels = [...card.querySelectorAll(":scope > .tab-panel")];
+      const open = panels.reduce((best, p) => (score(p) > score(best) ? p : best), panels[0]);
+      panels.forEach((p) => p.classList.toggle("is-active", p === open));
+      const keys = open.dataset.keys.split("|");
+      rows.forEach((row, i) => {
+        const pills = [...row.querySelectorAll("[data-tab-key]")];
+        const on = pills.find((b) => b.dataset.tabKey === want[i] && fits(b.dataset.tabKey, keys[i]))
+          || pills.find((b) => b.dataset.tabKey === keys[i]) || pills.find((b) => fits(b.dataset.tabKey, keys[i]));
+        pills.forEach((b) => { b.classList.toggle("is-active", b === on); b.setAttribute("aria-selected", b === on ? "true" : "false"); });
+        if (row.dataset.family === "os" && on) card.dataset.os = on.dataset.tabKey;
+      });
+    });
+    navigator.userAgentData?.getHighEntropyValues?.(["architecture"]).then((v) => {
+      if (ownComputer === "mac-arm" && v.architecture === "x86") { ownComputer = "mac-intel"; showTabs(); }
+    }).catch(() => {});
+    document.addEventListener("click", (e) => {
+      const pill = e.target.closest && e.target.closest(".tab-card [data-tab-key]");
+      if (!pill) return;
+      const card = pill.closest(".tab-card");
+      const family = pill.closest("[data-tab-row]").dataset.family;
+      const key = pill.dataset.tabKey;
+      // "Mac" keeps the Mac already picked, Intel or Apple chip.
+      chosen[family] = key === "mac" && (wanted(family) || "").startsWith("mac-") ? wanted(family) : key;
+      chosen.last = family;
+      try { localStorage.setItem(STORE, JSON.stringify(chosen)); } catch (e) { /* kept for this page only */ }
+      // The cards above change height too: the one clicked stays where it was on the screen.
+      const top = card.getBoundingClientRect().top;
+      showTabs();
+      window.scrollBy(0, card.getBoundingClientRect().top - top);
+    });
+    const startTabs = () => setTimeout(showTabs, 0);
+
     const before = router.onAfterRouteChanged;
-    router.onAfterRouteChanged = (to) => { before?.(to); startTry(); openType(); };
+    router.onAfterRouteChanged = (to) => { before?.(to); startTry(); openType(); startTabs(); };
     startTry();
     openType();
+    startTabs();
 
     // Component cards: a switcher's tabs, each with its type's picture, and the picture with its
     // menus as placed or all open (a type drawn only one way keeps that one).

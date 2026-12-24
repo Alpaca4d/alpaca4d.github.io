@@ -219,6 +219,37 @@
 .vp-doc .file-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vp-doc .file-name small { font-family: var(--vp-font-family-mono); font-size: 12px; color: var(--vp-c-text-3); }
 
+/* GitBook's {% tabs %}: a card, its pills on top, a row for each part of the tabs' titles
+   (scripts/sync.mjs); the theme opens the reader's computer. */
+.vp-doc .tab-card {
+  margin: 20px 0 28px;
+  border: 2px solid var(--vp-c-text-1);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  overflow: clip;
+}
+.vp-doc .tab-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 10px 14px;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.vp-doc .tab-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.vp-doc .tab-pills + .tab-pills { padding-left: 20px; border-left: 1px solid var(--vp-c-divider); }
+.vp-doc .tab-hint { flex-basis: 100%; margin-top: -2px; font-size: 12.5px; color: var(--vp-c-text-3); }
+.vp-doc .tab-card:not([data-os^="mac-"]) .tab-hint { display: none; }
+.vp-doc .tab-panel { padding: 2px 18px; }
+.vp-doc .tab-panel:not(.is-active) { display: none; }
+.vp-doc .tab-panel div[class*="language-"] { margin: 14px 0; border-radius: 8px; }
+@media (max-width: 640px) {
+  .vp-doc .tab-pills + .tab-pills { padding-left: 0; border-left: 0; }
+  .vp-doc .tab-panel { padding: 2px 14px; }
+}
+
 /* Cards on the welcome page. */
 .vp-doc .doc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
 .vp-doc .doc-card {
@@ -289,7 +320,8 @@
 .vp-doc .gh-switch { display: flex; justify-content: center; gap: 4px; margin: 0 auto 12px; position: static; }
 
 .vp-doc .gh-switch button,
-.vp-doc .gh-tabs button {
+.vp-doc .gh-tabs button,
+.vp-doc .tab-pills button {
   padding: 3px 11px 2px;
   border: 1.5px solid var(--vp-c-divider);
   border-radius: 999px;
@@ -301,11 +333,14 @@
 }
 .vp-doc .gh-switch button { color: #555a62; border-color: #e2e3e6; }
 .vp-doc .gh-switch button:hover,
-.vp-doc .gh-tabs button:hover { border-color: var(--vp-c-text-1); color: var(--vp-c-text-1); }
+.vp-doc .gh-tabs button:hover,
+.vp-doc .tab-pills button:hover { border-color: var(--vp-c-text-1); color: var(--vp-c-text-1); }
 .vp-doc .gh-switch button:hover { border-color: var(--ink); color: var(--ink); }
 .vp-doc .gh-switch button.is-active,
-.vp-doc .gh-tabs button.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-.dark .vp-doc .gh-tabs button.is-active { background: var(--vp-c-text-1); border-color: var(--vp-c-text-1); color: var(--vp-c-bg); }
+.vp-doc .gh-tabs button.is-active,
+.vp-doc .tab-pills button.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dark .vp-doc .gh-tabs button.is-active,
+.dark .vp-doc .tab-pills button.is-active { background: var(--vp-c-text-1); border-color: var(--vp-c-text-1); color: var(--vp-c-bg); }
 
 .vp-doc .gh-card-ports { min-width: 0; padding-bottom: 8px; }
 .vp-doc .gh-group + .gh-group { border-top: 1px solid var(--vp-c-divider); }
