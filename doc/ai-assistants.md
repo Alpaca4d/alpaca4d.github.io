@@ -20,6 +20,9 @@ and defaults as on the canvas. How you get it depends on whether you have Rhino:
 | **OpenSees**   | The one you set in Grasshopper                   | Yours, named in the app's settings          |
 | **Licence**    | The one you activated in Grasshopper             | The licence file, in Alpaca4d's folder      |
 
+In the paths on this page, `<you>` is your user name, the name of your home folder: write yours in
+its place.
+
 ## You need
 
 - An AI app that runs MCP servers on your computer: Claude Desktop, Claude Code, Codex, VS Code
@@ -37,44 +40,65 @@ and defaults as on the canvas. How you get it depends on whether you have Rhino:
    Alpaca4d's own folder. Each update refreshes the copy there, so its path never changes:
    - Mac: `/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll`
    - Windows: `C:\Users\<you>\AppData\Roaming\Alpaca4d\mcp\Alpaca4d.Mcp.dll`
-
-   Here `<you>` is your user name.
 3. **Point Grasshopper at OpenSees**, if you have not already: **Alpaca4d → Settings → Set
    OpenSees Executable...** ([Setup](setup.md)). The server reads that setting, the gmsh one and
    your licence, so there is nothing more to set.
-4. **Add the server to your app** ([below](#add-the-server-to-your-app)) with this command and
-   argument.
+4. **Add the server to your app** ([below](#add-the-server-to-your-app)) with the command and
+   argument for your computer:
 
-   On a Mac, the command is the .NET inside Rhino, so there is nothing to install:
+{% tabs %}
+{% tab title="Mac, Apple chip" %}
+The command is the .NET inside Rhino, so there is nothing to install:
 
-   ```text
-   /Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet
-   ```
+```text
+/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet
+```
 
-   On an Intel Mac, write `x86_64` in place of `arm64`. With Rhino 9, write `Rhino 9.app` in place
-   of `Rhino 8.app`. The argument is the server:
+The argument is the server:
 
-   ```text
-   /Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll
-   ```
+```text
+/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll
+```
 
-   On Windows, the command is:
+With Rhino 9, write `Rhino 9.app` in place of `Rhino 8.app`. Rhino 7 has no .NET 8 inside: install
+the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0), then use
+`/usr/local/share/dotnet/dotnet` as the command.
+{% endtab %}
+{% tab title="Mac, Intel" %}
+The command is the .NET inside Rhino, so there is nothing to install:
 
-   ```text
-   C:\Program Files\dotnet\dotnet.exe
-   ```
+```text
+/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet
+```
 
-   Rhino 8.20 and later install .NET 8 there. To check, run `dotnet --list-runtimes` in a Command
-   Prompt: one line must start with `Microsoft.NETCore.App 8` or a higher number. If none does,
-   install the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). The argument is
-   the server:
+The argument is the server:
 
-   ```text
-   C:\Users\<you>\AppData\Roaming\Alpaca4d\mcp\Alpaca4d.Mcp.dll
-   ```
+```text
+/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll
+```
 
-   **Rhino 7** brings no .NET 8. Install the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0),
-   then use `/usr/local/share/dotnet/dotnet` as the command on a Mac, or the one above on Windows.
+With Rhino 9, write `Rhino 9.app` in place of `Rhino 8.app`. Rhino 7 has no .NET 8 inside: install
+the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0), then use
+`/usr/local/share/dotnet/dotnet` as the command.
+{% endtab %}
+{% tab title="Windows" %}
+The command is the .NET that Rhino 8.20 and later install:
+
+```text
+C:\Program Files\dotnet\dotnet.exe
+```
+
+The argument is the server:
+
+```text
+C:\Users\<you>\AppData\Roaming\Alpaca4d\mcp\Alpaca4d.Mcp.dll
+```
+
+To check that .NET 8 is there, run `dotnet --list-runtimes` in a Command Prompt: one line must start
+with `Microsoft.NETCore.App 8` or a higher number. If none does, or with Rhino 7, install the
+[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).
+{% endtab %}
+{% endtabs %}
 
 ## Without Rhino
 
@@ -98,25 +122,53 @@ and defaults as on the canvas. How you get it depends on whether you have Rhino:
 
    It is the same file Grasshopper users add with **Alpaca4d → License → Activate License**.
    Without it, models of up to 50 elements still solve.
-5. **Add the server to your app** ([below](#add-the-server-to-your-app)) with this command and
-   arguments:
+5. **Add the server to your app** ([below](#add-the-server-to-your-app)) with the command and
+   arguments for your computer:
 
-   |         | Command                                         | Arguments                                                                    |
-   | ------- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-   | Mac     | `/Users/<you>/.dotnet/tools/alpaca4d-mcp`       | `--opensees`, then OpenSees' path, e.g. `/Users/<you>/OpenSees/bin/OpenSees` |
-   | Windows | `C:\Users\<you>\.dotnet\tools\alpaca4d-mcp.exe` | `--opensees`, then OpenSees' path, e.g. `C:\OpenSees\bin\OpenSees.exe`       |
+{% tabs %}
+{% tab title="Mac" %}
+The command is the server:
+
+```text
+/Users/<you>/.dotnet/tools/alpaca4d-mcp
+```
+
+The arguments are two: `--opensees`, then where your OpenSees is, for example:
+
+```text
+--opensees
+/Users/<you>/OpenSees/bin/OpenSees
+```
+{% endtab %}
+{% tab title="Windows" %}
+The command is the server:
+
+```text
+C:\Users\<you>\.dotnet\tools\alpaca4d-mcp.exe
+```
+
+The arguments are two: `--opensees`, then where your OpenSees is, for example:
+
+```text
+--opensees
+C:\OpenSees\bin\OpenSees.exe
+```
+{% endtab %}
+{% endtabs %}
 
 ## Add the server to your app
 
-Write the paths in full. An app started from the Dock or the Start menu does not see your
-terminal's PATH, and it does not expand `~`. Below, `COMMAND` and `ARGUMENT` stand for the ones in
-your table above.
+Pick your computer, and whether you use Rhino, at the top of each block. Write the paths in full,
+as there: an app started from the Dock or the Start menu does not see your terminal's PATH, and it
+does not expand `~`.
 
 ### Claude Desktop
 
 In Claude, open **Settings → Developer → Edit Config**. It opens `claude_desktop_config.json`. Add
-`alpaca4d` under `mcpServers`, beside any servers already there. With Rhino, on a Mac:
+`alpaca4d` under `mcpServers`:
 
+{% tabs %}
+{% tab title="Mac, Apple chip · With Rhino" %}
 ```json
 {
   "mcpServers": {
@@ -127,9 +179,44 @@ In Claude, open **Settings → Developer → Edit Config**. It opens `claude_des
   }
 }
 ```
-
-Without Rhino, on Windows:
-
+{% endtab %}
+{% tab title="Mac, Intel · With Rhino" %}
+```json
+{
+  "mcpServers": {
+    "alpaca4d": {
+      "command": "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet",
+      "args": ["/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Windows · With Rhino" %}
+```json
+{
+  "mcpServers": {
+    "alpaca4d": {
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": ["C:\\Users\\<you>\\AppData\\Roaming\\Alpaca4d\\mcp\\Alpaca4d.Mcp.dll"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Mac · Without Rhino" %}
+```json
+{
+  "mcpServers": {
+    "alpaca4d": {
+      "command": "/Users/<you>/.dotnet/tools/alpaca4d-mcp",
+      "args": ["--opensees", "/Users/<you>/OpenSees/bin/OpenSees"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Windows · Without Rhino" %}
 ```json
 {
   "mcpServers": {
@@ -140,38 +227,92 @@ Without Rhino, on Windows:
   }
 }
 ```
+{% endtab %}
+{% endtabs %}
 
-In JSON, each backslash is written twice. Quit Claude completely and start it again. Alpaca4d's
-tools then show in the tools menu of a chat.
+If the file has servers already, add the `"alpaca4d": { … }` part beside them, with a comma after
+the `}` of the one before it. In JSON, each backslash is written twice. Quit Claude completely and
+start it again. Alpaca4d's tools then show in the tools menu of a chat.
 
 ### Claude Code
 
 In a terminal:
 
+{% tabs %}
+{% tab title="Mac, Apple chip · With Rhino" %}
 ```sh
-claude mcp add --scope user alpaca4d -- "COMMAND" "ARGUMENT"
+claude mcp add --scope user alpaca4d -- "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet" "/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"
 ```
 
-With Rhino, on a Mac:
-
+To give a long analysis ten minutes, start Claude Code with `MCP_TOOL_TIMEOUT=600000 claude`.
+{% endtab %}
+{% tab title="Mac, Intel · With Rhino" %}
 ```sh
-claude mcp add --scope user alpaca4d -- "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet" "$HOME/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"
+claude mcp add --scope user alpaca4d -- "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet" "/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"
 ```
 
-`/mcp` in Claude Code lists it. To give a long analysis ten minutes, start Claude Code with
-`MCP_TOOL_TIMEOUT=600000` in its environment.
+To give a long analysis ten minutes, start Claude Code with `MCP_TOOL_TIMEOUT=600000 claude`.
+{% endtab %}
+{% tab title="Windows · With Rhino" %}
+```sh
+claude mcp add --scope user alpaca4d -- "C:\Program Files\dotnet\dotnet.exe" "C:\Users\<you>\AppData\Roaming\Alpaca4d\mcp\Alpaca4d.Mcp.dll"
+```
+
+To give a long analysis ten minutes, start Claude Code with `$env:MCP_TOOL_TIMEOUT=600000; claude` in PowerShell.
+{% endtab %}
+{% tab title="Mac · Without Rhino" %}
+```sh
+claude mcp add --scope user alpaca4d -- "/Users/<you>/.dotnet/tools/alpaca4d-mcp" --opensees "/Users/<you>/OpenSees/bin/OpenSees"
+```
+
+To give a long analysis ten minutes, start Claude Code with `MCP_TOOL_TIMEOUT=600000 claude`.
+{% endtab %}
+{% tab title="Windows · Without Rhino" %}
+```sh
+claude mcp add --scope user alpaca4d -- "C:\Users\<you>\.dotnet\tools\alpaca4d-mcp.exe" --opensees "C:\OpenSees\bin\OpenSees.exe"
+```
+
+To give a long analysis ten minutes, start Claude Code with `$env:MCP_TOOL_TIMEOUT=600000; claude` in PowerShell.
+{% endtab %}
+{% endtabs %}
+
+`/mcp` in Claude Code lists the server.
 
 ### Codex
 
 In a terminal:
 
+{% tabs %}
+{% tab title="Mac, Apple chip · With Rhino" %}
 ```sh
-codex mcp add alpaca4d -- "COMMAND" "ARGUMENT"
+codex mcp add alpaca4d -- "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet" "/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"
 ```
+{% endtab %}
+{% tab title="Mac, Intel · With Rhino" %}
+```sh
+codex mcp add alpaca4d -- "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet" "/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"
+```
+{% endtab %}
+{% tab title="Windows · With Rhino" %}
+```sh
+codex mcp add alpaca4d -- "C:\Program Files\dotnet\dotnet.exe" "C:\Users\<you>\AppData\Roaming\Alpaca4d\mcp\Alpaca4d.Mcp.dll"
+```
+{% endtab %}
+{% tab title="Mac · Without Rhino" %}
+```sh
+codex mcp add alpaca4d -- "/Users/<you>/.dotnet/tools/alpaca4d-mcp" --opensees "/Users/<you>/OpenSees/bin/OpenSees"
+```
+{% endtab %}
+{% tab title="Windows · Without Rhino" %}
+```sh
+codex mcp add alpaca4d -- "C:\Users\<you>\.dotnet\tools\alpaca4d-mcp.exe" --opensees "C:\OpenSees\bin\OpenSees.exe"
+```
+{% endtab %}
+{% endtabs %}
 
-The Codex app and the Codex CLI share it. To give a long analysis ten minutes, open
-`~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows) and add this line under
-`[mcp_servers.alpaca4d]`:
+The Codex app and the Codex CLI share it. The command writes a section `[mcp_servers.alpaca4d]`
+in Codex's settings, `config.toml` in the `.codex` folder of your home folder. To give a long
+analysis ten minutes, add this line under that section:
 
 ```toml
 tool_timeout_sec = 600
@@ -182,19 +323,77 @@ tool_timeout_sec = 600
 Alpaca4d works in GitHub Copilot's agent mode. Run **MCP: Open User Configuration** from the
 Command Palette and add:
 
+{% tabs %}
+{% tab title="Mac, Apple chip · With Rhino" %}
 ```json
 {
   "servers": {
     "alpaca4d": {
       "type": "stdio",
-      "command": "COMMAND",
-      "args": ["ARGUMENT"]
+      "command": "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet",
+      "args": ["/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"]
     }
   }
 }
 ```
+{% endtab %}
+{% tab title="Mac, Intel · With Rhino" %}
+```json
+{
+  "servers": {
+    "alpaca4d": {
+      "type": "stdio",
+      "command": "/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet",
+      "args": ["/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Windows · With Rhino" %}
+```json
+{
+  "servers": {
+    "alpaca4d": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": ["C:\\Users\\<you>\\AppData\\Roaming\\Alpaca4d\\mcp\\Alpaca4d.Mcp.dll"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Mac · Without Rhino" %}
+```json
+{
+  "servers": {
+    "alpaca4d": {
+      "type": "stdio",
+      "command": "/Users/<you>/.dotnet/tools/alpaca4d-mcp",
+      "args": ["--opensees", "/Users/<you>/OpenSees/bin/OpenSees"]
+    }
+  }
+}
+```
+{% endtab %}
+{% tab title="Windows · Without Rhino" %}
+```json
+{
+  "servers": {
+    "alpaca4d": {
+      "type": "stdio",
+      "command": "C:\\Users\\<you>\\.dotnet\\tools\\alpaca4d-mcp.exe",
+      "args": ["--opensees", "C:\\OpenSees\\bin\\OpenSees.exe"]
+    }
+  }
+}
+```
+{% endtab %}
+{% endtabs %}
 
-Then pick **Agent** in the Chat view. Alpaca4d's tools are in its list of tools.
+If the file has servers already, add the `"alpaca4d": { … }` part beside them, with a comma after
+the `}` of the one before it. Then pick **Agent** in the Chat view. Alpaca4d's tools are in its
+list of tools.
 
 ### Other apps
 
