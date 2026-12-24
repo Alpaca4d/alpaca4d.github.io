@@ -16,6 +16,67 @@ and the new input is empty. Save the definition again and the message goes. A co
 wires.
 {% endhint %}
 
+## 0.13.0-beta.1 — 24 December 2026
+
+Alpaca4d without Rhino: the library on NuGet, a server for AI assistants, and fixes that change
+results.
+
+- **Alpaca4d in a program.** Every component is also a function of the same name, with the same
+  inputs and defaults, in **Alpaca4d.Core**, a library on NuGet for C# and the other .NET
+  languages, on .NET 8 and later or .NET Framework 4.8, with no Rhino: `dotnet add package
+  Alpaca4d.Core`. OpenSees is installed as for the plug-in. The
+  [API reference](https://alpaca4d.github.io/api/) shows every function and type, each with an
+  example.
+- **AI assistants.** **Alpaca4d.Mcp**, a server on NuGet, lets an AI app that speaks MCP build,
+  solve and read Alpaca4d models with those functions: `dotnet tool install --global Alpaca4d.Mcp`,
+  then [AI assistants](../ai-assistants.md) says how to connect it.
+- **Section results in a report.** [Report](../basics/report/report.md)'s Content takes the Result
+  of [Moment Curvature](../basics/moment-curvature/moment-curvature.md), the Domain of
+  [Interaction Domain](../basics/moment-curvature/interaction-domain.md) and the Checks of
+  [Domain Check](../basics/moment-curvature/domain-check.md), drawn as charts with their tables.
+  AlpacaModel can be empty, for a section on its own.
+- **[Fiber Section from Concrete](../basics/moment-curvature/fiber-section-from-concrete.md)**, new
+  on the MomentCurvature tab, turns a Reinforced Concrete Section into a fibre section, at design,
+  characteristic or mean strengths. Interaction Domain and Moment Curvature take its εud when theirs
+  is left empty.
+- **A model file.** [Serialize](../basics/utility/serialize.md) writes Alpaca4d's `.json` model
+  file, which keeps the results, and [Deserialize](../basics/utility/deserialize.md) reads it back;
+  `.tcl` works as before.
+- **One spelling.** Deserialise is Deserialize, Colors is [Colours](../basics/visualisation/colours.md),
+  and so are the Colours of Model View and Legend; Natural Vibration's CenterOfMass is CentreOfMass,
+  and Rigid Diaphragm's SlavePoints and MasterPoint are ConstrainedPoints and RetainedPoint. Saved
+  definitions keep their wires.
+- **Fixes that change results:**
+  - [Uniaxial Elastic](../basics/materials/Uniaxial.md) with Eneg empty takes E, as OpenSees does.
+    It took 210 GPa, so a fibre section or a spring of a softer elastic material was as stiff as
+    steel in compression.
+  - Tubes and boxes have their own shear areas, not a solid bar's 0.9: a tube deflects a little
+    more, about 2 % on a 1 m cantilever. The steel check is unchanged.
+  - [Equal DOF](../basics/constraints/equal-dof.md), [Rigid Link](../basics/constraints/rigid-link.md)
+    and [Rigid Diaphragm](../basics/constraints/diaphragm.md) work on solids' nodes, where the
+    analysis failed or solved wrong. A link drawn from the end of another is solved by penalty, with
+    a remark. A Rigid Diaphragm with no retained point solves where no column stands at its centre.
+  - The buckling lengths of [Utilisation](../basics/results/utilisation.md) take a purlin as held by
+    the arch or the built-in column it rests on: the
+    [Wave Roof Hall](https://alpaca4d.github.io/examples/wave-roof-hall/)'s purlins get 5 to 5.5 m, not
+    the hall's 60.
+  - A Uniform [Design Group](../basics/optimisation/design-group.md) takes a section some of its
+    beams cannot be checked with, and names them, where the whole group kept a section too small.
+  - [Natural Vibration](../basics/analysis/natural-vibration.md) asked for one mode of a tower whose
+    first two modes have the same frequency no longer gives 0 Hz.
+  - A beam's line must be straight: a curve is an error, where its chord was taken without a word.
+  - [Integrator](../basics/analysis/integrator.md) Load Control with one or two of NumIter,
+    MinLambda and MaxLambda is an error, where they were dropped without a word.
+- **Faster:** a time history of a linear model factorises its matrix once, not at every step (see
+  [Analysis Settings](../basics/analysis/analysis-settings.md)): minutes where it took hours.
+- [Model View](../basics/visualisation/model-view.md) writes the ids and section names, and draws the
+  local axes and end releases, on the deformed shape.
+- Two analyses in one definition each write their own results file, and two Linear Buckling
+  components their own decks.
+- [Mesh Solid](../basics/utility/mesh-solid.md) works with gmsh 4.15.2.
+- Path Time Series and Read Time History plot their Graph times LoadFactor, and Trigonometric Time
+  Series' Shift is a phase in radians, as in OpenSees.
+
 ## 0.12.0 — 13 December 2026
 
 The stable 0.12.0: everything the six betas below brought, now offered without **Include
