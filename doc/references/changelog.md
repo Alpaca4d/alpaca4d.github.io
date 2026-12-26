@@ -16,6 +16,30 @@ and the new input is empty. Save the definition again and the message goes. A co
 wires.
 {% endhint %}
 
+## 0.13.0-beta.2 — 26 December 2026
+
+AI assistants in Rhino: Rhino's own AI panel builds Alpaca4d definitions, and the MCP server comes
+with the plug-in.
+
+- **Rhino's AI panel.** When Grasshopper loads Alpaca4d, Alpaca4d gives Rhino's AI panel its
+  guides, so that the panel's assistant builds Alpaca4d definitions on the Grasshopper canvas: it
+  places and wires the components, sets their menus, solves them and reads what they report. In
+  Rhino 9.2 and earlier, and in Rhino 8 with the panel from the Package Manager, the panel's Codex
+  reads them; later Rhino 9 releases give them to every assistant of the panel.
+  [In the Rhino AI panel](../ai-assistants.md#in-the-rhino-ai-panel) says how to start, and to ask
+  for Grasshopper 1.
+- **Reports from a prompt.** A new guide teaches an assistant to write a calculation report of
+  your model with the [Report](../basics/report/report.md) components: a title page with the
+  revisions and the contents, a chapter for each analysis, the tables Alpaca4d makes, pictures of
+  the results, and text that quotes them. The AI panel and the MCP server both read it.
+- **The MCP server in the plug-in.** The package now carries the MCP server, and Grasshopper copies
+  it into Alpaca4d's own folder when it loads Alpaca4d, where it keeps its path across updates and
+  Rhino's own .NET runs it: [With Rhino and Grasshopper](../ai-assistants.md#with-rhino-and-grasshopper)
+  says how to connect an AI app to it. Without Rhino, update the server with
+  `dotnet tool update --global Alpaca4d.Mcp`.
+
+No component changed: definitions saved with 0.13.0-beta.1 open as they were.
+
 ## 0.13.0-beta.1 — 24 December 2026
 
 Alpaca4d without Rhino: the library on NuGet, a server for AI assistants, and fixes that change
