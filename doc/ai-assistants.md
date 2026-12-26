@@ -1,5 +1,5 @@
 ---
-description: Connect Claude, Codex, VS Code or another AI assistant to Alpaca4d through its MCP server, with Rhino or without it.
+description: Connect Claude, Codex, VS Code or another AI assistant to Alpaca4d through its MCP server, with Rhino or without it, or build Alpaca4d definitions with Rhino's own AI panel.
 ---
 
 # 🤖 AI assistants
@@ -9,6 +9,9 @@ structural model with Alpaca4d, solve it with OpenSees on your computer and read
 The assistant can be Claude, Codex, GitHub Copilot in VS Code, or any app that speaks the
 [Model Context Protocol](https://modelcontextprotocol.io). You describe the structure in words;
 the assistant builds it a step at a time and tells you what it found.
+
+In Rhino 9 there is also a way with nothing to connect: Rhino's own AI panel builds Alpaca4d
+definitions on the Grasshopper canvas. See [In the Rhino AI panel](#in-the-rhino-ai-panel).
 
 The server needs no Rhino. It runs Alpaca4d's components as functions, with the same names, inputs
 and defaults as on the canvas. How you get it depends on whether you have Rhino:
@@ -23,7 +26,49 @@ and defaults as on the canvas. How you get it depends on whether you have Rhino:
 In the paths on this page, `<you>` is your user name, the name of your home folder: write yours in
 its place.
 
+## In the Rhino AI panel
+
+Rhino 9 has an AI panel of its own, and Rhino 8.19 and later can add it from the Package Manager
+(Rhino-MCP-Platform). Its assistant builds a Grasshopper definition on the canvas: it places
+Alpaca4d's components, wires them, solves them and reads what they report. You see the definition
+as it grows, and you can change it by hand afterwards. The panel needs no MCP server and no
+settings.
+
+Each time Grasshopper loads Alpaca4d, Alpaca4d gives the panel its guides: what the assistant needs
+to know to build a model, run an analysis and read the results. They are the guides the MCP server
+reads. Which of the panel's assistants reads them depends on the Rhino:
+
+- **Rhino 9.2 and earlier, and Rhino 8:** Codex. Alpaca4d copies the guides into the folder the
+  panel's Codex reads.
+- **Later Rhino 9 releases**, whose panel hands plugins' guides to its assistants: every
+  assistant of the panel, Codex, Claude and the others.
+
+1. **Install Alpaca4d 0.13.0-beta.2 or later** from the Package Manager
+   ([Installation](installation.md)), with OpenSees set in Grasshopper ([Setup](setup.md)).
+2. **Open Grasshopper before you start the conversation.** The panel gives the guides to a
+   conversation when it starts. Start a new one if Grasshopper was not open.
+3. **Ask for Grasshopper 1.** Alpaca4d is a Grasshopper 1 plugin, and up to Rhino 9.2 the panel
+   tells its assistant about Grasshopper 2 only. Name Grasshopper 1 in your request, or write this
+   once in the assistant's Prompt, in the panel's AI Settings:
+
+   > Grasshopper 1 is the default here: build definitions with the g1_ tools (g1_start,
+   > g1_get_canvas_graph, g1_apply_graph, g1_solve_graph). Use the g2_ tools only when I ask for
+   > Grasshopper 2. Alpaca4d is a Grasshopper 1 plugin.
+
+Then give it a first structure:
+
+> In Grasshopper 1, model a simply supported steel beam with Alpaca4d, 6 m long, an IPE 300 in
+> S355, with 10 kN/m downwards along it. Solve it, and give me the deflection at midspan and the
+> reactions.
+
+It should find a reaction of 30 kN at each support and a deflection of 10.3 mm at midspan.
+Alpaca4d reads Rhino's coordinates as metres, and the guides tell the assistant so: it sets an
+empty document to metres, and asks you first when the document already holds geometry in other
+units.
+
 ## You need
+
+The rest of this page is about the MCP server, for an AI app outside Rhino.
 
 - An AI app that runs MCP servers on your computer: Claude Desktop, Claude Code, Codex, VS Code
   with GitHub Copilot, Cursor and others.
@@ -422,7 +467,7 @@ vibration, buckling, time history, pushover, footfall), the results, the steel, 
 checks, section sizing, topology optimisation, embodied carbon and reports. It meshes outlines,
 and STEP and IGES files, with gmsh. It writes [Model View](basics/visualisation/model-view.md)
 pages that you open in a browser. Before each kind of work, it reads Alpaca4d's guide to it: the
-same guide Rhino's AI panel reads.
+same guide [Rhino's AI panel](#in-the-rhino-ai-panel) reads.
 
 It does not take Rhino geometry such as Breps and NURBS surfaces. It takes points, lines, meshes,
 flat outlines and CAD files instead. Design studies with the [Explorer](basics/optimisation/explorer-inputs.md)
