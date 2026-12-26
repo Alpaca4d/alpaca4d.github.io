@@ -89,7 +89,8 @@ The rest of this page is about the MCP server, for an AI app outside Rhino.
    OpenSees Executable...** ([Setup](setup.md)). The server reads that setting, the gmsh one and
    your licence, so there is nothing more to set.
 4. **Add the server to your app** ([below](#add-the-server-to-your-app)) with the command and
-   argument for your computer:
+   argument for your computer. Both go into your app's settings as they are; neither is a line to
+   type in a terminal:
 
 {% tabs %}
 {% tab title="Mac, Apple chip" %}
@@ -104,6 +105,14 @@ The argument is the server:
 ```text
 /Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll
 ```
+
+To check the command in a terminal, put it in quotes, as `Rhino 8.app` has a space in it:
+
+```sh
+"/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/arm64/dotnet" --list-runtimes
+```
+
+One line must start with `Microsoft.NETCore.App 8` or a higher number.
 
 With Rhino 9, write `Rhino 9.app` in place of `Rhino 8.app`. Rhino 7 has no .NET 8 inside: install
 the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0), then use
@@ -121,6 +130,14 @@ The argument is the server:
 ```text
 /Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll
 ```
+
+To check the command in a terminal, put it in quotes, as `Rhino 8.app` has a space in it:
+
+```sh
+"/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/dotnet/x86_64/dotnet" --list-runtimes
+```
+
+One line must start with `Microsoft.NETCore.App 8` or a higher number.
 
 With Rhino 9, write `Rhino 9.app` in place of `Rhino 8.app`. Rhino 7 has no .NET 8 inside: install
 the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0), then use
