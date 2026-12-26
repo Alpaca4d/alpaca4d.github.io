@@ -79,8 +79,8 @@ The rest of this page is about the MCP server, for an AI app outside Rhino.
 
 ## With Rhino and Grasshopper
 
-1. **Install Alpaca4d 0.13 or later** from the Package Manager ([Installation](installation.md)),
-   or update it.
+1. **Install Alpaca4d 0.13.0-beta.2 or later** from the Package Manager
+   ([Installation](installation.md)), or update it.
 2. **Open Grasshopper once.** When Grasshopper loads Alpaca4d, it copies the server into
    Alpaca4d's own folder. Each update refreshes the copy there, so its path never changes:
    - Mac: `/Users/<you>/Library/Application Support/Alpaca4d/mcp/Alpaca4d.Mcp.dll`
@@ -495,7 +495,9 @@ stay in Grasshopper.
   .NET came from Homebrew, add `DOTNET_ROOT` to the server's `env`, set to the folder that holds
   the `dotnet` program.
 - **After an update.** With Rhino, update Alpaca4d in the Package Manager and open Grasshopper
-  once. Without Rhino, run `dotnet tool update --global Alpaca4d.Mcp`. Then start the AI app again.
+  once. On Windows, close the AI app first: a running server keeps its files, and the copy is
+  refreshed the next time Grasshopper loads Alpaca4d with it closed. Without Rhino, run
+  `dotnet tool update --global Alpaca4d.Mcp`. Then start the AI app again.
 - **At work.** An organisation can allow only the MCP servers its administrators approve. If the
   server does not start, ask them to add it.
 
