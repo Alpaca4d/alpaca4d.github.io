@@ -176,7 +176,8 @@ with `Microsoft.NETCore.App 8` or a higher number. If none does, or with Rhino 7
    It installs a program, `alpaca4d-mcp`, in the `.dotnet/tools` folder of your home folder.
 3. **Download OpenSees** ([Setup, step 1](setup.md#step-1-download-opensees)) and note where you
    saved it. For meshing, install gmsh as [Setup](setup.md#meshing-with-gmsh) says. The server
-   looks for gmsh where Homebrew and the downloads put it, and on the PATH.
+   looks for gmsh where Homebrew and the downloads put it, and on the PATH; for one elsewhere,
+   add `--gmsh` and its path to the arguments.
 4. **Add your licence**, if you have one. Save the licence file we emailed you as `license.bin` in
    Alpaca4d's folder, and make the folder if it is not there:
    - Mac: `/Users/<you>/Library/Application Support/Alpaca4d/`
@@ -503,7 +504,10 @@ stay in Grasshopper.
 - **OpenSees not found.** The server takes the path after `--opensees` first, then the
   `OPENSEES` setting, then an OpenSees on the PATH, then the one Grasshopper uses. Give
   `--opensees` and the path, and start the app again.
-- **Settings for the server.** `OPENSEES`, `ALPACA4D_LICENSE` (a licence file kept somewhere else)
+- **gmsh not found.** Only meshing needs gmsh. The server takes the path after `--gmsh` first,
+  then the `GMSH` setting, then the one Grasshopper uses, and otherwise looks where Homebrew and
+  the downloads put it, and on the PATH. `status` says which it found, or why it found none.
+- **Settings for the server.** `OPENSEES`, `GMSH`, `ALPACA4D_LICENSE` (a licence file kept somewhere else)
   and `ALPACA4D_MCP_FOLDER` go in the server's `env` in the app's settings, for example
   `"env": { "ALPACA4D_LICENSE": "/Users/<you>/Documents/license.bin" }` in Claude Desktop's file.
 - **A licence is for one computer**, the same as in Grasshopper. The free limits are the same too:
