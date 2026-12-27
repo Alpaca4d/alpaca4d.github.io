@@ -28,6 +28,13 @@ A switcher component. The **Element Type** menu selects the unit:
 | ZAxis | `ZAxis` | Vector | horizontal | Local *z* axis of the element. If left empty it is horizontal, so local *y* — the depth of an I-section, the height of a rectangle — points as near straight up as the beam allows, and gravity bends a floor beam about its strong axis (`Vy`, `Mz`). A vertical member gets local *y* along global X. |
 | Colour | `Colour` | Colour | Alpaca4d beam colour | Display colour in the Rhino viewport. |
 | ElementId | `ElementId` | Text | *(empty)* | A name to find the element's results by. Several elements can share one. Optional free text: one name over twenty curves labels all twenty, and asking for it returns all twenty. Give a list to name them apart. |
+| AreaFactor | `×A` | Number | `1` | In the **Modifiers** menu. Factor on the section's area, so its axial stiffness EA, in the analysis. Its mass stays. Above 0. |
+| ShearYFactor | `×Avy` | Number | `1` | In the **Modifiers** menu. Factor on the shear area along local *y*. A section with no shear areas is rigid in shear, and the factor changes nothing: a remark says so. |
+| ShearZFactor | `×Avz` | Number | `1` | In the **Modifiers** menu. Factor on the shear area along local *z*. As ShearYFactor. |
+| IyyFactor | `×Iyy` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{yy}$$, bending about local *y*: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
+| IzzFactor | `×Izz` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{zz}$$, bending about local *z*, the strong axis of a floor beam: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
+| JFactor | `×J` | Number | `1` | In the **Modifiers** menu. Factor on $$J$$, the torsion constant. A small one, as 0.01, for a member that should carry next to no torsion. |
+| MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the beam's mass and self-weight; its stiffness stays. 0 makes it weightless. 0 or more. |
 
 **Linear** is the small-displacement beam. **PDelta** adds what an axial force does to a member
 that leans: a frame swaying under its own weight. **Corotational** follows the member however far
@@ -46,11 +53,28 @@ large.
 | ZAxis | `ZAxis` | Vector | horizontal | Local *z* axis, squared off the bar. It only turns the section, for drawing and for the steel check; left empty it is horizontal, as on a beam. |
 | Colour | `Colour` | Colour | Alpaca4d beam colour | Display colour in the Rhino viewport. |
 | ElementId | `ElementId` | Text | *(empty)* | A name to find the element's results by. Several elements can share one. Optional free text: one name over twenty curves labels all twenty, and asking for it returns all twenty. Give a list to name them apart. |
+| AreaFactor | `×A` | Number | `1` | In the **Modifiers** menu. Factor on the bar's area, so its axial stiffness EA, in the analysis. Its mass stays. Above 0. |
+| MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the bar's mass and self-weight; its stiffness stays. 0 makes it weightless. 0 or more. |
 
 A truss is always corotational, so it holds for large displacements too. A line load on it goes
 to its two end nodes, half each. A tension-only or compression-only bar needs a non-linear
 analysis to let go: the **Newton** algorithm, in several steps. In a transient analysis it takes
 the [Damping](../analysis/damping.md), as the beams do.
+
+### Modifiers
+
+The **Modifiers** menu, folded under the component, holds factors on the section for this
+element's analysis: plain number inputs, each `1` until changed, so a slider or a list wires into
+each. They are how a code's cracked stiffness goes in: 0.35 on $$I_{yy}$$ and $$I_{zz}$$ of a
+concrete beam, 0.7 of a column. They change the analysis only. The section itself stays as it is:
+[Utilisation](../results/utilisation.md) checks the gross section, and
+[Section Optimiser](../optimisation/section-optimiser.md) keeps the factors on the beam when it tries
+another section. Several beams with one section and the same factors share one scaled section in
+the model.
+
+A [Fiber Section](../moment-curvature/fiber-section.md) takes no stiffness factors: its stiffness
+comes from its fibres, so soften its materials instead. Its MassFactor works. A WithHinges beam
+takes the same factors as a ForceBeamColumn, a Truss its AreaFactor and MassFactor.
 
 ### Outputs
 
@@ -87,5 +111,16 @@ element forceBeamColumn $eleTag $iNode $jNode $transfTag NewtonCotes $secTag 5 -
 
 - The integration is **Newton–Cotes with 5 points**, created automatically.
 - `$secTag` comes from the **Section** input.
-- `$massDens` is mass per unit length, from the section area times the material density.
+- `$massDens` is mass per unit length, from the section area times the material density, times
+  MassFactor.
+- With stiffness factors, `$secTag` is an elastic section of the section's values times the
+  factors, written once for all the beams that share them:
+
+  ```tcl
+  section Elastic $secTag $E $A' $Izz' $Iyy' $G $J' $alphaY' $alphaZ'
+  ```
+
+  where $$A' = A \cdot$$ AreaFactor, $$I_{zz}' = I_{zz} \cdot$$ IzzFactor, and so on, and the shear
+  shape factors are scaled so that the shear areas are the section's times ShearYFactor and
+  ShearZFactor. A truss writes its area times AreaFactor.
 - Transformation and integration tags are numbered automatically per element.

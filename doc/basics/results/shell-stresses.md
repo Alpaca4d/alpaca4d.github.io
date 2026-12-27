@@ -11,7 +11,10 @@ transverse shears and Von Mises, at the top, the middle and the bottom of the se
 
 Applies to every [ASD Shell](../elements/shell.md), on a
 [Plate Fiber Section](../sections/plate-fiber.md) or a
-[Layered Shell Section](../sections/layered-shell.md).
+[Layered Shell Section](../sections/layered-shell.md). Shells given a MembraneFactor or
+BendingFactor in ASD Shell's [Modifiers](../elements/shell.md#modifiers) menu are analysed on an
+elastic section with no fibres, so they have no stresses through the thickness: they are left out,
+with a warning, and [Shell Forces](shell-forces.md) gives their forces and moments.
 
 ### Inputs
 

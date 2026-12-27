@@ -31,6 +31,13 @@ There is no separate component. Right-click the **ForceBeamColumn** component an
 | LpJ | `LpJ` | Number | `0.05` | Hinge length at the **J** end, as a fraction of $$L$$. |
 | Colour | `Colour` | Colour | Alpaca4d hinged-beam colour | Display colour in the Rhino viewport. |
 | ElementId | `ElementId` | Text | *(empty)* | A name to find the element's results by. Several elements can share one. Optional free text: one name over twenty curves labels all twenty, and asking for it returns all twenty. Give a list to name them apart. |
+| AreaFactor | `×A` | Number | `1` | In the **Modifiers** menu. Factor on the section's area, so its axial stiffness EA, in the analysis. Its mass stays. |
+| ShearYFactor | `×Avy` | Number | `1` | In the **Modifiers** menu. Factor on the shear area along local *y*. Changes nothing on a section with no shear areas. |
+| ShearZFactor | `×Avz` | Number | `1` | In the **Modifiers** menu. Factor on the shear area along local *z*. Changes nothing on a section with no shear areas. |
+| IyyFactor | `×Iyy` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{yy}$$: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
+| IzzFactor | `×Izz` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{zz}$$: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
+| JFactor | `×J` | Number | `1` | In the **Modifiers** menu. Factor on $$J$$, the torsion constant. |
+| MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the beam's mass and self-weight; its stiffness stays. |
 
 {% hint style="warning" %}
 **LpI and LpJ are ratios, not lengths.** `0.05` means 5 % of the chord length $$L$$, whatever
@@ -42,6 +49,10 @@ $$0.5 - 2(l_{pI} + l_{pJ})/L$$, so $$l_{pI} + l_{pJ}$$ has to stay below $$L/4$$
 keeps that weight at 0.30 or above. And below `0.02` the $$10^{-6}$$ softening no longer reads as a
 release, because the released flexibility scales with $$l_p/L$$.
 {% endhint %}
+
+The factors scale the section before the hinges are made from it, so the interior and both hinge
+zones are softened alike and a release stays a release. They work as on a
+[ForceBeamColumn](force-beam-column.md#modifiers).
 
 ### Outputs
 

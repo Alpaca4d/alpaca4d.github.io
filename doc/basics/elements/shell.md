@@ -28,6 +28,9 @@ face becomes one element: 4 vertices → `ASDShellQ4`, 3 vertices → `ASDShellT
 | Local X Axis | `LocalX` | Vector | element default | Direction the element's local *x* axis is aligned to. Sets the axes that [Shell Forces](../results/shell-forces.md) are reported in. It is flattened onto each face, so it only has to point roughly the right way, but not along the shell's normal: within 1° of the normal of any face is an error that names those faces. Leave empty to let OpenSees pick per face: node 1 to 2 on a triangle, and on a quad the line joining the midpoints of sides 2-3 and 4-1, which is the first edge only on a parallelogram. Turn **Local Axes** on in [Model View](../visualisation/model-view.md) to see what each face ended up with. Needs an OpenSees build that supports `-local` on the ASD shells: older ones, 3.5.1 among them, ignore it without saying so, and each face keeps its default. |
 | Is Corotational | `IsCorotational` | Boolean | `false` | Use the corotational formulation, for large displacements and rotations. It makes the analysis slower: leave it off for small displacements. |
 | ElementId | `ElementId` | Text | *(empty)* | A name to find the element's results by. Several elements can share one. Optional free text, which [Mesh Load](../loads/shell-load.md) can also load them by. Every face of the mesh takes it, so a whole slab is one group and asking for the name returns all of it. To name parts apart, give them as separate meshes with a list of names, one per mesh. |
+| MembraneFactor | `×Membrane` | Number | `1` | In the **Modifiers** menu. Factor on the stiffness in the shell's plane. Only for a Plate Fiber Section of an Elastic Isotropic material. Above 0. |
+| BendingFactor | `×Bending` | Number | `1` | In the **Modifiers** menu. Factor on bending and transverse shear: 0.25 for a cracked slab, 0.35 for a cracked wall, 0.7 for an uncracked one (ACI 318). [Shell Stresses](../results/shell-stresses.md) then has none for these shells. Above 0. |
+| MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the shells' mass and self-weight; their stiffness stays. 0 makes them weightless. 0 or more. |
 
 {% hint style="info" %}
 Set **Local X Axis** on any model where you intend to read `pxx`, `myy` and the rest. Without
@@ -45,6 +48,24 @@ pick one that no face stands square to: a cylinder's own axis, or a horizontal v
 that stops short of vertical. A shell whose faces turn to face every way has no such vector, so
 split it and give each part its own.
 {% endhint %}
+
+### Modifiers
+
+The **Modifiers** menu, folded under the component, holds factors on the section for these
+shells' analysis: plain number inputs, each `1` until changed, so a slider or a list wires into
+each. They are how a code's cracked stiffness goes in: 0.25 on the bending of a concrete slab.
+They change the analysis only; the section stays as it is.
+
+A Membrane or Bending factor needs a [Plate Fiber Section](../sections/plate-fiber.md) of an
+[Elastic Isotropic](../materials/ND.md) material: the shells are then analysed on an elastic
+section of the same thickness, whose membrane and bending stiffness are the section's times the
+factors. It has no fibres, so [Shell Stresses](../results/shell-stresses.md) has no stresses
+through the thickness for these shells, and says so; [Shell Forces](../results/shell-forces.md)
+gives their forces and moments as usual. A Layered Shell Section, or another material, takes no
+stiffness factor. MassFactor alone keeps the section's fibres, and its stresses with them.
+
+To soften part of a slab, give that part as a mesh of its own with its factors: a second ASD
+Shell, or a list of meshes with a list of factors.
 
 ### Outputs
 
@@ -78,3 +99,14 @@ element ASDShellT3 $eleTag $n1 $n2 $n3      $secTag <-corotational> <-local $x $
 - `$secTag` is the **Section** input.
 - `-corotational` is emitted when **Is Corotational** is `true`.
 - `-local` is emitted only when **Local X Axis** is supplied.
+- With a MembraneFactor or BendingFactor, `$secTag` is an elastic section written in place of the
+  Plate Fiber Section, once for all the shells that share it and their factors:
+
+  ```tcl
+  section ElasticMembranePlateSection $secTag $E' $nu $h $rho' $Ep_mod
+  ```
+
+  where $$E' = E \cdot$$ MembraneFactor, $$\rho' = \rho \cdot$$ MassFactor and `$Ep_mod` is
+  BendingFactor / MembraneFactor. `Ep_mod` scales bending and transverse shear against the
+  membrane, so they are the section's times BendingFactor. The shear correction is 5/6, as on the
+  Plate Fiber Section, so at factors of 1 the two give the same stiffness.

@@ -86,6 +86,19 @@ outline would touch itself, which FEM-Design does not take. Those elements becom
 each. A layered shell section becomes a plate of its full thickness in the material of its
 thickest layer.
 
+**Stiffness factors.** The factors in the **Modifiers** menu of
+[ForceBeamColumn](../elements/force-beam-column.md#modifiers) and
+[ASD Shell](../elements/shell.md#modifiers) become FEM-Design's stiffness modifiers, the same in
+each of its ten calculations, as Alpaca uses them in every analysis. On a bar, FEM-Design's axis 1
+is Alpaca's local z, so IzzFactor goes to the inertia about axis 1 and ShearZFactor to the shear
+area along it, IyyFactor and ShearYFactor to axis 2; a truss takes AreaFactor alone. On a plate,
+BendingFactor goes to the bending and the transverse shear, which follows bending in OpenSees too,
+and MembraneFactor to the membrane. Shells of one section with other factors become plates of their
+own. A fictitious bar takes the factors in its stiffness and mass per length, but no shear factor.
+FEM-Design takes factors from 0.001 to 10: one outside is brought within it, with a warning.
+MassFactor is not exported, also with a warning: FEM-Design's factors leave mass and self-weight
+as they are.
+
 ### Supports and constraints
 
 | Alpaca4d | FEM-Design |
