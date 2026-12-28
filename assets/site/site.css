@@ -680,8 +680,9 @@ a.strip-label:hover::after { transform: translateX(4px); }
 /* ---------- Showcase ---------- */
 
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 210px; gap: 16px; }
-/* Each tile is one colour of the palette, given as --tile; its picture is baked on the same
-   colour, so the model sits on the tile without an edge. */
+/* Each tile is one colour of the palette, given as --tile; its picture has a transparent
+   background (a .webp) or is baked on the same colour, so the model sits on the tile without an
+   edge. Never a picture on white. */
 .tile {
   position: relative;
   border-radius: 22px;
