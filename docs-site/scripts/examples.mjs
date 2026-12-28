@@ -189,14 +189,14 @@ const head = (root, title, description, image, extra = "") => `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap">
-  <link rel="stylesheet" href="${root}assets/site/site.css?v=3">
+  <link rel="stylesheet" href="${root}assets/site/site.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
 ${extra}</head>
 `;
 
 const foot = (root, script = "") => `  </main>
   <footer class="site-footer" id="site-footer"></footer>
-  <script src="${root}assets/site/site.js?v=3"></script>${script}
+  <script src="${root}assets/site/site.js?v=4"></script>${script}
 </body>
 </html>
 `;
