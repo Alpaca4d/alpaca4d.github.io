@@ -99,6 +99,10 @@ FEM-Design takes factors from 0.001 to 10: one outside is brought within it, wit
 MassFactor is not exported, also with a warning: FEM-Design's factors leave mass and self-weight
 as they are.
 
+**Offsets.** The **Offsets** menu of [ForceBeamColumn](../elements/force-beam-column.md#offsets)
+and [ASD Shell](../elements/shell.md#offsets) is not exported yet: the bars run between their nodes
+and the plates lie on them, and a warning says so. Give them their eccentricities in FEM-Design.
+
 ### Supports and constraints
 
 | Alpaca4d | FEM-Design |
