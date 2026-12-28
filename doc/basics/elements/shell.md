@@ -31,6 +31,8 @@ face becomes one element: 4 vertices → `ASDShellQ4`, 3 vertices → `ASDShellT
 | MembraneFactor | `×Membrane` | Number | `1` | In the **Modifiers** menu. Factor on the stiffness in the shell's plane. Only for a Plate Fiber Section of an Elastic Isotropic material. Above 0. |
 | BendingFactor | `×Bending` | Number | `1` | In the **Modifiers** menu. Factor on bending and transverse shear: 0.25 for a cracked slab, 0.35 for a cracked wall, 0.7 for an uncracked one (ACI 318). [Shell Stresses](../results/shell-stresses.md) then has none for these shells. Above 0. |
 | MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the shells' mass and self-weight; their stiffness stays. 0 makes them weightless. 0 or more. |
+| Offset | `Offset` | Number | `0` | In the **Offsets** menu. Moves the shells along their local *z*, each face's normal, beyond InsertionPoint [m]. On a Plate Fiber or Layered Shell section. |
+| InsertionPoint | `Insertion` | Text | Middle | In the **Offsets** menu. **Middle**, **Top** or **Bottom**: the face of the shells on their nodes. **Bottom** for a slab laid on its beams, **Top** for one hung. Typed, or from a Value List, which fills itself. |
 
 {% hint style="info" %}
 Set **Local X Axis** on any model where you intend to read `pxx`, `myy` and the rest. Without
@@ -66,6 +68,27 @@ stiffness factor. MassFactor alone keeps the section's fibres, and its stresses 
 
 To soften part of a slab, give that part as a mesh of its own with its factors: a second ASD
 Shell, or a list of meshes with a list of factors.
+
+### Offsets
+
+The **Offsets** menu, folded under Modifiers, moves the shells off their nodes along their local *z*,
+the normal of each face. They are analysed where they lie, joined to their nodes rigidly, as a plate
+is through its thickness.
+
+- **InsertionPoint** puts a face of the shells on their nodes. A slab laid on steel beams has its
+  **Bottom** there, and the beams their **Top** (see [ForceBeamColumn](force-beam-column.md#offsets)):
+  the two share the nodes and bend together as a T.
+- **Offset** moves them further along local *z*: with **Bottom** and half a rib's depth, a slab lies
+  on a rib whose axis is on the nodes.
+
+Give the mesh its faces' normals the way the slab's top faces: **Top** and **Bottom** follow them.
+It works on a [Plate Fiber Section](../sections/plate-fiber.md) and a
+[Layered Shell Section](../sections/layered-shell.md), with the Modifiers too.
+[Shell Forces](../results/shell-forces.md) gives the moments about the shells' middle, so they read
+as without an offset, and [Shell Stresses](../results/shell-stresses.md) the stresses at their own
+top, middle and bottom. [Model View](../visualisation/model-view.md) draws them where they lie, the
+loads on them too, and on the deformed shape turns them with their nodes. The [FEM-Design export](../utility/alpaca4d-to-femdesign.md) leaves the offset
+out, with a warning.
 
 ### Outputs
 
@@ -110,3 +133,16 @@ element ASDShellT3 $eleTag $n1 $n2 $n3      $secTag <-corotational> <-local $x $
   BendingFactor / MembraneFactor. `Ep_mod` scales bending and transverse shear against the
   membrane, so they are the section's times BendingFactor. The shear correction is 5/6, as on the
   Plate Fiber Section, so at factors of 1 the two give the same stiffness.
+- OpenSees has no offset for a shell, so a shell with one is written on a layered section: its own
+  layers moved by $$e$$ along local *z*, the stack centred on the nodes, and layers of a material of
+  no stiffness and no mass filling the rest:
+
+  ```tcl
+  nDMaterial ElasticIsotropic $voidTag 0 0 0
+  section LayeredShell $secTag $n $voidTag $t0 $matTag $t1 $voidTag $t2 ...
+  ```
+
+  A Plate Fiber Section becomes five layers at its five integration points, each as thick as its
+  weight, of a copy of its material whose transverse shear is 5/6 of its own: the same stiffness as
+  the Plate Fiber Section, to the digit. A Layered Shell Section keeps its layers, and the factors'
+  elastic section becomes two layers of the same membrane and bending stiffness.

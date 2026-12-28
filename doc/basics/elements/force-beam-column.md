@@ -35,6 +35,10 @@ A switcher component. The **Element Type** menu selects the unit:
 | IzzFactor | `×Izz` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{zz}$$, bending about local *z*, the strong axis of a floor beam: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
 | JFactor | `×J` | Number | `1` | In the **Modifiers** menu. Factor on $$J$$, the torsion constant. A small one, as 0.01, for a member that should carry next to no torsion. |
 | MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the beam's mass and self-weight; its stiffness stays. 0 makes it weightless. 0 or more. |
+| Offset | `Offset` | Vector | *(none)* | In the **Offsets** menu. Moves the beam's start off its node [m], in OffsetAxes; its end too when EndOffset is empty. |
+| EndOffset | `EndOffset` | Vector | Offset | In the **Offsets** menu. Moves the beam's end off its node [m], in OffsetAxes. Along local *x*, Offset and EndOffset make rigid zones. |
+| OffsetAxes | `Axes` | Text | Global | In the **Offsets** menu. **Global**, or **Local**: Offset and EndOffset in the beam's own axes, *x* along it, *y* its depth, *z* across. Typed, or from a Value List, which fills itself. |
+| InsertionPoint | `Insertion` | Text | Centroid | In the **Offsets** menu. The point of the section on the line between the nodes: **Top** for a beam hung under a slab, **Bottom** for a purlin on a rafter; **Left**, **Right** and the four corners too. Typed, or from a Value List. |
 
 **Linear** is the small-displacement beam. **PDelta** adds what an axial force does to a member
 that leans: a frame swaying under its own weight. **Corotational** follows the member however far
@@ -75,6 +79,29 @@ the model.
 A [Fiber Section](../moment-curvature/fiber-section.md) takes no stiffness factors: its stiffness
 comes from its fibres, so soften its materials instead. Its MassFactor works. A WithHinges beam
 takes the same factors as a ForceBeamColumn, a Truss its AreaFactor and MassFactor.
+
+### Offsets
+
+The **Offsets** menu, folded under Modifiers, moves the beam off the line between its nodes. The beam
+is analysed where it lies, joined to its nodes by rigid arms: a steel beam hung under a slab, a
+purlin standing on a rafter, a column's face where a beam meets it.
+
+- **InsertionPoint** puts a point of the section on the line between the nodes. A beam hung under a
+  slab whose shells lie on the same nodes has its **Top** there, so the two bend together as a T. It
+  follows the section: [Section Optimiser](../optimisation/section-optimiser.md) trying a deeper
+  section hangs it lower. It needs a section with an outline; a Generic Section has none, so give
+  its offsets as vectors.
+- **Offset** and **EndOffset** move the start and the end further, in **Global** axes or in the
+  beam's **Local** ones. Along local *x* they make rigid end zones: a beam that meets two columns 400
+  mm wide takes `Offset` (0.2, 0, 0) and `EndOffset` (-0.2, 0, 0), Local, and bends over the clear
+  span between their faces.
+
+Loads along the beam and its self-weight act between its offset ends, and its forces are reported
+there. [Node Forces](../results/node-forces.md) carries an end's force across its arm to the node.
+[Model View](../visualisation/model-view.md) draws the beam where it lies, with a dark arm from each
+node to it; on the deformed shape each arm turns with its node, as OpenSees moves it. A **Corotational** beam takes no offsets: OpenSees would drop them. A WithHinges beam
+takes the same offsets; a Truss none. The [FEM-Design export](../utility/alpaca4d-to-femdesign.md)
+leaves them out, with a warning.
 
 ### Outputs
 
@@ -123,4 +150,10 @@ element forceBeamColumn $eleTag $iNode $jNode $transfTag NewtonCotes $secTag 5 -
   where $$A' = A \cdot$$ AreaFactor, $$I_{zz}' = I_{zz} \cdot$$ IzzFactor, and so on, and the shear
   shape factors are scaled so that the shear areas are the section's times ShearYFactor and
   ShearZFactor. A truss writes its area times AreaFactor.
+- With offsets, the transformation carries them, in global axes, from each node to its end of the
+  beam:
+
+  ```tcl
+  geomTransf Linear $transfTag $zx $zy $zz -jntOffset $dXi $dYi $dZi $dXj $dYj $dZj
+  ```
 - Transformation and integration tags are numbered automatically per element.

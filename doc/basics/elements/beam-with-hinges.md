@@ -38,6 +38,10 @@ There is no separate component. Right-click the **ForceBeamColumn** component an
 | IzzFactor | `×Izz` | Number | `1` | In the **Modifiers** menu. Factor on $$I_{zz}$$: 0.35 for a cracked concrete beam, 0.7 for a column (ACI 318). |
 | JFactor | `×J` | Number | `1` | In the **Modifiers** menu. Factor on $$J$$, the torsion constant. |
 | MassFactor | `×Mass` | Number | `1` | In the **Modifiers** menu. Factor on the beam's mass and self-weight; its stiffness stays. |
+| Offset | `Offset` | Vector | *(none)* | In the **Offsets** menu. Moves the beam's start off its node [m], in OffsetAxes; its end too when EndOffset is empty. |
+| EndOffset | `EndOffset` | Vector | Offset | In the **Offsets** menu. Moves the beam's end off its node [m], in OffsetAxes. Along local *x*, Offset and EndOffset make rigid zones. |
+| OffsetAxes | `Axes` | Text | Global | In the **Offsets** menu. **Global**, or **Local**: Offset and EndOffset in the beam's own axes, *x* along it, *y* its depth, *z* across. Typed, or from a Value List, which fills itself. |
+| InsertionPoint | `Insertion` | Text | Centroid | In the **Offsets** menu. The point of the section on the line between the nodes: **Top** for a beam hung under a slab, **Bottom** for a purlin on a rafter; **Left**, **Right** and the four corners too. Typed, or from a Value List. |
 
 {% hint style="warning" %}
 **LpI and LpJ are ratios, not lengths.** `0.05` means 5 % of the chord length $$L$$, whatever
@@ -53,6 +57,9 @@ release, because the released flexibility scales with $$l_p/L$$.
 The factors scale the section before the hinges are made from it, so the interior and both hinge
 zones are softened alike and a release stays a release. They work as on a
 [ForceBeamColumn](force-beam-column.md#modifiers).
+
+The **Offsets** menu moves the beam off its nodes as on a
+[ForceBeamColumn](force-beam-column.md#offsets): its hinges sit at its offset ends.
 
 ### Outputs
 
@@ -92,6 +99,8 @@ element forceBeamColumn $eleTag $iNode $jNode $transfTag \
   inputs.
 - `$secTagC` — the interior elastic section, i.e. the **Section** input.
 - `$massDens` — mass per unit length, from the section area times the material density.
+- With offsets, `$transfTag` carries them as `-jntOffset`, as on a
+  [ForceBeamColumn](force-beam-column.md#relation-to-opensees).
 
 The mapping from the release booleans to the softened section property is:
 
