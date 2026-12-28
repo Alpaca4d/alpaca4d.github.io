@@ -41,6 +41,7 @@ export default defineConfig({
 
     nav: [
       { text: "Docs", link: "/" },
+      { text: "AI/MCP", link: `${site}/ai/` },
       { text: "Examples", link: `${site}/examples/` },
       { text: "Explorer", link: `${site}/explorer/` },
       { text: "Website", link: `${site}/` },
