@@ -14,6 +14,8 @@ a true free end.
 
 <figure><img src="../../.gitbook/assets/components/forcebeamcolumn.png" alt="ForceBeamColumn component" width="393"><figcaption></figcaption></figure>
 
+<figure><img src="../../.gitbook/assets/components/forcebeamcolumn-open.png" alt="ForceBeamColumn component with every menu open" width="393"><figcaption><p>With every menu open</p></figcaption></figure>
+
 There is no separate component. Right-click the **ForceBeamColumn** component and set the
 **Element Type** menu to **WithHinges**.
 

@@ -10,6 +10,8 @@ distribution of curvature along the span rather than assuming a shape function f
 
 <figure><img src="../../.gitbook/assets/components/forcebeamcolumn.png" alt="ForceBeamColumn component" width="393"><figcaption></figcaption></figure>
 
+<figure><img src="../../.gitbook/assets/components/forcebeamcolumn-open.png" alt="ForceBeamColumn component with every menu open" width="393"><figcaption><p>With every menu open</p></figcaption></figure>
+
 A switcher component. The **Element Type** menu selects the unit:
 
 - **ForceBeamColumn** — a plain force-based beam, described here.

@@ -15,6 +15,8 @@ Alpaca4d uses the ASDShell family from ASDEA:
 
 <figure><img src="../../.gitbook/assets/components/asd-shell.png" alt="ASDQ4/ASDT3 component" width="453"><figcaption></figcaption></figure>
 
+<figure><img src="../../.gitbook/assets/components/asd-shell-open.png" alt="ASDQ4/ASDT3 component with every menu open" width="453"><figcaption><p>With every menu open</p></figcaption></figure>
+
 One component covers both element types. The mesh is exploded into single faces, and each
 face becomes one element: 4 vertices → `ASDShellQ4`, 3 vertices → `ASDShellT3`.
 
