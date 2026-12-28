@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI assistants · Alpaca4d</title>
+  <meta name="description" content="Describe a structure in words: Rhino's AI panel, Claude, Codex or GitHub Copilot builds it with Alpaca4d, solves it with OpenSees on your computer and tells you what it found.">
+  <meta name="author" content="Marco Pellegrino">
+  <!-- PLACEHOLDER: take noindex out once the recordings and the requests below are in. -->
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI assistants · Alpaca4d">
+  <meta property="og:description" content="Describe it, and the alpaca builds it.">
+  <meta property="og:url" content="https://alpaca4d.github.io/ai/">
+  <meta property="og:image" content="https://alpaca4d.github.io/assets/site/img/og.jpg">
+  <meta name="theme-color" content="#f4f4f4">
+  <link rel="icon" href="../assets/site/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/site/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/site/site.css?v=4">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<!-- Each recording goes in an .ai-media frame, in the place of its .ai-slot, for example
+       <video src="panel.mp4" poster="panel.jpg" autoplay loop muted playsinline aria-label="…"></video>
+     or
+       <img src="panel.gif" alt="…" width="1600" height="1000" loading="lazy">
+     Keep the files in this folder (ai/). -->
+<body data-root="../" data-page="ai">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+
+    <section class="page-hero canvas-grid">
+      <div class="wrap">
+        <span class="eyebrow">AI assistants</span>
+        <h1 class="display">Describe it, and the alpaca builds it<span class="dot">.</span></h1>
+        <p class="lead">Tell an AI assistant what to model, in words. It builds the structure with Alpaca4d's components, solves it with OpenSees on your computer and tells you what it found: in Rhino's AI panel, on the Grasshopper canvas, or from a chat app, with no Rhino at all.</p>
+        <div class="hero-actions" style="margin-top: 28px">
+          <a class="btn btn-primary" href="../docs/ai-assistants.html">Connect an assistant</a>
+          <a class="btn" href="../download.html">Download</a>
+        </div>
+
+        <!-- PLACEHOLDER: the main recording. -->
+        <figure class="ai-media wide ai-hero-media reveal">
+          <div class="ai-slot">
+            <b>Video: Rhino's AI panel at work</b>
+            <small>A request typed in the panel, then Alpaca4d's components placed on the canvas, wired and solved, and the panel's answer with the results. 20&nbsp;to&nbsp;40&nbsp;s, sped up, no sound.</small>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Two ways in ============ -->
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Two ways in</span>
+          <h2 class="h2">On the canvas, or in a chat<span class="dot">.</span></h2>
+          <p class="lead">Both use the same components and read the same guides to Alpaca4d. Pick the one that suits the work.</p>
+        </div>
+
+        <div class="ai-ways">
+          <article class="ai-way reveal" style="--c: var(--blue)">
+            <div class="top">
+              <!-- PLACEHOLDER: the AI panel. -->
+              <figure class="ai-media">
+                <div class="ai-slot">
+                  <b>Video: the panel building a definition</b>
+                  <small>The canvas filling with components and wires as the assistant works. 15&nbsp;to&nbsp;30&nbsp;s.</small>
+                </div>
+              </figure>
+            </div>
+            <div class="body">
+              <span class="tag">In Rhino</span>
+              <h3>Rhino's AI panel</h3>
+              <p>Rhino 9 has an AI panel, and Rhino 8.19 and later can add it from the Package Manager. Its assistant builds a Grasshopper definition with Alpaca4d: it places the components, wires them and solves them. You watch the definition grow, and change it by hand afterwards.</p>
+              <ul>
+                <li>Nothing to connect: Alpaca4d gives the panel its guides each time Grasshopper loads it.</li>
+                <li>What it builds is an ordinary definition, to keep, change and save.</li>
+                <li>Codex in the panel today, and every assistant of the panel in later Rhino 9 releases.</li>
+              </ul>
+              <div class="actions"><a class="btn btn-dark btn-small" href="../docs/ai-assistants.html#in-the-rhino-ai-panel">Use the AI panel</a></div>
+            </div>
+          </article>
+
+          <article class="ai-way reveal" style="--c: var(--green); --d: .08s">
+            <div class="top">
+              <!-- PLACEHOLDER: a chat app. -->
+              <figure class="ai-media">
+                <div class="ai-slot">
+                  <b>Video: a chat building and solving a model</b>
+                  <small>A request in a chat app, the assistant's steps, then the Model View page it opens in the browser. 15&nbsp;to&nbsp;30&nbsp;s.</small>
+                </div>
+              </figure>
+            </div>
+            <div class="body">
+              <span class="tag">Any chat app</span>
+              <h3>Claude, Codex or Copilot</h3>
+              <p>Alpaca4d comes with an MCP server, a small program that lets an AI app build a model with Alpaca4d, solve it with OpenSees and read the results. It works in Claude Desktop, Claude Code, Codex, VS Code with GitHub Copilot, Cursor and any app that speaks the Model Context Protocol.</p>
+              <ul>
+                <li>With Rhino, the server comes in the Alpaca4d package.</li>
+                <li>Without Rhino, one command installs it: <span class="mono">dotnet tool install --global Alpaca4d.Mcp</span></li>
+                <li>It shows the model and its results as a Model View page in your browser.</li>
+              </ul>
+              <div class="actions"><a class="btn btn-dark btn-small" href="../docs/ai-assistants.html#add-the-server-to-your-app">Connect your app</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ What you can ask ============ -->
+    <!-- PLACEHOLDER: requests to record. Keep only the ones recorded for real, each with the
+         assistant's own result and a picture of what it built; never a result that was not run.
+         The first one's result is the one the docs check (doc/ai-assistants.md). -->
+    <section class="section canvas-grid">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ask it</span>
+          <h2 class="h2">Things to ask the alpaca<span class="dot">.</span></h2>
+          <p class="lead">A brief in plain words is enough: the structure, the loads, and what you want to know.</p>
+        </div>
+
+        <div class="ai-asks">
+          <article class="ai-ask reveal" style="--c: var(--blue)">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: the beam in Model View</b></div></figure>
+            <span class="kind">Static</span>
+            <p class="ai-prompt">Model a simply supported steel beam, 6 m long, an IPE 300 in S355, with 10 kN/m along it. Solve it, and give me the deflection at midspan and the reactions.</p>
+            <p class="ai-result">It should find <b>30 kN</b> at each support and <b>10.3 mm</b> at midspan.</p>
+          </article>
+
+          <article class="ai-ask reveal" style="--c: var(--green); --d: .04s">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: the frame and its utilisation</b></div></figure>
+            <span class="kind">Steel check</span>
+            <p class="ai-prompt">Design a steel portal frame, 20 m span and 6 m to the eaves, frames every 6 m, with snow and wind. Check it to Eurocode 3 and pick the lightest sections that pass.</p>
+            <p class="ai-result"><span class="ai-todo">To fill</span> What it found, from the recording.</p>
+          </article>
+
+          <article class="ai-ask reveal" style="--c: var(--orange); --d: .08s">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: the floor's first mode</b></div></figure>
+            <span class="kind">Footfall</span>
+            <p class="ai-prompt">Check this timber floor for footfall to SCI P354. Give me its first modes and the highest response factor.</p>
+            <p class="ai-result"><span class="ai-todo">To fill</span> What it found, from the recording.</p>
+          </article>
+
+          <article class="ai-ask reveal" style="--c: var(--purple)">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: the drawing beside the model</b></div></figure>
+            <span class="kind">From a drawing</span>
+            <p class="ai-prompt">Here is a PDF of a two-storey frame. Build the model from it a step at a time, and list what you had to assume.</p>
+            <p class="ai-result"><span class="ai-todo">To fill</span> What it found, from the recording.</p>
+          </article>
+
+          <article class="ai-ask reveal" style="--c: var(--blue); --d: .04s">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: the shape it found</b></div></figure>
+            <span class="kind">Topology</span>
+            <p class="ai-prompt">Find the stiffest shape for a cantilever bracket, 2 m by 1 m, fixed along its left edge, with 30% of the material.</p>
+            <p class="ai-result"><span class="ai-todo">To fill</span> What it found, from the recording.</p>
+          </article>
+
+          <article class="ai-ask reveal" style="--c: var(--green); --d: .08s">
+            <figure class="ai-media"><div class="ai-slot picture"><b>Picture: a page of the report</b></div></figure>
+            <span class="kind">Report</span>
+            <p class="ai-prompt">Write a Word report of this model: its loads, the combinations, the results and the steel check.</p>
+            <p class="ai-result"><span class="ai-todo">To fill</span> What it found, from the recording.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Under the hood ============ -->
+    <section class="section on-dark">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Under the hood</span>
+          <h2 class="h2">The assistant builds. OpenSees solves<span class="dot">.</span></h2>
+          <p class="lead">An assistant can misread a brief, as anyone can. The numbers are not the language model's: they come from OpenSees, and every step the assistant took is there to check.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar reveal" style="--c: var(--green)">
+            <span class="badge"><img src="../assets/site/img/icons/assemble.svg" alt=""></span>
+            <h3 class="h3">The components you know</h3>
+            <p>The assistant uses Alpaca4d's own components, with the inputs and defaults you have on the canvas. Before each kind of work, it reads Alpaca4d's guide to it.</p>
+          </div>
+          <div class="pillar reveal" style="--c: var(--blue); --d: .06s">
+            <span class="badge"><img src="../assets/site/img/icons/run-analysis.svg" alt=""></span>
+            <h3 class="h3">OpenSees does the maths</h3>
+            <p>The model is solved by OpenSees on your computer, as it is from Grasshopper. The assistant reads the results back to you; it does not work them out.</p>
+          </div>
+          <div class="pillar reveal" style="--c: var(--orange); --d: .12s">
+            <span class="badge"><img src="../assets/site/img/icons/model-view.svg" alt=""></span>
+            <h3 class="h3">Every step on the record</h3>
+            <p>In Rhino, the definition stays on the canvas, to check wire by wire. From a chat app, every call is saved, and a later session can replay them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Good to know ============ -->
+    <section class="section white">
+      <div class="wrap two-col">
+        <div class="reveal" style="display: grid; gap: 18px; align-content: start">
+          <span class="eyebrow">Good to know</span>
+          <h2 class="h2">What stays on your computer<span class="dot">.</span></h2>
+          <p class="lead">The model is built and solved on your computer, and Alpaca4d sends nothing anywhere. What the assistant reads goes to the company behind your AI app, as everything you type in the chat does.</p>
+          <p class="muted">At work, an organisation can allow only the MCP servers its administrators approve. If the server does not start, ask them to add it.</p>
+        </div>
+        <div class="panel reveal" style="--d: .08s">
+          <h3 class="h3" style="margin-bottom: 16px">You need</h3>
+          <dl class="kv">
+            <dt>Alpaca4d</dt><dd>0.13.0-beta.2 or later, from the <a href="../download.html">Package Manager</a></dd>
+            <dt>OpenSees</dt><dd>Downloaded yourself, as the <a href="../docs/setup.html">setup guide</a> says</dd>
+            <dt>An AI app</dt><dd>Rhino's AI panel, Claude Desktop, Claude Code, Codex, VS Code with GitHub Copilot or Cursor</dd>
+            <dt>Licence</dt><dd>Free up to 50 elements, or 500 for topology optimisation; <a href="../buy.html">a licence</a> lifts the limits</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <img class="cta-alpaca" src="../assets/site/img/logo.png" alt="">
+          <div>
+            <h2 class="h2">Give the alpaca a brief<span class="dot">.</span></h2>
+            <p>Install Alpaca4d, point it at OpenSees, and connect your assistant.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="../docs/ai-assistants.html">Connect an assistant</a>
+            <a class="btn" href="../download.html">Download</a>
+          </div>
+        </div>
+        <p class="muted" style="margin: 20px 0 0; font-size: 14px">Claude, Codex, GitHub Copilot, Cursor and Rhino are trademarks of their owners. Alpaca4d is not affiliated with them.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../assets/site/site.js?v=4"></script>
+</body>
+</html>
