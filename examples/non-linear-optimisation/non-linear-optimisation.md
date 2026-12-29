@@ -24,7 +24,7 @@ Undo puts the sliders back where they started.
 | 2 Branin | DIRECT-L | 0.3979 at one of three points |
 | 3 A hill, maximised | Nelder-Mead | 5 at (2, -1) |
 | 4 NLopt's tutorial, two constraints | COBYLA | 0.5443 at (0.3333, 0.2963) |
-| 5 Outside the unit circle, one constraint | ISRES | about -1.414 at about (-0.707, -0.707) |
+| 5 Outside the unit circle, one constraint | ISRES | about -4 at about (-2, -2) |
 | 6 Rastrigin | CRS2-LM | 0 at (0, 0) |
 | 7 A gene pool of 12 | Sbplx | 0, every gene at 0.3 |
 | 8 Three set-ups to refuse or warn about | - | a warning, and two refusals |

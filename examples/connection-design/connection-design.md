@@ -1,6 +1,7 @@
 ---
 order: 10
 summary: "The cast steel node of a tree column, in shells: how the stress flows from three branches into the trunk, and where it gathers."
+csharp: "It needs gmsh installed, and its mesh is not quite the one on the canvas, so its numbers differ a little."
 tags: ["Shells"]
 ---
 

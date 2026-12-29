@@ -1,6 +1,7 @@
 ---
 order: 2.10
 summary: "A thick-walled steel pipe under pressure, in Ten Node Tetrahedra: it yields from the bore out, a ring at a time, and levels off at the pressure the theory of plasticity gives, within 0.1%."
+csharp: "It needs an OpenSees newer than 3.8.0."
 tags: ["Solids"]
 ---
 

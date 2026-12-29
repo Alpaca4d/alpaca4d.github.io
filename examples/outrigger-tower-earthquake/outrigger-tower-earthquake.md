@@ -1,6 +1,7 @@
 ---
 order: 2.117
 summary: "A 101-storey steel tower of a braced core, eight super columns and outrigger trusses, with a 660 t tuned mass damper, after Taipei 101, shaken by the El Centro earthquake."
+csharp: "It needs an OpenSees newer than 3.8.0."
 tags: ["Beams & frames", "Dynamics"]
 ---
 

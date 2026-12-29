@@ -1,6 +1,7 @@
 ---
 order: 11
 summary: "Shapes of fresh concrete printed layer by layer along their own sections and checked for buckling as they are printed: a branching shell, a twisted column, a wavy wall, a dome, and a leaning column printed with a tilting nozzle."
+csharp: "It needs an OpenSees newer than 3.8.0."
 tags: ["Solids"]
 ---
 

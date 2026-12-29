@@ -20,6 +20,12 @@
 // that lives on a component's page in the docs gives title, link, picture and gh instead of a page.
 // Formulas are written $$...$$ as in the docs, inline too (scripts/math.mjs).
 //
+// Every example is written twice, for Grasshopper and in C#: <slug>.cs, the program, and
+// <slug>-csharp.zip, it as a project on the NuGet package, both written by Alpaca4d's
+// Tools/ExamplesCSharp/export.py. The page shows the program after the definition, under "The same in
+// C#", and the card has a badge for each. Front matter says what a reader should know of the program:
+//   csharp: "…"                a sentence or two, over the code
+//
 // An example with a <slug>-try.json beside its .gh - Alpaca4d's Tools/TryIt/bake.sh writes it, the
 // definition solved for every setting of a few inputs - gets a "Try it" section under its picture,
 // drawn by assets/site/try-it.js, and a "Try it" tag on its card and picture that leads there.
@@ -119,6 +125,12 @@ async function readExamples(md) {
           return fs.existsSync(onDiskFile) ? attachment({ gh: file, ghFile: onDiskFile }, file) : line;
         });
     }
+    const cs = path.join(SRC, slug, slug + ".cs"), zip = path.join(SRC, slug, slug + "-csharp.zip");
+    if (fs.existsSync(cs) && fs.existsSync(zip)) {
+      Object.assign(ex, { cs: `${slug}/${slug}-csharp.zip`, csFile: zip });
+      if (!meta.link) ex.csHtml = md.render("```cs\n" + fs.readFileSync(cs, "utf8").trim() + "\n```\n", {});
+      if (meta.csharp) ex.csNote = md.renderInline(meta.csharp);
+    } else console.log(`examples: ${slug}: no C# program, run Tools/ExamplesCSharp/export.py in Alpaca4d`);
     const tryFile = path.join(SRC, slug, slug + "-try.json");
     if (!meta.link && fs.existsSync(tryFile)) ex.try = path.basename(tryFile);
     // An example on a component's page in the docs: its viewer is on that page, under its .gh.
@@ -189,14 +201,14 @@ const head = (root, title, description, image, extra = "") => `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap">
-  <link rel="stylesheet" href="${root}assets/site/site.css?v=4">
+  <link rel="stylesheet" href="${root}assets/site/site.css?v=5">
   <script>document.documentElement.classList.add("js");</script>
 ${extra}</head>
 `;
 
 const foot = (root, script = "") => `  </main>
   <footer class="site-footer" id="site-footer"></footer>
-  <script src="${root}assets/site/site.js?v=4"></script>${script}
+  <script src="${root}assets/site/site.js?v=5"></script>${script}
 </body>
 </html>
 `;
@@ -206,6 +218,10 @@ const tagChips = (tags) => `<div class="ex-tags">${tags.map((t) => `<span class=
 // The .gh, attached under the picture like a file to an email.
 const attachment = (ex, href) =>
   ex.gh ? `<a class="ex-file" href="${href}" download><span class="ex-file-ext">GH</span><span class="ex-file-name"><b>${esc(path.basename(ex.gh))}</b><small>Grasshopper file · ${kb(ex.ghFile)}</small></span><span class="ex-file-go">Download</span></a>` : "";
+
+// The C# program, attached under it.
+const program = (ex) =>
+  ex.cs ? `<a class="ex-file" href="${esc(path.basename(ex.cs))}" download><span class="ex-file-ext cs">C#</span><span class="ex-file-name"><b>${esc(path.basename(ex.cs))}</b><small>C# project · no Rhino needed · ${kb(ex.csFile)}</small></span><span class="ex-file-go">Download</span></a>` : "";
 
 function card(ex, from) {
   // from: the path from the page the card is on to /examples/.
@@ -219,7 +235,10 @@ function card(ex, from) {
     <span class="ex-card-body"><h3>${esc(ex.title)}</h3><p>${esc(ex.summary)}</p>${tagChips(ex.tags)}</span>
   </a>
   ${ex.try ? `<a class="ex-try-tag" href="${from}${ex.slug}/#try-it">Try it</a>` : ex.tryLink ? `<a class="ex-try-tag" href="${from}${ex.tryLink}">Try it</a>` : ""}
-  ${ex.gh ? `<a class="ex-card-gh" href="${from}${ex.gh}" download title="Download ${esc(path.basename(ex.gh))}"><span>GH</span>${kb(ex.ghFile)}</a>` : ""}
+  <div class="ex-card-files">
+    ${ex.gh ? `<a class="ex-card-file" href="${from}${ex.gh}" download title="Download ${esc(path.basename(ex.gh))}, the Grasshopper file"><span>GH</span>${kb(ex.ghFile)}</a>` : ""}
+    ${ex.cs ? `<a class="ex-card-file cs" href="${from}${ex.cs}" download title="Download ${esc(path.basename(ex.cs))}, the C# project"><span>C#</span>${kb(ex.csFile)}</a>` : ""}
+  </div>
 </article>`;
 }
 
@@ -228,7 +247,7 @@ function galleryPage(examples) {
   for (const ex of examples) for (const t of ex.tags) counts[t] = (counts[t] || 0) + 1;
   const filters = [`<button type="button" class="ex-filter" aria-pressed="true" data-tag="">All <small>${examples.length}</small></button>`]
     .concat(Object.keys(TAGS).filter((t) => counts[t]).map((t) => `<button type="button" class="ex-filter" aria-pressed="false" data-tag="${tagId(t)}" style="--c: var(--${TAGS[t]})">${esc(t)} <small>${counts[t]}</small></button>`));
-  return head("../", "Examples · Alpaca4d", "Grasshopper definitions that show Alpaca4d at work: open one, run it, take it apart.") + `
+  return head("../", "Examples · Alpaca4d", "Structures modelled with Alpaca4d, each as a Grasshopper definition and as a C# program: open one, run it, take it apart.") + `
 <body data-root="../" data-page="examples">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="site-header"></header>
@@ -238,7 +257,7 @@ function galleryPage(examples) {
       <div class="wrap">
         <span class="eyebrow">Examples</span>
         <h1 class="display">Open it, run it, take it apart<span class="dot">.</span></h1>
-        <p class="lead">Grasshopper definitions that show Alpaca4d at work. Each one is a picture of what it does and the .gh that does it; most have a page on how it is put together.</p>
+        <p class="lead">Every example comes twice: as a Grasshopper definition, and as a C# program that needs no Rhino. Download either from its card, or open its page to see how it is put together.</p>
       </div>
     </section>
 
@@ -289,6 +308,7 @@ function examplePage(ex, all, def) {
           ${ex.try ? `<a class="ex-try-tag" href="#try-it">Try it</a>` : ""}
           ${ex.picture ? `<img src="${esc(path.basename(ex.picture))}" alt="${esc(ex.alt || "")}">` : ""}
           ${attachment(ex, esc(path.basename(ex.gh || "")))}
+          ${program(ex)}
         </figure>
       </div>
     </section>
@@ -305,6 +325,16 @@ ${ex.try ? `
       <div class="wrap">
         <div class="ex-def-head"><h2 class="h3">The definition</h2><p>Drag to move · pinch or Ctrl/⌘ + scroll to zoom · hover a component</p></div>
         <div class="gh-canvas" data-src="${esc(def.src)}" data-docs="${esc(JSON.stringify(def.docs))}"></div>
+      </div>
+    </section>
+` : ""}${ex.cs ? `
+    <section class="section tight ex-csharp" id="csharp">
+      <div class="wrap">
+        <div class="ex-def-head"><h2 class="h3">The same in C#</h2><p>Alpaca4d.Core · .NET 8 · no Rhino</p></div>
+        <p class="ex-code-how">Unzip <a href="${esc(path.basename(ex.cs))}" download>${esc(path.basename(ex.cs))}</a> and, in its folder, run <code>dotnet run -- /path/to/OpenSees</code>.${ex.csNote ? " " + ex.csNote : ""} The functions are named as the components: see the <a href="../../api/">API reference</a>.</p>
+        <div class="ex-code" tabindex="0" role="region" aria-label="The C# program">
+${ex.csHtml}
+        </div>
       </div>
     </section>
 ` : ""}

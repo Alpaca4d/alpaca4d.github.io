@@ -36,7 +36,8 @@ The examples are not in the docs: they are on the website, at <https://alpaca4d.
 one folder each in `../examples`. `npm run examples` (the last step of `npm run build`) writes the
 gallery and a page per example into `dist-examples/`, in the website's look, with a small picture
 for each card, and a page at each example's old address in the docs (`dist/examples/…`) that
-sends the reader on. The workflow lays `dist-examples/` over `examples/` at /examples/. Each example page
+sends the reader on. Each example is also a C# program: its page shows `<slug>.cs` and offers
+`<slug>-csharp.zip`, both written by Alpaca4d's `Tools/ExamplesCSharp/export.py`. The workflow lays `dist-examples/` over `examples/` at /examples/. Each example page
 draws its definition under its picture, zoomable, from the `<slug>-definition.json` beside its
 `.gh` (`assets/site/gh-canvas.js`), which Alpaca4d's `Tools/GhCanvas/run.sh` reads from the `.gh`.
 

@@ -1,6 +1,7 @@
 ---
 order: 27
 summary: "A flat slab with a stair opening and a shaft, on columns: meshed by Mesh Surface with a node on every column, finer round the columns and along the openings."
+csharp: "It needs gmsh installed, and its mesh is not quite the one on the canvas, so its numbers differ a little."
 tags: ["Shells"]
 ---
 

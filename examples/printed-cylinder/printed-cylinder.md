@@ -1,6 +1,7 @@
 ---
 order: 10.5
 summary: "A cylinder of fresh concrete, checked for buckling while it is printed: move the time on, more layers are printed, the bottom ones older and stiffer, and the load factor on its own weight falls to 1."
+csharp: "It needs an OpenSees newer than 3.8.0."
 tags: ["Solids"]
 ---
 

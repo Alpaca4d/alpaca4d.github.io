@@ -1,6 +1,7 @@
 ---
 order: 23.5
 summary: "A column on a pile cap on four piles, six Breps that touch: Mesh Solid fills them with tetrahedra as one mesh, and its Face Nodes hold the piles' ends and load the column's top."
+csharp: "It needs gmsh installed, and its mesh is not quite the one on the canvas, so its numbers differ a little. It needs an OpenSees newer than 3.8.0."
 tags: ["Solids"]
 ---
 

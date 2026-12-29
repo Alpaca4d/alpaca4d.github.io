@@ -1,6 +1,7 @@
 ---
 order: 27.5
 summary: "A doubly curved concrete canopy with two holes, on six columns: Mesh Surface meshes the NURBS surface in quads, with a node on every column, lines of nodes along two curves and finer quads along the holes."
+csharp: "It needs gmsh installed, and its mesh is not quite the one on the canvas, so its numbers differ a little."
 tags: ["Shells"]
 ---
 

@@ -1,6 +1,7 @@
 ---
 order: 2.06
 summary: "A steel beam with six holes, in ten node tetrahedra of steel that yields, pushed 31% past the load at which it starts to yield: the yielding spreads from the holes, and the curve bends over."
+csharp: "It needs an OpenSees newer than 3.8.0."
 tags: ["Solids"]
 ---
 
