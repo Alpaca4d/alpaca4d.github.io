@@ -108,6 +108,8 @@ page explains; with 3.8.0 the analysis stops and says so.
 
 [spot-the-cow](https://raw.githubusercontent.com/Alpaca4d/alpaca4d.github.io/main/doc/basics/elements/ten-node-tetrahedron/spot-the-cow/spot-the-cow.gh)
 
+The same in C#: [spot-the-cow-csharp.zip](https://alpaca4d.github.io/examples/spot-the-cow/spot-the-cow-csharp.zip)
+
 A solid concrete cow, 2.4 m long, standing on its four hooves under its own weight, in 5 030 Ten
 Node Tetrahedra. It shows how to bring a tetrahedral mesh into Grasshopper, how to hold a solid on
 the ground, and how to read the stress inside it. Spot is Keenan Crane's cow, a mesh used
@@ -177,6 +179,8 @@ dedicated to the public domain (CC0).
 
 [femur](https://raw.githubusercontent.com/Alpaca4d/alpaca4d.github.io/main/doc/basics/elements/ten-node-tetrahedron/femur/femur.gh)
 
+The same in C#: [femur-csharp.zip](https://alpaca4d.github.io/examples/femur/femur-csharp.zip)
+
 A thigh bone, held at the knee, with the force of the hip on its head, in about 8 400 Ten Node
 Tetrahedra that [Mesh Solid](../utility/mesh-solid.md) makes from its surface. The bone is the
 Standardised Femur, the reference geometry for finite element studies of the femur. The example
@@ -234,6 +238,8 @@ as a closed solid and meshed with tetrahedra.
 <figure><img src="https://raw.githubusercontent.com/Alpaca4d/alpaca4d.github.io/refs/heads/main/doc/basics/elements/ten-node-tetrahedron/rebellious-slave/rebellious-slave.png" alt="Michelangelo's Rebellious Slave in ten node tetrahedra, their edges drawn, coloured by its vertical stress under its own weight in iso-surfaces"><figcaption></figcaption></figure>
 
 [rebellious-slave](https://raw.githubusercontent.com/Alpaca4d/alpaca4d.github.io/main/doc/basics/elements/ten-node-tetrahedron/rebellious-slave/rebellious-slave.gh)
+
+The same in C#: [rebellious-slave-csharp.zip](https://alpaca4d.github.io/examples/rebellious-slave/rebellious-slave-csharp.zip)
 
 Michelangelo's Rebellious Slave, 2.13 m of marble on its plinth, in 28 119 Ten Node Tetrahedra:
 how its own weight comes down through it, and the ways it sways. Michelangelo carved it about 1513
