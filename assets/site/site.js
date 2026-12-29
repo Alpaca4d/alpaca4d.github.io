@@ -16,7 +16,7 @@
     { id: "features", label: "Features", href: root + "index.html#features" },
     { id: "learn", label: "Learn", items: [
       { id: "docs", label: "Docs", note: "Every component, with its inputs and outputs", href: docs, icon: "legend", c: "blue" },
-      { id: "examples", label: "Examples", note: "Grasshopper files to open and take apart", href: root + "examples/", icon: "shell", c: "green" },
+      { id: "examples", label: "Examples", note: "Grasshopper files and C# programs to take apart", href: root + "examples/", icon: "shell", c: "green" },
       { id: "workshop", label: "Workshop", note: "A day online with the developer", href: root + "workshop.html", icon: "supporter", c: "orange" },
     ] },
     { id: "tools", label: "Tools", items: [
